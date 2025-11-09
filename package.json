@@ -1,0 +1,45 @@
+{
+    "name": "digiconsent",
+    "version": "1.0.0",
+    "description": "A powerful and beautiful consent management solution for WordPress.",
+    "scripts": {
+        "clean": "rm -rf assets/css/* assets/js/*",
+        "clean:ds_store": "find . -name '.DS_Store' -type f -delete",
+        "dev:css-admin": "postcss ./resources/css/admin/admin.css -o ./assets/css/admin.css --watch",
+        "build:css-admin": "postcss ./resources/css/admin/admin.css -o ./assets/css/admin.css --env production",
+        "dev:css-review-notice": "postcss ./resources/css/admin/review-notice.css -o ./assets/css/review-notice.css --watch",
+        "build:css-review-notice": "postcss ./resources/css/admin/review-notice.css -o ./assets/css/review-notice.css --env production",
+        "dev:css-front": "postcss ./resources/css/front/front.css -o ./assets/css/front.css --watch",
+        "build:css-front": "postcss ./resources/css/front/front.css -o ./assets/css/front.css --env production",
+        "dev:js-admin": "esbuild ./resources/js/admin/admin.js --bundle --outfile=assets/js/admin.js --watch",
+        "build:js-admin": "esbuild ./resources/js/admin/admin.js --bundle --minify --outfile=assets/js/admin.js",
+        "dev:js-review-notice": "esbuild ./resources/js/admin/review-notice.js --bundle --outfile=assets/js/review-notice.js --watch",
+        "build:js-review-notice": "esbuild ./resources/js/admin/review-notice.js --bundle --minify --outfile=assets/js/review-notice.js",
+        "dev:js-front": "esbuild ./resources/js/front/front.js --bundle --outfile=assets/js/front.js --watch",
+        "build:js-front": "esbuild ./resources/js/front/front.js --bundle --minify --outfile=assets/js/front.js",
+        "dev:js-vendor-chart": "esbuild ./resources/js/vendor/chart.js --minify --outfile=assets/js/chart.min.js --watch",
+        "build:js-vendor-chart": "esbuild ./resources/js/vendor/chart.js --minify --outfile=assets/js/chart.min.js",
+        "dev:js-vendor-coloris": "esbuild ./resources/js/vendor/coloris.js --minify --outfile=assets/js/coloris.min.js --watch",
+        "build:js-vendor-coloris": "esbuild ./resources/js/vendor/coloris.js --minify --outfile=assets/js/coloris.min.js",
+        "dev:css-vendor-coloris": "postcss ./resources/css/vendor/coloris.css -o ./assets/css/coloris.min.css --env production --watch",
+        "build:css-vendor-coloris": "postcss ./resources/css/vendor/coloris.css -o ./assets/css/coloris.min.css --env production",
+        "watch": "npm run clean && npm run clean:ds_store && npm run dev:css-admin & npm run dev:css-review-notice & npm run dev:css-front & npm run dev:js-admin & npm run dev:js-review-notice & npm run dev:js-front & npm run dev:js-vendor-chart & npm run dev:js-vendor-coloris & npm run dev:css-vendor-coloris",
+        "build": "npm run clean && npm run clean:ds_store && npm run build:css-admin && npm run build:css-review-notice && npm run build:css-front && npm run build:js-admin && npm run build:js-review-notice && npm run build:js-front && npm run build:js-vendor-chart && npm run build:js-vendor-coloris && npm run build:css-vendor-coloris",
+        "pack": "npm run build && find . -name '.DS_Store' -type f -delete && zip -r digiconsent.zip . -x '*node_modules*' -x '*/node_modules/*' -x '*/.*' -x '*.DS_Store' -x '*__MACOSX*' -x 'package.json' -x 'package-lock.json' -x 'postcss.config.js' -x 'prettier.config.js' -x 'composer.json' -x 'composer.lock' -x '.prettierignore' -x 'CONTRIBUTING.md' -x 'README.md' -x '.claude/*' -x 'CLAUDE.md' -x '.gitattributes' -x '.gitignore' -x 'phpcs.xml' -x '.git/*' -x '.git/**/*'",
+        "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css,md,json}\""
+    },
+    "devDependencies": {
+        "autoprefixer": "^10.4.16",
+        "clean-css-cli": "^5.6.2",
+        "cssnano": "^6.0.1",
+        "esbuild": "^0.19.11",
+        "postcss": "^8.4.32",
+        "postcss-cli": "^10.1.0",
+        "postcss-import": "^15.1.0",
+        "postcss-nested": "^6.0.1",
+        "prettier": "^3.1.0"
+    },
+    "dependencies": {
+        "chart.js": "^4.5.1"
+    }
+}

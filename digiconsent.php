@@ -1,0 +1,53 @@
+<?php
+/**
+ * Plugin Name: DigiConsent
+ * Plugin URI: https://digiconsent.me/
+ * Description: A powerful and beautiful consent management solution for WordPress with advanced features, analytics, and full customization.
+ * Version: 1.0.0
+ * Author: DigiHold
+ * Author URI: https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiconsent
+ * Text Domain: digiconsent
+ * Requires at least: 5.8
+ * Tested up to: 6.8
+ * Requires PHP: 7.4
+ * License: GPL v2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ *
+ * @package DigiConsent
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! defined( 'DIGICONSENT_VERSION' ) ) {
+	define( 'DIGICONSENT_VERSION', '1.0.0' );
+}
+if ( ! defined( 'DIGICONSENT_PLUGIN_DIR' ) ) {
+	define( 'DIGICONSENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+}
+if ( ! defined( 'DIGICONSENT_PLUGIN_URL' ) ) {
+	define( 'DIGICONSENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+}
+if ( ! defined( 'DIGICONSENT_PLUGIN_FILE' ) ) {
+	define( 'DIGICONSENT_PLUGIN_FILE', __FILE__ );
+}
+if ( ! defined( 'DIGICONSENT_PLUGIN_BASENAME' ) ) {
+	define( 'DIGICONSENT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+}
+
+require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent.php';
+require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-script-generator.php';
+
+require_once DIGICONSENT_PLUGIN_DIR . 'includes/helpers.php';
+
+/**
+ * Initialize the DigiConsent plugin.
+ *
+ * @return DigiConsent Singleton instance of the DigiConsent class.
+ */
+function digiconsent_init() {
+	return DigiConsent::get_instance();
+}
+
+digiconsent_init();

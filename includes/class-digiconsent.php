@@ -1,0 +1,516 @@
+<?php
+/**
+ * DigiConsent Plugin
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Main plugin class that initializes all components.
+ */
+class DigiConsent {
+	/**
+	 * Singleton instance of the class.
+	 *
+	 * @var DigiConsent|null
+	 */
+	private static $instance;
+
+	/**
+	 * Request-level cache for settings to avoid repeated get_option() calls.
+	 *
+	 * @var array|null
+	 */
+	private static $settings_cache = null;
+
+	/**
+	 * Plugin name identifier.
+	 *
+	 * @var string
+	 */
+	private $plugin_name = 'digiconsent';
+
+	/**
+	 * Get singleton instance of the DigiConsent class.
+	 *
+	 * @return DigiConsent Singleton instance.
+	 */
+	public static function get_instance() {
+		if ( is_null( self::$instance ) ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	/**
+	 * Constructor to initialize the plugin.
+	 */
+	private function __construct() {
+		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-database.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-consent.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-scripts.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-analytics.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-review-notice.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-admin.php';
+
+		register_activation_hook( DIGICONSENT_PLUGIN_FILE, array( $this, 'plugin_activation' ) );
+		register_deactivation_hook( DIGICONSENT_PLUGIN_FILE, array( $this, 'plugin_deactivation' ) );
+
+		add_action( 'init', array( $this, 'init' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
+		add_action( 'wp_footer', array( $this, 'render_cookie_banner' ), 999 );
+		add_action( 'digiconsent_daily_cleanup', array( 'DigiConsent_Database', 'cleanup_old_logs' ) );
+	}
+
+	/**
+	 * Handle plugin activation.
+	 */
+	public function plugin_activation() {
+		DigiConsent_Database::create_tables();
+		$this->set_default_options();
+		flush_rewrite_rules();
+
+		// Schedule daily cleanup cron job
+		if ( ! wp_next_scheduled( 'digiconsent_daily_cleanup' ) ) {
+			wp_schedule_event( time(), 'daily', 'digiconsent_daily_cleanup' );
+		}
+	}
+
+	/**
+	 * Handle plugin deactivation.
+	 */
+	public function plugin_deactivation() {
+		flush_rewrite_rules();
+
+		// Clear scheduled cron jobs
+		wp_clear_scheduled_hook( 'digiconsent_daily_cleanup' );
+	}
+
+	/**
+	 * Get default plugin options.
+	 *
+	 * @return array Default plugin options.
+	 */
+	private function get_default_options() {
+		$default_logo = DIGICONSENT_PLUGIN_URL . 'assets/images/cookies.svg';
+		$default_manage_icon = DIGICONSENT_PLUGIN_URL . 'assets/images/cookie.svg';
+
+		$defaults = array(
+			'layout'                 => 'bottom',
+			'position'               => 'left',
+			'background_color'       => '#FFFFFF',
+			'pre_heading_color'      => '#52555A',
+			'heading_color'          => '#111827',
+			'text_color'             => '#1F2937',
+			'button_style'           => 'rounded',
+			'border_radius'          => '12px',
+			'box_shadow'             => true,
+			'overlay_opacity'        => '50',
+			'animation_type'         => 'slide',
+			'animation_speed'        => '400',
+			'show_logo'              => true,
+			'logo_url'               => $default_logo,
+			'logo_width'             => '100px',
+			'logo_height'            => '64px',
+			'pre_heading_text'       => __( 'Hi there!', 'digiconsent' ),
+			'heading_text'           => __( 'We\'re the cookies!', 'digiconsent' ),
+			'description_text'       => __( 'We need to know if we can keep you company during this visit. We are useful for making this site work.', 'digiconsent' ),
+			'accept_button_text'     => __( 'Ok For Me', 'digiconsent' ),
+			'reject_button_text'     => __( 'No Thanks', 'digiconsent' ),
+			'settings_button_text'   => __( 'Let Me Choose', 'digiconsent' ),
+			'close_button_text'      => __( 'Close', 'digiconsent' ),
+			'show_accept_button'     => true,
+			'show_reject_button'     => true,
+			'show_settings_button'   => true,
+			'reject_button_color'    => '#ffffff',
+			'reject_button_hover_color' => '#e9e9e9',
+			'reject_button_text_color' => '#111827',
+			'reject_button_hover_text_color' => '#111827',
+			'settings_button_color'  => '#ffffff',
+			'settings_button_hover_color' => '#e9e9e9',
+			'settings_button_text_color' => '#111827',
+			'settings_button_hover_text_color' => '#111827',
+			'accept_button_color'    => '#3ca47d',
+			'accept_button_hover_color' => '#64748b',
+			'accept_button_text_color' => '#FFFFFF',
+			'accept_button_hover_text_color' => '#FFFFFF',
+			'consent_expiry'         => 365,
+			'privacy_policy_page'    => 0,
+			'privacy_policy_text'    => __( 'Privacy Policy', 'digiconsent' ),
+			'consent_behavior'       => 'notice-only',
+			'enable_gcm'             => false,
+			'gcm_default_state'      => 'denied',
+			'cookie_categories'      => array(
+				'necessary'  => array(
+					'enabled'         => true,
+					'default_state'   => true,
+					'name'            => __( 'Necessary Cookies', 'digiconsent' ),
+					'description'     => __( 'Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas. The website cannot function properly without these cookies.', 'digiconsent' ),
+					'head_scripts'    => '',
+					'body_scripts'    => '',
+					'footer_scripts'  => '',
+				),
+				'analytics'  => array(
+					'enabled'         => true,
+					'default_state'   => false,
+					'name'            => __( 'Analytics Cookies', 'digiconsent' ),
+					'description'     => __( 'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website.', 'digiconsent' ),
+					'head_scripts'    => '',
+					'body_scripts'    => '',
+					'footer_scripts'  => '',
+				),
+				'marketing'  => array(
+					'enabled'         => true,
+					'default_state'   => false,
+					'name'            => __( 'Marketing Cookies', 'digiconsent' ),
+					'description'     => __( 'Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user.', 'digiconsent' ),
+					'head_scripts'    => '',
+					'body_scripts'    => '',
+					'footer_scripts'  => '',
+				),
+				'functional' => array(
+					'enabled'         => true,
+					'default_state'   => false,
+					'name'            => __( 'Functional Cookies', 'digiconsent' ),
+					'description'     => __( 'Functional cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third party providers.', 'digiconsent' ),
+					'head_scripts'    => '',
+					'body_scripts'    => '',
+					'footer_scripts'  => '',
+				),
+			),
+			'enable_analytics'       => true,
+			'log_consent'            => true,
+			'log_retention_days'     => 730,
+		);
+
+		return apply_filters( 'digiconsent_default_settings', $defaults );
+	}
+
+	/**
+	 * Set default plugin options.
+	 */
+	private function set_default_options() {
+		add_option( 'digiconsent_settings', $this->get_default_options() );
+	}
+
+	/**
+	 * Get cached settings to avoid repeated database queries.
+	 *
+	 * @return array Plugin settings.
+	 */
+	public static function get_cached_settings() {
+		if ( null === self::$settings_cache ) {
+			self::$settings_cache = get_option( 'digiconsent_settings', array() );
+		}
+		return self::$settings_cache;
+	}
+
+	/**
+	 * Get plugin settings merged with defaults.
+	 *
+	 * @return array Plugin settings with defaults applied.
+	 */
+	private function get_settings_with_defaults() {
+		$defaults = $this->get_default_options();
+		$saved    = self::get_cached_settings();
+
+		if ( empty( $saved ) ) {
+			return $defaults;
+		}
+
+		foreach ( $defaults as $key => $default_value ) {
+			if ( ! isset( $saved[ $key ] ) || ( is_string( $saved[ $key ] ) && '' === $saved[ $key ] ) ) {
+				$saved[ $key ] = $default_value;
+			} elseif ( is_array( $default_value ) && is_array( $saved[ $key ] ) ) {
+				$saved[ $key ] = array_replace_recursive( $default_value, $saved[ $key ] );
+			}
+		}
+
+		return $saved;
+	}
+
+	/**
+	 * Initialize plugin components.
+	 */
+	public function init() {
+		DigiConsent_Consent::get_instance();
+		DigiConsent_Scripts::get_instance();
+		DigiConsent_Analytics::get_instance();
+		DigiConsent_Admin::get_instance();
+		DigiConsent_Review_Notice::instance();
+	}
+
+	/**
+	 * Enqueue frontend assets.
+	 */
+	public function enqueue_frontend_assets() {
+		$show_banner = $this->should_show_banner();
+		$show_modal  = $this->should_show_modal();
+
+		// If neither banner nor modal should be shown, don't load any assets.
+		if ( ! $show_banner && ! $show_modal ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'digiconsent-front',
+			DIGICONSENT_PLUGIN_URL . 'assets/css/front.css',
+			array(),
+			DIGICONSENT_VERSION
+		);
+
+		// Get settings - use geolocation-based config if Pro is active.
+		if ( class_exists( 'DigiConsent_Pro_Geolocation' ) ) {
+			$base_settings = $this->get_settings_with_defaults();
+			$config        = DigiConsent_Pro_Geolocation::get_active_banner_config();
+			$settings      = array_merge( $base_settings, $config );
+		} else {
+			$settings = $this->get_settings_with_defaults();
+		}
+
+		$custom_css = $this->generate_custom_css( $settings );
+		wp_add_inline_style( 'digiconsent-front', $custom_css );
+
+		wp_enqueue_script(
+			'digiconsent-front',
+			DIGICONSENT_PLUGIN_URL . 'assets/js/front.js',
+			array(),
+			DIGICONSENT_VERSION,
+			true
+		);
+
+		// Prepare clean frontend settings without recursive data.
+		$frontend_settings = $this->prepare_frontend_settings( $settings );
+
+		wp_localize_script(
+			'digiconsent-front',
+			'digiconsentData',
+			array(
+				'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
+				'nonce'           => wp_create_nonce( 'digiconsent-nonce' ),
+				'settings'        => $frontend_settings,
+				'consentExpiry'   => intval( $settings['consent_expiry'] ),
+				'policyVersion'   => isset( $settings['policy_version'] ) ? $settings['policy_version'] : '1.0',
+				'i18n'            => array(
+					'cookiePreferences'     => __( 'Cookie Preferences', 'digiconsent' ),
+					'failedToSaveConsent'   => __( 'DigiConsent: Failed to save consent to server', 'digiconsent' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Prepare clean frontend settings without recursive data.
+	 *
+	 * @param array $settings Plugin settings.
+	 * @return array Clean settings for frontend.
+	 */
+	private function prepare_frontend_settings( $settings ) {
+		$cookie_categories = array();
+		$valid_categories  = array( 'necessary', 'analytics', 'marketing', 'functional' );
+
+		if ( isset( $settings['cookie_categories'] ) && is_array( $settings['cookie_categories'] ) ) {
+			foreach ( $settings['cookie_categories'] as $key => $category ) {
+				// Only process valid cookie category keys.
+				if ( ! in_array( $key, $valid_categories, true ) ) {
+					continue;
+				}
+
+				// Only include essential category data for frontend consent tracking.
+				if ( is_array( $category ) ) {
+					$cookie_categories[ $key ] = array(
+						'enabled'       => isset( $category['enabled'] ) ? (bool) $category['enabled'] : false,
+						'default_state' => isset( $category['default_state'] ) ? (bool) $category['default_state'] : false,
+					);
+				}
+			}
+		}
+
+		$frontend_settings = array(
+			'consent_behavior'  => isset( $settings['consent_behavior'] ) ? $settings['consent_behavior'] : 'notice-only',
+			'cookie_categories' => $cookie_categories,
+		);
+
+		/**
+		 * Filter frontend settings before passing to JavaScript.
+		 *
+		 * Allows Pro or other extensions to add additional settings.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param array $frontend_settings Prepared frontend settings.
+		 * @param array $settings          Full plugin settings array.
+		 */
+		return apply_filters( 'digiconsent_frontend_settings', $frontend_settings, $settings );
+	}
+
+	/**
+	 * Generate custom CSS based on plugin settings.
+	 *
+	 * @param array $settings Plugin settings.
+	 * @return string Generated CSS.
+	 */
+	private function generate_custom_css( $settings ) {
+		$css = ':root {';
+
+		$css .= '--digiconsent-bg-color: ' . esc_attr( $settings['background_color'] ) . ';';
+		$css .= '--digiconsent-pre-heading-color: ' . esc_attr( $settings['pre_heading_color'] ) . ';';
+		$css .= '--digiconsent-heading-color: ' . esc_attr( $settings['heading_color'] ) . ';';
+		$css .= '--digiconsent-text-color: ' . esc_attr( $settings['text_color'] ) . ';';
+		$css .= '--digiconsent-border-radius: ' . esc_attr( $settings['border_radius'] ) . ';';
+
+		$css .= '--digiconsent-accept-btn-color: ' . esc_attr( ! empty( $settings['accept_button_color'] ) ? $settings['accept_button_color'] : '#3ca47d' ) . ';';
+		$css .= '--digiconsent-accept-btn-hover-color: ' . esc_attr( ! empty( $settings['accept_button_hover_color'] ) ? $settings['accept_button_hover_color'] : '#64748b' ) . ';';
+		$css .= '--digiconsent-accept-btn-text-color: ' . esc_attr( ! empty( $settings['accept_button_text_color'] ) ? $settings['accept_button_text_color'] : '#FFFFFF' ) . ';';
+		$css .= '--digiconsent-accept-btn-hover-text-color: ' . esc_attr( ! empty( $settings['accept_button_hover_text_color'] ) ? $settings['accept_button_hover_text_color'] : '#FFFFFF' ) . ';';
+
+		$css .= '--digiconsent-reject-btn-color: ' . esc_attr( ! empty( $settings['reject_button_color'] ) ? $settings['reject_button_color'] : '#EF4444' ) . ';';
+		$css .= '--digiconsent-reject-btn-hover-color: ' . esc_attr( ! empty( $settings['reject_button_hover_color'] ) ? $settings['reject_button_hover_color'] : '#DC2626' ) . ';';
+		$css .= '--digiconsent-reject-btn-text-color: ' . esc_attr( ! empty( $settings['reject_button_text_color'] ) ? $settings['reject_button_text_color'] : '#FFFFFF' ) . ';';
+		$css .= '--digiconsent-reject-btn-hover-text-color: ' . esc_attr( ! empty( $settings['reject_button_hover_text_color'] ) ? $settings['reject_button_hover_text_color'] : '#FFFFFF' ) . ';';
+
+		$css .= '--digiconsent-settings-btn-color: ' . esc_attr( ! empty( $settings['settings_button_color'] ) ? $settings['settings_button_color'] : '#6366F1' ) . ';';
+		$css .= '--digiconsent-settings-btn-hover-color: ' . esc_attr( ! empty( $settings['settings_button_hover_color'] ) ? $settings['settings_button_hover_color'] : '#4B5563' ) . ';';
+		$css .= '--digiconsent-settings-btn-text-color: ' . esc_attr( ! empty( $settings['settings_button_text_color'] ) ? $settings['settings_button_text_color'] : '#FFFFFF' ) . ';';
+		$css .= '--digiconsent-settings-btn-hover-text-color: ' . esc_attr( ! empty( $settings['settings_button_hover_text_color'] ) ? $settings['settings_button_hover_text_color'] : '#FFFFFF' ) . ';';
+
+		if ( isset( $settings['box_shadow'] ) && ! $settings['box_shadow'] ) {
+			$css .= '--digiconsent-box-shadow: none;';
+		} else {
+			$css .= '--digiconsent-box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);';
+		}
+
+		if ( 'fullscreen' === $settings['layout'] && ! empty( $settings['overlay_opacity'] ) ) {
+			$opacity = intval( $settings['overlay_opacity'] ) / 100;
+			$css .= '--digiconsent-overlay-opacity: ' . esc_attr( $opacity ) . ';';
+		}
+
+		if ( ! empty( $settings['animation_speed'] ) ) {
+			$speed = intval( $settings['animation_speed'] );
+			$css .= '--digiconsent-animation-speed: ' . $speed . 'ms;';
+		}
+
+		if ( ! empty( $settings['logo_width'] ) ) {
+			$css .= '--digiconsent-logo-width: ' . esc_attr( $settings['logo_width'] ) . ';';
+		}
+
+		if ( ! empty( $settings['logo_height'] ) ) {
+			$css .= '--digiconsent-logo-height: ' . esc_attr( $settings['logo_height'] ) . ';';
+		}
+
+		$css .= '}';
+
+		if ( isset( $settings['show_logo'] ) && $settings['show_logo'] && ! empty( $settings['logo_url'] ) ) {
+			$css .= '.digiconsent-banner-logo img {';
+			$css .= 'width: var(--digiconsent-logo-width);';
+			$css .= 'height: var(--digiconsent-logo-height);';
+			$css .= '}';
+		}
+
+		if ( ! empty( $settings['animation_type'] ) && 'none' !== $settings['animation_type'] ) {
+			$css .= '.digiconsent-banner {';
+			$css .= 'transition: all var(--digiconsent-animation-speed) ease;';
+			$css .= '}';
+		}
+
+		return $css;
+	}
+
+	/**
+	 * Render the cookie consent banner and/or modal.
+	 */
+	public function render_cookie_banner() {
+		$show_banner = $this->should_show_banner();
+		$show_modal  = $this->should_show_modal();
+
+		// If neither banner nor modal should be shown, bail early.
+		if ( ! $show_banner && ! $show_modal ) {
+			return;
+		}
+
+		// Get settings - use geolocation-based config if Pro is active.
+		if ( class_exists( 'DigiConsent_Pro_Geolocation' ) ) {
+			$base_settings = $this->get_settings_with_defaults();
+			$config        = DigiConsent_Pro_Geolocation::get_active_banner_config();
+			$settings      = array_merge( $base_settings, $config );
+		} else {
+			$settings = $this->get_settings_with_defaults();
+		}
+
+		// Render banner if needed (for users without consent or with expired consent).
+		if ( $show_banner ) {
+			$this->load_template( 'cookie-banner.php', array( 'settings' => $settings ) );
+		}
+
+		// Always render modal if banner is shown OR if floating button is enabled.
+		if ( $show_banner || $show_modal ) {
+			$this->load_template( 'cookie-settings-modal.php', array( 'settings' => $settings ) );
+		}
+	}
+
+	/**
+	 * Load a template file with theme override support.
+	 *
+	 * @param string $template_name Template file name.
+	 * @param array  $args          Optional. Arguments to extract for template use.
+	 * @return void
+	 */
+	private function load_template( $template_name, $args = array() ) {
+		// Allow themes to override templates by placing them in theme/digiconsent/ folder.
+		$theme_template = locate_template( array( 'digiconsent/' . $template_name ) );
+
+		if ( $theme_template ) {
+			$template_path = $theme_template;
+		} else {
+			$template_path = DIGICONSENT_PLUGIN_DIR . 'templates/' . $template_name;
+		}
+
+		// Extract arguments to make them available in the template.
+		if ( ! empty( $args ) && is_array( $args ) ) {
+			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract -- Controlled extraction for template variables.
+		}
+
+		if ( file_exists( $template_path ) ) {
+			require $template_path;
+		}
+	}
+
+	/**
+	 * Check if modal should be shown (for floating button when consent exists).
+	 *
+	 * @return bool True if modal should be shown, false otherwise.
+	 */
+	private function should_show_modal() {
+		$settings = $this->get_settings_with_defaults();
+
+		// Only show modal if floating button is enabled.
+		if ( empty( $settings['show_manage_button'] ) ) {
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Determine whether to show the cookie banner.
+	 *
+	 * Cache-compatible: Always renders banner HTML, JavaScript controls visibility.
+	 *
+	 * @return bool True if banner should be shown, false otherwise.
+	 */
+	private function should_show_banner() {
+		// Let Pro geolocation filter this first (it may return false based on location).
+		$should_show = apply_filters( 'digiconsent_should_show_banner', true );
+
+		// If geolocation says don't show, respect that.
+		if ( ! $should_show ) {
+			return false;
+		}
+
+		// Always render banner HTML - JavaScript will handle visibility based on cookies.
+		// This makes the plugin compatible with page caching (WP Rocket, Cloudflare, etc.).
+		return true;
+	}
+}

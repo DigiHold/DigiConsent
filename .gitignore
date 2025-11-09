@@ -1,0 +1,5 @@
+# Dependencies
+/node_modules
+/vendor
+.DS_Store
+CLAUDE.md
