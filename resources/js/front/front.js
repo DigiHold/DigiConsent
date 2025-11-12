@@ -7,6 +7,8 @@
             this.consentExpiry = window.digiconsentData?.consentExpiry || 365;
             this.policyVersion = window.digiconsentData?.policyVersion || '1.0';
             this.i18n = window.digiconsentData?.i18n || {};
+            this.geolocation = window.digiconsentData?.geolocation || {};
+            this.locationConfig = null;
             this.banner = null;
             this.modal = null;
             this.consent = this.getConsent();
@@ -31,9 +33,15 @@
             }
         }
 
-        setup() {
+        async setup() {
             this.banner = document.getElementById('digiconsent-cookie-banner');
             this.modal = document.getElementById('digiconsent-settings-modal');
+
+            // If geolocation is enabled, fetch location-specific config first.
+            if (this.geolocation.enabled && this.geolocation.apiEndpoint) {
+                await this.fetchLocationConfig();
+            }
+
 
             // If neither banner nor modal exists, nothing to do.
             if (!this.banner && !this.modal) return;
@@ -914,6 +922,114 @@
 
             // Replace placeholder with iframe (no inline styles)
             placeholder.parentNode.replaceChild(iframe, placeholder);
+        }
+
+        /**
+         * Fetch location-specific configuration from REST API.
+         * This enables cache compatibility by determining correct settings client-side.
+         */
+        async fetchLocationConfig() {
+            try {
+                const response = await fetch(this.geolocation.apiEndpoint, {
+                    method: 'GET',
+                    credentials: 'same-origin'
+                });
+
+                if (!response.ok) {
+                    console.warn('DigiConsent: Failed to fetch location config, using defaults');
+                    return;
+                }
+
+                const data = await response.json();
+                this.locationConfig = data;
+
+                // If banner shouldn't be shown for this location, hide it
+                if (!data.should_show && this.banner) {
+                    this.banner.style.display = 'none';
+                    return;
+                }
+
+                // Apply location-specific configuration
+                if (data.config) {
+                    this.applyLocationConfig(data.config);
+                }
+
+            } catch (error) {
+                console.warn('DigiConsent: Error fetching location config', error);
+                // Continue with default config on error
+            }
+        }
+
+        /**
+         * Apply location-specific configuration to banner and settings.
+         * Updates text, buttons, and behavior based on user's location.
+         */
+        applyLocationConfig(config) {
+            // Merge location config into settings
+            this.settings = { ...this.settings, ...config };
+
+            // Update consent expiry if location-specific
+            if (config.consent_expiry) {
+                this.consentExpiry = parseInt(config.consent_expiry);
+            }
+
+            // If banner doesn't exist yet, config will be used when it's created
+            if (!this.banner) {
+                return;
+            }
+
+            // Update banner text elements
+            if (config.pre_heading_text) {
+                const preHeading = this.banner.querySelector('.digiconsent-banner-pre-heading');
+                if (preHeading) {
+                    preHeading.textContent = config.pre_heading_text;
+                }
+            }
+
+            if (config.heading_text) {
+                const heading = this.banner.querySelector('.digiconsent-banner-heading-text');
+                if (heading) {
+                    heading.textContent = config.heading_text;
+                }
+            }
+
+            if (config.description_text) {
+                const description = this.banner.querySelector('.digiconsent-banner-content p');
+                if (description) {
+                    description.innerHTML = config.description_text;
+                }
+            }
+
+            // Update button text and visibility
+            const acceptBtn = this.banner.querySelector('[data-action="accept"]');
+            if (acceptBtn) {
+                if (config.show_accept_button === false) {
+                    acceptBtn.style.display = 'none';
+                } else if (config.accept_button_text) {
+                    acceptBtn.textContent = config.accept_button_text;
+                }
+            }
+
+            const rejectBtn = this.banner.querySelector('[data-action="reject"]');
+            if (rejectBtn) {
+                if (config.show_reject_button === false) {
+                    rejectBtn.style.display = 'none';
+                } else if (config.reject_button_text) {
+                    rejectBtn.textContent = config.reject_button_text;
+                }
+            }
+
+            const settingsBtn = this.banner.querySelector('[data-action="settings"]');
+            if (settingsBtn) {
+                if (config.show_settings_button === false) {
+                    settingsBtn.style.display = 'none';
+                } else if (config.settings_button_text) {
+                    settingsBtn.textContent = config.settings_button_text;
+                }
+            }
+
+            // Note: Implicit acceptance for opt-out/notice-only is handled in checkConsent()
+            // to ensure banner can still be shown if configured to do so.
         }
     }
 

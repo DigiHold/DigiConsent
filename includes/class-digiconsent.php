@@ -261,14 +261,9 @@ class DigiConsent {
 			DIGICONSENT_VERSION
 		);
 
-		// Get settings - use geolocation-based config if Pro is active.
-		if ( class_exists( 'DigiConsent_Pro_Geolocation' ) ) {
-			$base_settings = $this->get_settings_with_defaults();
-			$config        = DigiConsent_Pro_Geolocation::get_active_banner_config();
-			$settings      = array_merge( $base_settings, $config );
-		} else {
-			$settings = $this->get_settings_with_defaults();
-		}
+		// For cache compatibility, always use global settings.
+		// Location-specific config will be fetched client-side via REST API when geolocation is enabled.
+		$settings = $this->get_settings_with_defaults();
 
 		$custom_css = $this->generate_custom_css( $settings );
 		wp_add_inline_style( 'digiconsent-front', $custom_css );
@@ -284,20 +279,33 @@ class DigiConsent {
 		// Prepare clean frontend settings without recursive data.
 		$frontend_settings = $this->prepare_frontend_settings( $settings );
 
+		// Check if geolocation is enabled for client-side detection.
+		$geolocation_enabled = isset( $settings['enable_geolocation'] ) && $settings['enable_geolocation'];
+
+		$localize_data = array(
+			'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
+			'nonce'           => wp_create_nonce( 'digiconsent-nonce' ),
+			'settings'        => $frontend_settings,
+			'consentExpiry'   => intval( $settings['consent_expiry'] ),
+			'policyVersion'   => isset( $settings['policy_version'] ) ? $settings['policy_version'] : '1.0',
+			'i18n'            => array(
+				'cookiePreferences'     => __( 'Cookie Preferences', 'digiconsent' ),
+				'failedToSaveConsent'   => __( 'DigiConsent: Failed to save consent to server', 'digiconsent' ),
+			),
+		);
+
+		// Add geolocation config if enabled.
+		if ( $geolocation_enabled ) {
+			$localize_data['geolocation'] = array(
+				'enabled'     => true,
+				'apiEndpoint' => rest_url( 'digiconsent/v1/config' ),
+			);
+		}
+
 		wp_localize_script(
 			'digiconsent-front',
 			'digiconsentData',
-			array(
-				'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
-				'nonce'           => wp_create_nonce( 'digiconsent-nonce' ),
-				'settings'        => $frontend_settings,
-				'consentExpiry'   => intval( $settings['consent_expiry'] ),
-				'policyVersion'   => isset( $settings['policy_version'] ) ? $settings['policy_version'] : '1.0',
-				'i18n'            => array(
-					'cookiePreferences'     => __( 'Cookie Preferences', 'digiconsent' ),
-					'failedToSaveConsent'   => __( 'DigiConsent: Failed to save consent to server', 'digiconsent' ),
-				),
-			)
+			$localize_data
 		);
 	}
 
@@ -430,14 +438,9 @@ class DigiConsent {
 			return;
 		}
 
-		// Get settings - use geolocation-based config if Pro is active.
-		if ( class_exists( 'DigiConsent_Pro_Geolocation' ) ) {
-			$base_settings = $this->get_settings_with_defaults();
-			$config        = DigiConsent_Pro_Geolocation::get_active_banner_config();
-			$settings      = array_merge( $base_settings, $config );
-		} else {
-			$settings = $this->get_settings_with_defaults();
-		}
+		// For cache compatibility, always use global settings.
+		// Location-specific config will be fetched client-side via REST API when geolocation is enabled.
+		$settings = $this->get_settings_with_defaults();
 
 		// Render banner if needed (for users without consent or with expired consent).
 		if ( $show_banner ) {

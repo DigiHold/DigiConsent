@@ -87,11 +87,16 @@ class DigiConsent_Scripts {
 			return;
 		}
 
-		// Get consent behavior - use geolocation-based config if Pro is active.
-		if ( class_exists( 'DigiConsent_Pro_Geolocation' ) ) {
-			$config = DigiConsent_Pro_Geolocation::get_active_banner_config();
-			$consent_behavior = isset( $config['consent_behavior'] ) ? $config['consent_behavior'] : 'notice-only';
+		// Get consent behavior.
+		// For cache compatibility when geolocation is enabled, use opt-in (most restrictive).
+		// This ensures scripts are blocked until JavaScript determines the correct behavior based on location.
+		$geolocation_enabled = isset( $settings['enable_geolocation'] ) && $settings['enable_geolocation'];
+
+		if ( $geolocation_enabled ) {
+			// Use opt-in behavior for cache compatibility - scripts blocked until JS enables them.
+			$consent_behavior = 'opt-in';
 		} else {
+			// No geolocation - use global consent behavior.
 			$consent_behavior = isset( $settings['consent_behavior'] ) ? $settings['consent_behavior'] : 'notice-only';
 		}
 
