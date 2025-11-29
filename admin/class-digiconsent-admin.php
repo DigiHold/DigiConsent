@@ -246,17 +246,18 @@ class DigiConsent_Admin {
 		$sanitized = array();
 
 		foreach ( $input as $key => $value ) {
-			// Handle cookie categories (preserve structure).
+			// Handle cookie categories (sanitize nested structure).
 			if ( 'cookie_categories' === $key && is_array( $value ) ) {
-				$sanitized[ $key ] = $value;
+				$sanitized[ $key ] = $this->sanitize_cookie_categories( $value );
 			}
-			// Handle location rules (Pro feature - preserve structure).
+			// Handle location rules (Pro feature - sanitize nested structure).
 			elseif ( 'location_rules' === $key && is_array( $value ) ) {
-				$sanitized[ $key ] = $value;
+				$sanitized[ $key ] = $this->sanitize_location_rules( $value );
 			}
-			// Handle textareas that allow HTML/scripts.
+			// Handle textareas that allow HTML/scripts (admin capability already verified).
 			elseif ( in_array( $key, array( 'head_scripts', 'body_scripts', 'footer_scripts', 'description' ), true ) ) {
-				$sanitized[ $key ] = $value;
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				$sanitized[ $key ] = is_string( $value ) ? $value : '';
 			}
 			// Handle arrays (but don't use array_map for nested arrays).
 			elseif ( is_array( $value ) ) {
@@ -303,6 +304,73 @@ class DigiConsent_Admin {
 
 		// Allow Pro plugin to filter settings before saving.
 		return apply_filters( 'digiconsent_sanitize_settings', $merged, $input, $existing_settings );
+	}
+
+	/**
+	 * Sanitize cookie categories array.
+	 *
+	 * @param array $categories Cookie categories array.
+	 * @return array Sanitized cookie categories.
+	 */
+	private function sanitize_cookie_categories( $categories ) {
+		if ( ! is_array( $categories ) ) {
+			return array();
+		}
+
+		$sanitized = array();
+		$allowed_categories = array( 'necessary', 'analytics', 'marketing', 'functional' );
+
+		foreach ( $categories as $category_key => $category_data ) {
+			// Only allow valid category keys.
+			if ( ! in_array( $category_key, $allowed_categories, true ) || ! is_array( $category_data ) ) {
+				continue;
+			}
+
+			// Scripts are intentionally not sanitized as they need to contain custom JavaScript/HTML.
+			// Only admins with manage_options capability can save these settings.
+			// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$head_scripts   = isset( $category_data['head_scripts'] ) && is_string( $category_data['head_scripts'] ) ? $category_data['head_scripts'] : '';
+			$body_scripts   = isset( $category_data['body_scripts'] ) && is_string( $category_data['body_scripts'] ) ? $category_data['body_scripts'] : '';
+			$footer_scripts = isset( $category_data['footer_scripts'] ) && is_string( $category_data['footer_scripts'] ) ? $category_data['footer_scripts'] : '';
+			// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+			$sanitized[ $category_key ] = array(
+				'enabled'                => ! empty( $category_data['enabled'] ),
+				'default_state'          => ! empty( $category_data['default_state'] ),
+				'name'                   => isset( $category_data['name'] ) ? sanitize_text_field( $category_data['name'] ) : '',
+				'description'            => isset( $category_data['description'] ) ? wp_kses_post( $category_data['description'] ) : '',
+				'head_scripts'           => $head_scripts,
+				'body_scripts'           => $body_scripts,
+				'footer_scripts'         => $footer_scripts,
+				'gtm_id'                 => isset( $category_data['gtm_id'] ) ? sanitize_text_field( $category_data['gtm_id'] ) : '',
+				'ga4_id'                 => isset( $category_data['ga4_id'] ) ? sanitize_text_field( $category_data['ga4_id'] ) : '',
+				'hotjar_id'              => isset( $category_data['hotjar_id'] ) ? sanitize_text_field( $category_data['hotjar_id'] ) : '',
+				'facebook_pixel_id'      => isset( $category_data['facebook_pixel_id'] ) ? sanitize_text_field( $category_data['facebook_pixel_id'] ) : '',
+				'tiktok_pixel_id'        => isset( $category_data['tiktok_pixel_id'] ) ? sanitize_text_field( $category_data['tiktok_pixel_id'] ) : '',
+				'linkedin_partner_id'    => isset( $category_data['linkedin_partner_id'] ) ? sanitize_text_field( $category_data['linkedin_partner_id'] ) : '',
+				'google_maps_api_key'    => isset( $category_data['google_maps_api_key'] ) ? sanitize_text_field( $category_data['google_maps_api_key'] ) : '',
+				'recaptcha_site_key'     => isset( $category_data['recaptcha_site_key'] ) ? sanitize_text_field( $category_data['recaptcha_site_key'] ) : '',
+				'intercom_app_id'        => isset( $category_data['intercom_app_id'] ) ? sanitize_text_field( $category_data['intercom_app_id'] ) : '',
+				'zendesk_key'            => isset( $category_data['zendesk_key'] ) ? sanitize_text_field( $category_data['zendesk_key'] ) : '',
+			);
+		}
+
+		return $sanitized;
+	}
+
+	/**
+	 * Sanitize location rules array.
+	 *
+	 * @param array $rules Location rules array.
+	 * @return array Sanitized location rules.
+	 */
+	private function sanitize_location_rules( $rules ) {
+		if ( ! is_array( $rules ) ) {
+			return array();
+		}
+
+		// Allow Pro plugin to sanitize location rules (Pro feature).
+		return apply_filters( 'digiconsent_sanitize_location_rules', $rules );
 	}
 
 	/**
@@ -362,12 +430,15 @@ class DigiConsent_Admin {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions', 'digiconsent' ) ) );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Complex JSON data sanitized after decoding
-		$settings = isset( $_POST['settings'] ) ? json_decode( wp_unslash( $_POST['settings'] ), true ) : array();
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Complex JSON data sanitized below
+		$settings_raw = isset( $_POST['settings'] ) ? json_decode( wp_unslash( $_POST['settings'] ), true ) : array();
 
-		if ( empty( $settings ) ) {
+		if ( empty( $settings_raw ) || ! is_array( $settings_raw ) ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid settings data', 'digiconsent' ) ) );
 		}
+
+		// Sanitize settings using the existing sanitization method.
+		$settings = $this->sanitize_settings( $settings_raw );
 
 		update_option( 'digiconsent_settings', $settings );
 
@@ -405,12 +476,12 @@ class DigiConsent_Admin {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions', 'digiconsent' ) ) );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Complex JSON data validated after decoding
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Complex JSON data sanitized after decoding
 		$import_data = isset( $_POST['import_data'] ) ? json_decode( wp_unslash( $_POST['import_data'] ), true ) : array();
 
-		// Validate import data structure.
-		if ( empty( $import_data ) || ! isset( $import_data['settings'] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid import data: Missing settings', 'digiconsent' ) ) );
+		// Validate import data structure and JSON decode success.
+		if ( empty( $import_data ) || ! is_array( $import_data ) || ! isset( $import_data['settings'] ) ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid import data: Missing settings or malformed JSON', 'digiconsent' ) ) );
 		}
 
 		// Validate that settings is an array.
@@ -420,7 +491,7 @@ class DigiConsent_Admin {
 
 		// Optional: Check version compatibility (warn but don't block).
 		$current_version = DIGICONSENT_VERSION;
-		$import_version = isset( $import_data['version'] ) ? $import_data['version'] : '';
+		$import_version = isset( $import_data['version'] ) ? sanitize_text_field( $import_data['version'] ) : '';
 		$version_mismatch = false;
 
 		if ( ! empty( $import_version ) && version_compare( $import_version, $current_version, '!=' ) ) {
@@ -460,8 +531,8 @@ class DigiConsent_Admin {
 			$message .= ' ' . sprintf(
 				/* translators: 1: Imported version, 2: Current version */
 				__( 'Note: Settings were exported from version %1$s but you are running version %2$s. Please verify your settings.', 'digiconsent' ),
-				$import_version,
-				$current_version
+				esc_html( $import_version ),
+				esc_html( $current_version )
 			);
 		}
 
@@ -497,14 +568,27 @@ class DigiConsent_Admin {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Complex array sanitized field-by-field below
 		$cookie_categories_data = isset( $_POST['cookie_categories'][ $category ] ) ? wp_unslash( $_POST['cookie_categories'][ $category ] ) : array();
 
+		// Validate that cookie_categories_data is an array.
+		if ( ! is_array( $cookie_categories_data ) ) {
+			$cookie_categories_data = array();
+		}
+
+		// Scripts are intentionally not sanitized as they need to contain custom JavaScript/HTML code.
+		// Only admins with manage_options capability can save these (verified above).
+		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$head_scripts   = isset( $cookie_categories_data['head_scripts'] ) && is_string( $cookie_categories_data['head_scripts'] ) ? $cookie_categories_data['head_scripts'] : '';
+		$body_scripts   = isset( $cookie_categories_data['body_scripts'] ) && is_string( $cookie_categories_data['body_scripts'] ) ? $cookie_categories_data['body_scripts'] : '';
+		$footer_scripts = isset( $cookie_categories_data['footer_scripts'] ) && is_string( $cookie_categories_data['footer_scripts'] ) ? $cookie_categories_data['footer_scripts'] : '';
+		// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
 		$category_settings = array(
 			'enabled'         => isset( $cookie_categories_data['enabled'] ) ? true : false,
 			'default_state'   => isset( $cookie_categories_data['default_state'] ) ? true : false,
 			'name'            => isset( $cookie_categories_data['name'] ) ? sanitize_text_field( $cookie_categories_data['name'] ) : '',
 			'description'     => isset( $cookie_categories_data['description'] ) ? wp_kses_post( $cookie_categories_data['description'] ) : '',
-			'head_scripts'    => isset( $cookie_categories_data['head_scripts'] ) ? $cookie_categories_data['head_scripts'] : '',
-			'body_scripts'    => isset( $cookie_categories_data['body_scripts'] ) ? $cookie_categories_data['body_scripts'] : '',
-			'footer_scripts'  => isset( $cookie_categories_data['footer_scripts'] ) ? $cookie_categories_data['footer_scripts'] : '',
+			'head_scripts'    => $head_scripts,
+			'body_scripts'    => $body_scripts,
+			'footer_scripts'  => $footer_scripts,
 		);
 
 		// Save quick-add fields for analytics category

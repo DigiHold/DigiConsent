@@ -2,9 +2,9 @@
 Contributors: digihold
 Tags: gdpr, cookie consent, privacy, cookie banner, compliance
 Requires at least: 5.8
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -150,6 +150,121 @@ We take privacy seriously:
 * PHP 7.4 or higher
 * Modern browser (Chrome, Firefox, Safari, Edge)
 
+= Source Code =
+
+This plugin uses compiled/minified JavaScript and CSS files for optimal performance. The source code for all compiled assets is included in the plugin's `resources` directory:
+
+* **JavaScript Source Files:**
+  - `resources/js/admin/admin.js` - Compiled to `assets/js/admin.js`
+  - `resources/js/front/front.js` - Compiled to `assets/js/front.js`
+  - `resources/js/admin/review-notice.js` - Compiled to `assets/js/review-notice.js`
+  - `resources/js/vendor/chart.js` - Compiled to `assets/js/chart.min.js` (Chart.js library v4.5.1)
+  - `resources/js/vendor/coloris.js` - Compiled to `assets/js/coloris.min.js` (Coloris color picker library)
+
+* **CSS Source Files:**
+  - `resources/css/admin/admin.css` - Compiled to `assets/css/admin.css`
+  - `resources/css/front/front.css` - Compiled to `assets/css/front.css`
+  - `resources/css/admin/review-notice.css` - Compiled to `assets/css/review-notice.css`
+  - `resources/css/vendor/coloris.css` - Compiled to `assets/css/coloris.min.css` (Coloris styles)
+
+**Third-Party Libraries:**
+- Chart.js (v4.5.1) - MIT License - https://github.com/chartjs/Chart.js
+- Coloris - MIT License - https://github.com/mdbassit/Coloris
+
+**Build Instructions:**
+The plugin uses npm for dependency management and build processes. To rebuild the assets from source:
+
+1. Install Node.js and npm
+2. Run `npm install` in the plugin directory
+3. Run `npm run build` to compile all assets
+4. Individual assets can be built with `npm run build:css-admin`, `npm run build:js-front`, etc.
+
+See `package.json` for all available build commands.
+
+== External Services ==
+
+**IMPORTANT:** DigiConsent itself does not connect to any external services. However, it provides optional integration templates that allow users to add third-party tracking and analytics scripts to their cookie categories. These scripts are only loaded when users provide the necessary IDs/keys and when visitors consent to the respective cookie category.
+
+When you configure these optional integrations, the following external services may be contacted:
+
+= Analytics Services (Optional) =
+
+**Google Analytics 4**
+* **Purpose:** Web analytics and tracking
+* **Data Sent:** User behavior, page views, events (configured by site owner)
+* **When:** Only when visitor consents to analytics cookies AND site owner has configured a GA4 Measurement ID
+* **Privacy Policy:** https://policies.google.com/privacy
+* **Terms of Service:** https://marketingplatform.google.com/about/analytics/terms/us/
+
+**Google Tag Manager**
+* **Purpose:** Tag and script management
+* **Data Sent:** Varies based on configured tags
+* **When:** Only when visitor consents to analytics cookies AND site owner has configured a GTM Container ID
+* **Privacy Policy:** https://policies.google.com/privacy
+* **Terms of Service:** https://marketingplatform.google.com/about/analytics/terms/us/
+
+**Hotjar**
+* **Purpose:** Behavior analytics and user feedback
+* **Data Sent:** User interactions, heatmaps, session recordings
+* **When:** Only when visitor consents to analytics cookies AND site owner has configured a Hotjar Site ID
+* **Privacy Policy:** https://www.hotjar.com/legal/policies/privacy/
+* **Terms of Service:** https://www.hotjar.com/legal/policies/terms-of-service/
+
+= Marketing Services (Optional) =
+
+**Facebook Pixel**
+* **Purpose:** Ad tracking and conversion measurement
+* **Data Sent:** Page views, events, user behavior
+* **When:** Only when visitor consents to marketing cookies AND site owner has configured a Facebook Pixel ID
+* **Privacy Policy:** https://www.facebook.com/privacy/policy/
+* **Terms of Service:** https://www.facebook.com/legal/terms
+
+**LinkedIn Insight Tag**
+* **Purpose:** LinkedIn ad tracking and analytics
+* **Data Sent:** Page views, conversions, demographic data
+* **When:** Only when visitor consents to marketing cookies AND site owner has configured a LinkedIn Partner ID
+* **Privacy Policy:** https://www.linkedin.com/legal/privacy-policy
+* **Terms of Service:** https://www.linkedin.com/legal/user-agreement
+
+**TikTok Pixel**
+* **Purpose:** TikTok ad tracking and analytics
+* **Data Sent:** Page views, events, conversions
+* **When:** Only when visitor consents to marketing cookies AND site owner has configured a TikTok Pixel ID
+* **Privacy Policy:** https://www.tiktok.com/legal/privacy-policy
+* **Terms of Service:** https://www.tiktok.com/legal/terms-of-use
+
+= Functional Services (Optional) =
+
+**Google Maps**
+* **Purpose:** Interactive maps display
+* **Data Sent:** Location requests, map interactions
+* **When:** Only when visitor consents to functional cookies AND site owner has configured a Google Maps API Key
+* **Privacy Policy:** https://policies.google.com/privacy
+* **Terms of Service:** https://cloud.google.com/maps-platform/terms
+
+**Google reCAPTCHA**
+* **Purpose:** Spam and bot prevention
+* **Data Sent:** User interaction data, browser information
+* **When:** Only when visitor consents to functional cookies AND site owner has configured a reCAPTCHA Site Key
+* **Privacy Policy:** https://policies.google.com/privacy
+* **Terms of Service:** https://policies.google.com/terms
+
+**Intercom**
+* **Purpose:** Customer messaging and support
+* **Data Sent:** User information, messages, behavior data
+* **When:** Only when visitor consents to functional cookies AND site owner has configured an Intercom App ID
+* **Privacy Policy:** https://www.intercom.com/legal/privacy
+* **Terms of Service:** https://www.intercom.com/legal/terms-and-policies
+
+**Zendesk Chat**
+* **Purpose:** Customer support chat
+* **Data Sent:** Chat messages, user information
+* **When:** Only when visitor consents to functional cookies AND site owner has configured a Zendesk Key
+* **Privacy Policy:** https://www.zendesk.com/company/agreements-and-terms/privacy-notice/
+* **Terms of Service:** https://www.zendesk.com/company/agreements-and-terms/master-subscription-agreement/
+
+**Note:** All of these integrations are completely optional. DigiConsent does not send any data to these services unless you explicitly configure the integration AND visitors provide consent. You are responsible for ensuring compliance with the terms of service and privacy policies of any third-party services you choose to integrate.
+
 == Frequently Asked Questions ==
 
 = Is DigiConsent GDPR compliant? =
@@ -218,8 +333,11 @@ Yes, DigiConsent is fully translation-ready and works with WPML, Polylang, and o
 
 == Upgrade Notice ==
 
+= 1.0.1 =
+* Fixed: Review issues.
+
 = 1.0.0 =
-First release of DigiConsent - Professional GDPR cookie consent for WordPress!
+First release
 
 == Upgrade to Pro ==
 

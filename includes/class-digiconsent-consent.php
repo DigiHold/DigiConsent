@@ -64,15 +64,19 @@ class DigiConsent_Consent {
 	public function ajax_save_consent() {
 		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON data validated after decoding
-		$consent_data = isset( $_POST['consent_data'] ) ? json_decode( wp_unslash( $_POST['consent_data'] ), true ) : array();
-		$user_id      = isset( $_POST['user_id'] ) ? sanitize_text_field( wp_unslash( $_POST['user_id'] ) ) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON data sanitized below
+		$consent_data_raw = isset( $_POST['consent_data'] ) ? json_decode( wp_unslash( $_POST['consent_data'] ), true ) : array();
+		$user_id          = isset( $_POST['user_id'] ) ? sanitize_text_field( wp_unslash( $_POST['user_id'] ) ) : '';
 
-		if ( empty( $consent_data ) ) {
+		// Validate JSON decode success and data structure.
+		if ( empty( $consent_data_raw ) || ! is_array( $consent_data_raw ) ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid consent data', 'digiconsent' ) ) );
 		}
 
-		// Add user ID to consent data for analytics
+		// Sanitize consent data.
+		$consent_data = $this->sanitize_consent_data( $consent_data_raw );
+
+		// Add user ID to consent data for analytics.
 		$consent_data['user_id'] = $user_id;
 
 		$result = self::save_consent( $consent_data );
@@ -125,6 +129,36 @@ class DigiConsent_Consent {
 	}
 
 	/**
+	 * Sanitize consent data.
+	 *
+	 * @param array $data Raw consent data.
+	 * @return array Sanitized consent data.
+	 */
+	private function sanitize_consent_data( $data ) {
+		if ( ! is_array( $data ) ) {
+			return array();
+		}
+
+		$sanitized = array(
+			'policy_version' => isset( $data['policy_version'] ) ? sanitize_text_field( $data['policy_version'] ) : '1.0',
+			'user_id'        => isset( $data['user_id'] ) ? sanitize_text_field( $data['user_id'] ) : '',
+			'categories'     => array(),
+		);
+
+		// Sanitize categories (boolean values for each category).
+		if ( isset( $data['categories'] ) && is_array( $data['categories'] ) ) {
+			$allowed_categories = array( 'necessary', 'analytics', 'marketing', 'functional' );
+			foreach ( $allowed_categories as $category ) {
+				if ( isset( $data['categories'][ $category ] ) ) {
+					$sanitized['categories'][ $category ] = (bool) $data['categories'][ $category ];
+				}
+			}
+		}
+
+		return $sanitized;
+	}
+
+	/**
 	 * Get user consent data.
 	 *
 	 * @return array User consent data.
@@ -144,18 +178,13 @@ class DigiConsent_Consent {
 			return true;
 		}
 
-		if ( ! isset( $_COOKIE['digiconsent_consent'] ) ) {
+		$consent_cookie = self::get_consent_cookie();
+
+		if ( ! $consent_cookie || ! isset( $consent_cookie['categories'] ) ) {
 			return false;
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cookie contains JSON, validated after decoding
-		$consent = json_decode( wp_unslash( $_COOKIE['digiconsent_consent'] ), true );
-
-		if ( ! is_array( $consent ) || ! isset( $consent['categories'] ) ) {
-			return false;
-		}
-
-		return isset( $consent['categories'][ $category ] ) && $consent['categories'][ $category ];
+		return isset( $consent_cookie['categories'][ $category ] ) && $consent_cookie['categories'][ $category ];
 	}
 
 	/**
@@ -168,7 +197,46 @@ class DigiConsent_Consent {
 			return null;
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cookie contains JSON, validated after decoding
-		return json_decode( wp_unslash( $_COOKIE['digiconsent_consent'] ), true );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cookie contains JSON, sanitized after decoding
+		$consent_raw = json_decode( wp_unslash( $_COOKIE['digiconsent_consent'] ), true );
+
+		// Validate JSON decode success.
+		if ( ! is_array( $consent_raw ) ) {
+			return null;
+		}
+
+		// Sanitize consent cookie data.
+		return self::sanitize_consent_cookie( $consent_raw );
+	}
+
+	/**
+	 * Sanitize consent cookie data.
+	 *
+	 * @param array $data Raw consent cookie data.
+	 * @return array Sanitized consent cookie data.
+	 */
+	private static function sanitize_consent_cookie( $data ) {
+		if ( ! is_array( $data ) ) {
+			return array();
+		}
+
+		$sanitized = array(
+			'policy_version' => isset( $data['policy_version'] ) ? sanitize_text_field( $data['policy_version'] ) : '1.0',
+			'user_id'        => isset( $data['user_id'] ) ? sanitize_text_field( $data['user_id'] ) : '',
+			'categories'     => array(),
+			'timestamp'      => isset( $data['timestamp'] ) ? absint( $data['timestamp'] ) : time(),
+		);
+
+		// Sanitize categories (boolean values for each category).
+		if ( isset( $data['categories'] ) && is_array( $data['categories'] ) ) {
+			$allowed_categories = array( 'necessary', 'analytics', 'marketing', 'functional' );
+			foreach ( $allowed_categories as $category ) {
+				if ( isset( $data['categories'][ $category ] ) ) {
+					$sanitized['categories'][ $category ] = (bool) $data['categories'][ $category ];
+				}
+			}
+		}
+
+		return $sanitized;
 	}
 }

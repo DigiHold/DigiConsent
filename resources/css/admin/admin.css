@@ -1900,19 +1900,19 @@
    Responsive Design
    ========================================================================== */
 
-@media (max-width: 1530px) {
-    .digiconsent-admin-actions .text {
-        display: none;
-    }
-}
-
-@media (max-width: 1440px) {
+@media (max-width: 1580px) {
     .digiconsent-dashboard-columns {
         flex-direction: column;
     }
 
     .digiconsent-dashboard-col {
         width: 100%;
+    }
+}
+
+@media (max-width: 1530px) {
+    .digiconsent-admin-actions .text {
+        display: none;
     }
 }
 
