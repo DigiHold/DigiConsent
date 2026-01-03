@@ -2024,3 +2024,127 @@
         justify-content: center;
     }
 }
+
+/* ==========================================================================
+   Pro CTA Box
+   ========================================================================== */
+
+.digiconsent-pro-cta {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
+    border: 2px dashed #3ca47d;
+    border-radius: 12px;
+    padding: 32px;
+}
+
+.digiconsent-pro-cta h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 20px;
+
+    &::after {
+        display: none;
+    }
+}
+
+.digiconsent-pro-cta-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.digiconsent-pro-cta-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #3ca47d 0%, #2c7f91 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    .dashicons {
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+        color: #fff;
+    }
+}
+
+.digiconsent-pro-cta-text {
+    flex: 1;
+
+    h3 {
+        margin: 0 0 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #1f2d2b;
+    }
+
+    p {
+        margin: 0 0 16px;
+        font-size: 14px;
+        color: #64748b;
+        line-height: 1.6;
+    }
+}
+
+.digiconsent-pro-features {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #1f2d2b;
+        font-weight: 500;
+
+        .dashicons {
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+            color: #3ca47d;
+        }
+    }
+}
+
+.digiconsent-pro-cta .button-primary.button-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #3ca47d 0%, #2c7f91 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(60, 164, 125, 0.3);
+    transition: all 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(60, 164, 125, 0.4);
+    }
+
+    .dashicons {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .digiconsent-pro-cta-content {
+        flex-direction: column;
+    }
+
+    .digiconsent-pro-features {
+        grid-template-columns: 1fr;
+    }
+}

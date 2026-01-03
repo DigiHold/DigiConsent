@@ -254,10 +254,9 @@ class DigiConsent_Admin {
 			elseif ( 'location_rules' === $key && is_array( $value ) ) {
 				$sanitized[ $key ] = $this->sanitize_location_rules( $value );
 			}
-			// Handle textareas that allow HTML/scripts (admin capability already verified).
-			elseif ( in_array( $key, array( 'head_scripts', 'body_scripts', 'footer_scripts', 'description' ), true ) ) {
-				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-				$sanitized[ $key ] = is_string( $value ) ? $value : '';
+			// Handle description field that may contain HTML.
+			elseif ( 'description' === $key ) {
+				$sanitized[ $key ] = is_string( $value ) ? wp_kses_post( $value ) : '';
 			}
 			// Handle arrays (but don't use array_map for nested arrays).
 			elseif ( is_array( $value ) ) {
@@ -317,7 +316,7 @@ class DigiConsent_Admin {
 			return array();
 		}
 
-		$sanitized = array();
+		$sanitized          = array();
 		$allowed_categories = array( 'necessary', 'analytics', 'marketing', 'functional' );
 
 		foreach ( $categories as $category_key => $category_data ) {
@@ -326,33 +325,31 @@ class DigiConsent_Admin {
 				continue;
 			}
 
-			// Scripts are intentionally not sanitized as they need to contain custom JavaScript/HTML.
-			// Only admins with manage_options capability can save these settings.
-			// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$head_scripts   = isset( $category_data['head_scripts'] ) && is_string( $category_data['head_scripts'] ) ? $category_data['head_scripts'] : '';
-			$body_scripts   = isset( $category_data['body_scripts'] ) && is_string( $category_data['body_scripts'] ) ? $category_data['body_scripts'] : '';
-			$footer_scripts = isset( $category_data['footer_scripts'] ) && is_string( $category_data['footer_scripts'] ) ? $category_data['footer_scripts'] : '';
-			// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-
 			$sanitized[ $category_key ] = array(
-				'enabled'                => ! empty( $category_data['enabled'] ),
-				'default_state'          => ! empty( $category_data['default_state'] ),
-				'name'                   => isset( $category_data['name'] ) ? sanitize_text_field( $category_data['name'] ) : '',
-				'description'            => isset( $category_data['description'] ) ? wp_kses_post( $category_data['description'] ) : '',
-				'head_scripts'           => $head_scripts,
-				'body_scripts'           => $body_scripts,
-				'footer_scripts'         => $footer_scripts,
-				'gtm_id'                 => isset( $category_data['gtm_id'] ) ? sanitize_text_field( $category_data['gtm_id'] ) : '',
-				'ga4_id'                 => isset( $category_data['ga4_id'] ) ? sanitize_text_field( $category_data['ga4_id'] ) : '',
-				'hotjar_id'              => isset( $category_data['hotjar_id'] ) ? sanitize_text_field( $category_data['hotjar_id'] ) : '',
-				'facebook_pixel_id'      => isset( $category_data['facebook_pixel_id'] ) ? sanitize_text_field( $category_data['facebook_pixel_id'] ) : '',
-				'tiktok_pixel_id'        => isset( $category_data['tiktok_pixel_id'] ) ? sanitize_text_field( $category_data['tiktok_pixel_id'] ) : '',
-				'linkedin_partner_id'    => isset( $category_data['linkedin_partner_id'] ) ? sanitize_text_field( $category_data['linkedin_partner_id'] ) : '',
-				'google_maps_api_key'    => isset( $category_data['google_maps_api_key'] ) ? sanitize_text_field( $category_data['google_maps_api_key'] ) : '',
-				'recaptcha_site_key'     => isset( $category_data['recaptcha_site_key'] ) ? sanitize_text_field( $category_data['recaptcha_site_key'] ) : '',
-				'intercom_app_id'        => isset( $category_data['intercom_app_id'] ) ? sanitize_text_field( $category_data['intercom_app_id'] ) : '',
-				'zendesk_key'            => isset( $category_data['zendesk_key'] ) ? sanitize_text_field( $category_data['zendesk_key'] ) : '',
+				'enabled'             => ! empty( $category_data['enabled'] ),
+				'default_state'       => ! empty( $category_data['default_state'] ),
+				'name'                => isset( $category_data['name'] ) ? sanitize_text_field( $category_data['name'] ) : '',
+				'description'         => isset( $category_data['description'] ) ? wp_kses_post( $category_data['description'] ) : '',
+				'gtm_id'              => isset( $category_data['gtm_id'] ) ? sanitize_text_field( $category_data['gtm_id'] ) : '',
+				'ga4_id'              => isset( $category_data['ga4_id'] ) ? sanitize_text_field( $category_data['ga4_id'] ) : '',
+				'hotjar_id'           => isset( $category_data['hotjar_id'] ) ? sanitize_text_field( $category_data['hotjar_id'] ) : '',
+				'facebook_pixel_id'   => isset( $category_data['facebook_pixel_id'] ) ? sanitize_text_field( $category_data['facebook_pixel_id'] ) : '',
+				'tiktok_pixel_id'     => isset( $category_data['tiktok_pixel_id'] ) ? sanitize_text_field( $category_data['tiktok_pixel_id'] ) : '',
+				'linkedin_partner_id' => isset( $category_data['linkedin_partner_id'] ) ? sanitize_text_field( $category_data['linkedin_partner_id'] ) : '',
+				'google_maps_api_key' => isset( $category_data['google_maps_api_key'] ) ? sanitize_text_field( $category_data['google_maps_api_key'] ) : '',
+				'recaptcha_site_key'  => isset( $category_data['recaptcha_site_key'] ) ? sanitize_text_field( $category_data['recaptcha_site_key'] ) : '',
+				'intercom_app_id'     => isset( $category_data['intercom_app_id'] ) ? sanitize_text_field( $category_data['intercom_app_id'] ) : '',
+				'zendesk_key'         => isset( $category_data['zendesk_key'] ) ? sanitize_text_field( $category_data['zendesk_key'] ) : '',
 			);
+
+			/**
+			 * Filter to allow Pro plugin to add custom script fields to sanitized category data.
+			 *
+			 * @param array  $sanitized_category Sanitized category data.
+			 * @param array  $category_data      Raw category data from input.
+			 * @param string $category_key       The category key.
+			 */
+			$sanitized[ $category_key ] = apply_filters( 'digiconsent_sanitize_category', $sanitized[ $category_key ], $category_data, $category_key );
 		}
 
 		return $sanitized;
@@ -430,7 +427,7 @@ class DigiConsent_Admin {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions', 'digiconsent' ) ) );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Complex JSON data sanitized below
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Complex JSON data sanitized via sanitize_settings() below
 		$settings_raw = isset( $_POST['settings'] ) ? json_decode( wp_unslash( $_POST['settings'] ), true ) : array();
 
 		if ( empty( $settings_raw ) || ! is_array( $settings_raw ) ) {
@@ -476,7 +473,7 @@ class DigiConsent_Admin {
 			wp_send_json_error( array( 'message' => __( 'Insufficient permissions', 'digiconsent' ) ) );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Complex JSON data sanitized after decoding
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Complex JSON data sanitized via sanitize_settings() below
 		$import_data = isset( $_POST['import_data'] ) ? json_decode( wp_unslash( $_POST['import_data'] ), true ) : array();
 
 		// Validate import data structure and JSON decode success.
@@ -573,22 +570,11 @@ class DigiConsent_Admin {
 			$cookie_categories_data = array();
 		}
 
-		// Scripts are intentionally not sanitized as they need to contain custom JavaScript/HTML code.
-		// Only admins with manage_options capability can save these (verified above).
-		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$head_scripts   = isset( $cookie_categories_data['head_scripts'] ) && is_string( $cookie_categories_data['head_scripts'] ) ? $cookie_categories_data['head_scripts'] : '';
-		$body_scripts   = isset( $cookie_categories_data['body_scripts'] ) && is_string( $cookie_categories_data['body_scripts'] ) ? $cookie_categories_data['body_scripts'] : '';
-		$footer_scripts = isset( $cookie_categories_data['footer_scripts'] ) && is_string( $cookie_categories_data['footer_scripts'] ) ? $cookie_categories_data['footer_scripts'] : '';
-		// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-
 		$category_settings = array(
-			'enabled'         => isset( $cookie_categories_data['enabled'] ) ? true : false,
-			'default_state'   => isset( $cookie_categories_data['default_state'] ) ? true : false,
-			'name'            => isset( $cookie_categories_data['name'] ) ? sanitize_text_field( $cookie_categories_data['name'] ) : '',
-			'description'     => isset( $cookie_categories_data['description'] ) ? wp_kses_post( $cookie_categories_data['description'] ) : '',
-			'head_scripts'    => $head_scripts,
-			'body_scripts'    => $body_scripts,
-			'footer_scripts'  => $footer_scripts,
+			'enabled'       => isset( $cookie_categories_data['enabled'] ) ? true : false,
+			'default_state' => isset( $cookie_categories_data['default_state'] ) ? true : false,
+			'name'          => isset( $cookie_categories_data['name'] ) ? sanitize_text_field( $cookie_categories_data['name'] ) : '',
+			'description'   => isset( $cookie_categories_data['description'] ) ? wp_kses_post( $cookie_categories_data['description'] ) : '',
 		);
 
 		// Save quick-add fields for analytics category
@@ -616,6 +602,15 @@ class DigiConsent_Admin {
 			$category_settings['intercom_app_id'] = isset( $cookie_categories_data['intercom_app_id'] ) ? sanitize_text_field( $cookie_categories_data['intercom_app_id'] ) : '';
 			$category_settings['zendesk_key']     = isset( $cookie_categories_data['zendesk_key'] ) ? sanitize_text_field( $cookie_categories_data['zendesk_key'] ) : '';
 		}
+
+		/**
+		 * Filter to allow Pro plugin to add custom script fields when saving category settings.
+		 *
+		 * @param array  $category_settings     Sanitized category settings.
+		 * @param array  $cookie_categories_data Raw category data from POST.
+		 * @param string $category              The category key.
+		 */
+		$category_settings = apply_filters( 'digiconsent_save_category_settings', $category_settings, $cookie_categories_data, $category );
 
 		$settings['cookie_categories'][ $category ] = $category_settings;
 

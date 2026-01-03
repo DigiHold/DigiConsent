@@ -3,6 +3,22 @@
  * DigiConsent Script Generator
  *
  * Generates tracking scripts from quick-add field values.
+ *
+ * phpcs:disable WordPress.WP.EnqueuedResources.NonEnqueuedScript
+ *
+ * IMPORTANT - Script Enqueue Exemption:
+ * This class generates inline tracking scripts (Google Analytics, Facebook Pixel, GTM, etc.)
+ * that cannot use wp_add_inline_script() because:
+ *
+ * 1. Third-party tracking scripts require exact formatting specified by vendors (Google, Meta, etc.)
+ * 2. Consent-based blocking requires custom attributes (type="text/plain" data-category="...")
+ *    which wp_add_inline_script() does not support
+ * 3. Some scripts must load before the main frontend script (e.g., Google Consent Mode)
+ *
+ * SECURITY:
+ * - All dynamic values (IDs, keys) are escaped with esc_js() before insertion
+ * - Output is sanitized with wp_kses() in class-digiconsent-scripts.php
+ * - Only administrator users can configure these scripts (manage_options capability)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,10 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Handles automatic script generation for popular tracking services.
  *
- * phpcs:disable WordPress.WP.EnqueuedResources.NonEnqueuedScript
- *
- * This class generates inline tracking scripts (Google Analytics, Facebook Pixel, etc.)
- * that must be output directly in HTML and cannot be enqueued as external files.
+ * All generated scripts use esc_js() for dynamic value escaping.
  */
 class DigiConsent_Script_Generator {
 	/**

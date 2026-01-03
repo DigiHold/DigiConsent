@@ -36,9 +36,6 @@ $enabled = isset( $category_data['enabled'] ) ? $category_data['enabled'] : true
 $default_state = isset( $category_data['default_state'] ) ? $category_data['default_state'] : false;
 $name = isset( $category_data['name'] ) ? $category_data['name'] : $category_labels[ $category ];
 $description = isset( $category_data['description'] ) ? $category_data['description'] : $category_descriptions[ $category ];
-$head_scripts = isset( $category_data['head_scripts'] ) ? $category_data['head_scripts'] : '';
-$body_scripts = isset( $category_data['body_scripts'] ) ? $category_data['body_scripts'] : '';
-$footer_scripts = isset( $category_data['footer_scripts'] ) ? $category_data['footer_scripts'] : '';
 ?>
 
 <div class="digiconsent-form-section">
@@ -235,103 +232,38 @@ $footer_scripts = isset( $category_data['footer_scripts'] ) ? $category_data['fo
 	</div>
 <?php endif; ?>
 
-<div class="digiconsent-form-section">
-	<h2><?php esc_html_e( 'Script Management', 'digiconsent' ); ?></h2>
-	<p class="description"><?php esc_html_e( 'Add your tracking scripts, analytics codes, or any other code that should only run when users consent to this cookie category.', 'digiconsent' ); ?></p>
+<?php
+/**
+ * Allow Pro plugin to add custom script management section.
+ *
+ * @param string $category Current cookie category being edited.
+ * @param array  $category_data Category data including any saved scripts.
+ */
+do_action( 'digiconsent_after_category_settings', $category, $category_data );
 
-	<div class="digiconsent-script-tabs">
-		<div class="digiconsent-script-tabs-nav">
-			<button type="button" class="digiconsent-script-tab-btn active" data-tab="head">
-				<span class="dashicons dashicons-code-standards"></span>
-				<?php esc_html_e( 'Head Scripts', 'digiconsent' ); ?>
-			</button>
-			<button type="button" class="digiconsent-script-tab-btn" data-tab="body">
-				<span class="dashicons dashicons-editor-code"></span>
-				<?php esc_html_e( 'Body Scripts', 'digiconsent' ); ?>
-			</button>
-			<button type="button" class="digiconsent-script-tab-btn" data-tab="footer">
-				<span class="dashicons dashicons-media-code"></span>
-				<?php esc_html_e( 'Footer Scripts', 'digiconsent' ); ?>
-			</button>
+// Show Pro CTA if custom scripts action was not handled by Pro plugin.
+if ( ! has_action( 'digiconsent_after_category_settings' ) ) :
+?>
+<div class="digiconsent-form-section digiconsent-pro-cta">
+	<h2><?php esc_html_e( 'Custom Script Management', 'digiconsent' ); ?></h2>
+	<div class="digiconsent-pro-cta-content">
+		<div class="digiconsent-pro-cta-icon">
+			<span class="dashicons dashicons-lock"></span>
 		</div>
-
-		<div class="digiconsent-script-tabs-content">
-			<div class="digiconsent-script-tab-pane active" data-pane="head">
-				<label for="head_scripts"><?php esc_html_e( 'Head Scripts', 'digiconsent' ); ?></label>
-				<textarea id="head_scripts" name="cookie_categories[<?php echo esc_attr( $category ); ?>][head_scripts]" rows="15" class="large-text code digiconsent-code-editor" spellcheck="false"><?php echo esc_textarea( $head_scripts ); ?></textarea>
-			</div>
-
-			<div class="digiconsent-script-tab-pane" data-pane="body">
-				<label for="body_scripts"><?php esc_html_e( 'Body Scripts', 'digiconsent' ); ?></label>
-				<textarea id="body_scripts" name="cookie_categories[<?php echo esc_attr( $category ); ?>][body_scripts]" rows="15" class="large-text code digiconsent-code-editor" spellcheck="false"><?php echo esc_textarea( $body_scripts ); ?></textarea>
-			</div>
-
-			<div class="digiconsent-script-tab-pane" data-pane="footer">
-				<label for="footer_scripts"><?php esc_html_e( 'Footer Scripts', 'digiconsent' ); ?></label>
-				<textarea id="footer_scripts" name="cookie_categories[<?php echo esc_attr( $category ); ?>][footer_scripts]" rows="15" class="large-text code digiconsent-code-editor" spellcheck="false"><?php echo esc_textarea( $footer_scripts ); ?></textarea>
-			</div>
-		</div>
-
-		<div class="digiconsent-script-help">
-			<div class="digiconsent-help-box">
-				<h4><?php esc_html_e( 'Important Notes:', 'digiconsent' ); ?></h4>
-				<ul>
-					<li><?php esc_html_e( '• Include full <script> tags in your code', 'digiconsent' ); ?></li>
-					<?php if ( 'necessary' !== $category ) : ?>
-						<li><?php esc_html_e( '• Scripts will only execute after user consent', 'digiconsent' ); ?></li>
-					<?php else : ?>
-						<li><?php esc_html_e( '• These scripts will always load (user cannot disable)', 'digiconsent' ); ?></li>
-					<?php endif; ?>
-					<li><?php esc_html_e( '• Test your scripts thoroughly after adding them', 'digiconsent' ); ?></li>
-					<li><?php esc_html_e( '• Clear your cache after making changes', 'digiconsent' ); ?></li>
-				</ul>
-			</div>
-
-			<div class="digiconsent-help-box">
-				<h4><?php esc_html_e( 'Example Script:', 'digiconsent' ); ?></h4>
-				<?php if ( 'necessary' === $category ) : ?>
-					<pre><code>&lt;script&gt;
-// Session management example
-// Add your essential scripts here
-&lt;/script&gt;</code></pre>
-				<?php elseif ( 'analytics' === $category ) : ?>
-					<pre><code>&lt;script&gt;
-// Google Tag Manager Example
-(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-XXXXXXX');
-&lt;/script&gt;</code></pre>
-				<?php elseif ( 'marketing' === $category ) : ?>
-					<pre><code>&lt;script&gt;
-// Meta Pixel (Facebook Pixel) Example
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', 'YOUR_PIXEL_ID');
-fbq('track', 'PageView');
-&lt;/script&gt;</code></pre>
-				<?php elseif ( 'functional' === $category ) : ?>
-					<pre><code>&lt;script&gt;
-// Intercom (Live Chat) Example
-(function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){
-ic('reattach_activator');ic('update',w.intercomSettings);}else{
-var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){
-i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');
-s.type='text/javascript';s.async=true;
-s.src='https://widget.intercom.io/widget/YOUR_APP_ID';
-var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};
-if(document.readyState==='complete'){l();}else if(w.attachEvent){
-w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
-&lt;/script&gt;</code></pre>
-				<?php endif; ?>
-			</div>
+		<div class="digiconsent-pro-cta-text">
+			<h3><?php esc_html_e( 'Unlock Custom Scripts with DigiConsent Pro', 'digiconsent' ); ?></h3>
+			<p><?php esc_html_e( 'Add custom scripts to head, body, or footer sections for each cookie category. Perfect for custom tracking codes, third-party integrations, and advanced implementations.', 'digiconsent' ); ?></p>
+			<ul class="digiconsent-pro-features">
+				<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Head, Body & Footer script injection', 'digiconsent' ); ?></li>
+				<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Code editor with syntax highlighting', 'digiconsent' ); ?></li>
+				<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Consent-based script blocking', 'digiconsent' ); ?></li>
+				<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Per-category script management', 'digiconsent' ); ?></li>
+			</ul>
+			<a href="https://digihold.click/digiconsent-pro" target="_blank" rel="noopener noreferrer" class="button button-primary button-hero">
+				<?php esc_html_e( 'Upgrade to Pro', 'digiconsent' ); ?>
+				<span class="dashicons dashicons-external"></span>
+			</a>
 		</div>
 	</div>
 </div>
+<?php endif; ?>

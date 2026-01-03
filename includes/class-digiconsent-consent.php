@@ -64,7 +64,7 @@ class DigiConsent_Consent {
 	public function ajax_save_consent() {
 		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON data sanitized below
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON data sanitized via sanitize_consent_data() below
 		$consent_data_raw = isset( $_POST['consent_data'] ) ? json_decode( wp_unslash( $_POST['consent_data'] ), true ) : array();
 		$user_id          = isset( $_POST['user_id'] ) ? sanitize_text_field( wp_unslash( $_POST['user_id'] ) ) : '';
 
@@ -197,7 +197,7 @@ class DigiConsent_Consent {
 			return null;
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cookie contains JSON, sanitized after decoding
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cookie contains JSON, sanitized via sanitize_consent_cookie() below
 		$consent_raw = json_decode( wp_unslash( $_COOKIE['digiconsent_consent'] ), true );
 
 		// Validate JSON decode success.

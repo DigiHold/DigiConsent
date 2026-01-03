@@ -1,29 +1,28 @@
-=== DigiConsent - Cookie Consent & Compliance ===
+=== DigiConsent - Cookie Consent Banner for GDPR, CCPA & ePrivacy Compliance ===
 Contributors: digihold
-Tags: gdpr, cookie consent, privacy, cookie banner, compliance
+Tags: cookie consent, gdpr, ccpa, cookie banner, privacy
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Professional cookie consent solution for WordPress. Beautiful, customizable cookie banners with advanced analytics and geolocation support.
+Cookie consent solution for WordPress. GDPR, CCPA, LGPD & ePrivacy compliant banners with analytics and geolocation support.
 
 == Description ==
 
-= 🍪 PROFESSIONAL COOKIE CONSENT FOR WORDPRESS =
+= 🍪 COOKIE CONSENT FOR GDPR, CCPA, LGPD & EPRIVACY =
 
-DigiConsent is a powerful GDPR cookie consent plugin that helps you comply with privacy regulations while maintaining a great user experience. Create beautiful, customizable cookie banners with advanced features like script management, detailed analytics, and geolocation targeting.
+DigiConsent is a powerful cookie consent plugin that helps you comply with GDPR (EU), CCPA/CPRA (California), LGPD (Brazil), POPIA (South Africa), and other privacy regulations while maintaining a great user experience. Create beautiful, customizable cookie banners with advanced features like script management, detailed analytics, and geolocation targeting.
 
 = ✅ FREE FEATURES =
 
-Everything you need for GDPR compliance, included in the free version:
+Everything you need for cookie compliance, included in the free version:
 
 * **Beautiful Cookie Banners** - Modern, customizable designs that match your brand
 * **Multiple Banner Positions** - Bottom, top, fullscreen overlay, or custom positioning
 * **Cookie Categories** - Essential, analytics, marketing, and functional categories
-* **Script Management** - Automatically block and manage tracking scripts based on consent
 * **Granular Consent** - Let users choose exactly which cookies they accept
 * **Consent Logging** - Track and audit all consent decisions with timestamps
 * **Analytics Dashboard** - View acceptance rates, trends, and statistics
@@ -31,7 +30,6 @@ Everything you need for GDPR compliance, included in the free version:
 * **Import/Export Settings** - Easily transfer settings between sites
 * **Quick Script Setup** - Built-in templates for Google Analytics, Facebook Pixel, and more
 * **Google Consent Mode v2** - Full support for Google's consent framework
-* **Custom CSS** - Add your own styles for complete control
 * **Privacy Policy Links** - Direct links to your privacy policy page
 * **Responsive Design** - Perfect display on all devices and screen sizes
 * **Translation Ready** - Full support for multilingual sites
@@ -68,6 +66,13 @@ Upgrade to [DigiConsent Pro](https://digihold.click/digiconsent-pro) for advance
 * **Regional Google Consent Mode** - Location-specific GCM settings
 * **Consent Expiry Per Region** - Different cookie lifetimes by location
 * **Regional Button Visibility** - Show/hide buttons based on location
+
+**📜 Custom Script Management**
+* **Head Scripts** - Add custom JavaScript/tracking codes to the document head
+* **Body Scripts** - Inject scripts right after the opening body tag
+* **Footer Scripts** - Add scripts before the closing body tag
+* **Per-Category Scripts** - Assign custom scripts to specific cookie categories
+* **Consent-Based Loading** - Scripts only execute after user consent
 
 [Learn more about DigiConsent Pro →](https://digihold.click/digiconsent-pro)
 
@@ -122,7 +127,7 @@ We take privacy seriously:
 * **Local Storage** - All consent data stored on your server
 * **Open Source** - Transparent, auditable code
 * **Regular Updates** - Stay compliant with changing regulations
-* **GDPR Compliant** - Built with privacy regulations in mind
+* **Privacy Law Compliant** - Built for GDPR, CCPA, LGPD, ePrivacy and other regulations
 
 == Installation ==
 
@@ -193,6 +198,7 @@ When you configure these optional integrations, the following external services 
 * **Purpose:** Web analytics and tracking
 * **Data Sent:** User behavior, page views, events (configured by site owner)
 * **When:** Only when visitor consents to analytics cookies AND site owner has configured a GA4 Measurement ID
+* **Service URL:** https://www.googletagmanager.com/gtag/js
 * **Privacy Policy:** https://policies.google.com/privacy
 * **Terms of Service:** https://marketingplatform.google.com/about/analytics/terms/us/
 
@@ -200,6 +206,7 @@ When you configure these optional integrations, the following external services 
 * **Purpose:** Tag and script management
 * **Data Sent:** Varies based on configured tags
 * **When:** Only when visitor consents to analytics cookies AND site owner has configured a GTM Container ID
+* **Service URL:** https://www.googletagmanager.com/gtm.js
 * **Privacy Policy:** https://policies.google.com/privacy
 * **Terms of Service:** https://marketingplatform.google.com/about/analytics/terms/us/
 
@@ -207,6 +214,7 @@ When you configure these optional integrations, the following external services 
 * **Purpose:** Behavior analytics and user feedback
 * **Data Sent:** User interactions, heatmaps, session recordings
 * **When:** Only when visitor consents to analytics cookies AND site owner has configured a Hotjar Site ID
+* **Service URL:** https://static.hotjar.com
 * **Privacy Policy:** https://www.hotjar.com/legal/policies/privacy/
 * **Terms of Service:** https://www.hotjar.com/legal/policies/terms-of-service/
 
@@ -216,6 +224,7 @@ When you configure these optional integrations, the following external services 
 * **Purpose:** Ad tracking and conversion measurement
 * **Data Sent:** Page views, events, user behavior
 * **When:** Only when visitor consents to marketing cookies AND site owner has configured a Facebook Pixel ID
+* **Service URL:** https://connect.facebook.net and https://www.facebook.com/tr
 * **Privacy Policy:** https://www.facebook.com/privacy/policy/
 * **Terms of Service:** https://www.facebook.com/legal/terms
 
@@ -223,6 +232,7 @@ When you configure these optional integrations, the following external services 
 * **Purpose:** LinkedIn ad tracking and analytics
 * **Data Sent:** Page views, conversions, demographic data
 * **When:** Only when visitor consents to marketing cookies AND site owner has configured a LinkedIn Partner ID
+* **Service URL:** https://snap.licdn.com and https://px.ads.linkedin.com
 * **Privacy Policy:** https://www.linkedin.com/legal/privacy-policy
 * **Terms of Service:** https://www.linkedin.com/legal/user-agreement
 
@@ -230,6 +240,7 @@ When you configure these optional integrations, the following external services 
 * **Purpose:** TikTok ad tracking and analytics
 * **Data Sent:** Page views, events, conversions
 * **When:** Only when visitor consents to marketing cookies AND site owner has configured a TikTok Pixel ID
+* **Service URL:** https://analytics.tiktok.com
 * **Privacy Policy:** https://www.tiktok.com/legal/privacy-policy
 * **Terms of Service:** https://www.tiktok.com/legal/terms-of-use
 
@@ -239,6 +250,7 @@ When you configure these optional integrations, the following external services 
 * **Purpose:** Interactive maps display
 * **Data Sent:** Location requests, map interactions
 * **When:** Only when visitor consents to functional cookies AND site owner has configured a Google Maps API Key
+* **Service URL:** https://maps.googleapis.com
 * **Privacy Policy:** https://policies.google.com/privacy
 * **Terms of Service:** https://cloud.google.com/maps-platform/terms
 
@@ -246,6 +258,7 @@ When you configure these optional integrations, the following external services 
 * **Purpose:** Spam and bot prevention
 * **Data Sent:** User interaction data, browser information
 * **When:** Only when visitor consents to functional cookies AND site owner has configured a reCAPTCHA Site Key
+* **Service URL:** https://www.google.com/recaptcha/api.js
 * **Privacy Policy:** https://policies.google.com/privacy
 * **Terms of Service:** https://policies.google.com/terms
 
@@ -253,6 +266,7 @@ When you configure these optional integrations, the following external services 
 * **Purpose:** Customer messaging and support
 * **Data Sent:** User information, messages, behavior data
 * **When:** Only when visitor consents to functional cookies AND site owner has configured an Intercom App ID
+* **Service URL:** https://widget.intercom.io and https://api-iam.intercom.io
 * **Privacy Policy:** https://www.intercom.com/legal/privacy
 * **Terms of Service:** https://www.intercom.com/legal/terms-and-policies
 
@@ -260,6 +274,7 @@ When you configure these optional integrations, the following external services 
 * **Purpose:** Customer support chat
 * **Data Sent:** Chat messages, user information
 * **When:** Only when visitor consents to functional cookies AND site owner has configured a Zendesk Key
+* **Service URL:** https://static.zdassets.com
 * **Privacy Policy:** https://www.zendesk.com/company/agreements-and-terms/privacy-notice/
 * **Terms of Service:** https://www.zendesk.com/company/agreements-and-terms/master-subscription-agreement/
 
@@ -267,13 +282,13 @@ When you configure these optional integrations, the following external services 
 
 == Frequently Asked Questions ==
 
-= Is DigiConsent GDPR compliant? =
+= Is DigiConsent compliant with GDPR, CCPA, and other privacy laws? =
 
-Yes! DigiConsent follows GDPR best practices including granular consent, consent logging, and proper cookie categorization. However, you should consult with a legal professional to ensure your complete setup meets all requirements.
+Yes! DigiConsent follows best practices for GDPR (EU), CCPA/CPRA (California), LGPD (Brazil), ePrivacy Directive, and other privacy regulations including granular consent, consent logging, and proper cookie categorization. However, you should consult with a legal professional to ensure your complete setup meets all requirements.
 
 = What's the difference between Free and Pro? =
 
-The free version includes everything you need for basic GDPR compliance: cookie consent banners, script blocking, consent logging, and analytics. DigiConsent Pro adds advanced geolocation targeting, behavior controls (display delays, scroll triggers, exit intent), and regional compliance features for businesses operating in multiple countries or US states.
+The free version includes everything you need for basic cookie compliance: cookie consent banners, quick script setup templates (Google Analytics, Facebook Pixel, etc.), consent logging, and analytics. DigiConsent Pro adds custom script management (add any JavaScript to head, body, or footer), advanced geolocation targeting, behavior controls (display delays, scroll triggers, exit intent), and regional compliance features for businesses operating in multiple countries or US states.
 
 = Does DigiConsent work with caching plugins? =
 
@@ -281,7 +296,7 @@ Yes, DigiConsent is compatible with all major caching plugins (WP Rocket, W3 Tot
 
 = Can I customize the banner appearance? =
 
-Absolutely! DigiConsent offers extensive customization options including colors (with transparency), fonts, animations, positioning, and custom content. You can match it perfectly to your brand. Pro version adds hero media (images/videos) and additional layout options.
+Absolutely! DigiConsent offers extensive customization options including colors (with transparency), animations, positioning, and custom content. You can match it perfectly to your brand. Pro version adds hero media (images/videos).
 
 = Does it block tracking scripts automatically? =
 
@@ -318,13 +333,18 @@ Yes, DigiConsent is fully translation-ready and works with WPML, Polylang, and o
 == Screenshots ==
 
 1. **Dashboard** - View consent statistics and analytics at a glance
-2. **Settings** - Customize banner design, colors, and behavior
-3. **Cookie Banner** - Beautiful, customizable consent banner (bottom position)
-4. **Analytics** - Track acceptance rates, trends, and statistics over time
-5. **Consent Logs** - Detailed audit trail of all consent decisions
-6. **Script Management** - Configure tracking scripts for each cookie category
-7. **Geolocation Settings** - Target specific countries or regions (Pro)
-8. **Location Rules** - Create custom rules per location (Pro)
+2. **Settings** - Customize banner layout, behavior, texts and other settings
+3. **Design** - Customize design, colors, logo and animation
+4. **Necessary** - Configure essential cookies required for basic site functionality
+5. **Analytics** - Set up analytics tracking scripts like Google Analytics and Hotjar
+6. **Marketing** - Configure advertising pixels like Facebook, TikTok and LinkedIn
+7. **Functional** - Add functional scripts like live chat and interactive features
+8. **Import/Export** - Backup and transfer your settings between sites
+9. **Consent Logs** - View detailed audit trail of all visitor consent decisions
+10. **Analytics Dashboard** - Track acceptance rates, trends, and statistics over time
+11. **Script Management** - Configure custom tracking scripts for each cookie category (Pro)
+12. **Behavior Settings** - Control display delays, scroll triggers and exit intent (Pro)
+13. **Geolocation Settings** - Target specific countries or regions (Pro)
 
 == Changelog ==
 
@@ -332,6 +352,21 @@ Yes, DigiConsent is fully translation-ready and works with WPML, Polylang, and o
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+* Fixed: Review issues.
+
+= 1.0.5 =
+* Fixed: Review issues.
+
+= 1.0.4 =
+* Fixed: Review issues.
+
+= 1.0.3 =
+* Fixed: Review issues.
+
+= 1.0.2 =
+* Fixed: Review issues.
 
 = 1.0.1 =
 * Fixed: Review issues.
@@ -343,6 +378,7 @@ First release
 
 Get DigiConsent Pro for advanced features:
 
+* 📜 Custom script management (head, body, footer injection)
 * 🌍 Geolocation targeting (countries, EU, US states)
 * 🎯 Advanced behavior controls (delays, scroll triggers, exit intent)
 * 📍 Location-based rules with regional settings
