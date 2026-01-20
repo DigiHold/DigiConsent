@@ -39,8 +39,6 @@ Professional cookie consent solution for WordPress with advanced analytics and c
 - Google Tag Manager (GTM)
 - Google Analytics (GA4 & Universal Analytics)
 - Meta Pixel (Facebook Pixel)
-- Google Site Kit native support
-- GTM4WP compatibility
 - **Language-Specific Scripts** - Different scripts per language (WPML/Polylang)
 
 ### Advanced Features
