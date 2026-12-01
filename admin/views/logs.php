@@ -34,12 +34,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<tbody>
 						<?php foreach ( $logs as $log ) : ?>
 							<?php
-							$consent_data = json_decode( $log->consent_data, true );
-							$action       = isset( $consent_data['action'] ) ? $consent_data['action'] : 'unknown';
-							$action_class = '';
-							$action_label = '';
+							$consent_data  = json_decode( $log->consent_data, true );
+							$consent_action = isset( $consent_data['action'] ) ? $consent_data['action'] : 'unknown';
+							$action_class  = '';
+							$action_label  = '';
 
-							switch ( $action ) {
+							switch ( $consent_action ) {
 								case 'accept':
 									$action_class = 'digiconsent-action-accept';
 									$action_label = __( 'Accepted', 'digiconsent' );
@@ -51,6 +51,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 								case 'custom':
 									$action_class = 'digiconsent-action-custom';
 									$action_label = __( 'Custom', 'digiconsent' );
+									break;
+								case 'implicit_accept':
+									$action_class = 'digiconsent-action-accept';
+									$action_label = __( 'Implicit Accept', 'digiconsent' );
 									break;
 								default:
 									$action_class = 'digiconsent-action-unknown';

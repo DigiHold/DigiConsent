@@ -260,7 +260,7 @@
             left: 50%;
             transform: translate(-50%, -50%);
             width: 90%;
-            max-width: 600px;
+            max-width: 700px;
             max-height: 90vh;
             padding: 2.5rem;
         }
@@ -437,11 +437,10 @@
 }
 
 .digiconsent-category {
-    padding: 1rem;
     background: #f9fafb;
     border-radius: 0.5rem;
     margin-bottom: 0.75rem;
-    cursor: pointer;
+    overflow: hidden;
 
     &:last-child {
         margin-bottom: 0;
@@ -453,14 +452,49 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    padding: 1rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease;
 
-    .digiconsent-category-header-text {
-        margin: 0;
-        font-size: 1rem;
-        font-weight: 600;
-        color: #111827;
-        flex: 1;
+    &:hover {
+        background: rgba(0, 0, 0, 0.03);
     }
+
+    &[aria-expanded="true"] .digiconsent-category-arrow {
+        transform: rotate(180deg);
+    }
+}
+
+.digiconsent-category-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.digiconsent-category-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    transition: transform 0.2s ease;
+}
+
+.digiconsent-category-header-text {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.digiconsent-category-content {
+    padding: 0 1rem 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.digiconsent-category-content[hidden] {
+    display: none;
 }
 
 .digiconsent-category-toggle {
@@ -516,17 +550,10 @@
 }
 
 .digiconsent-category-description {
-    margin: 0.75rem 0 0;
-    padding-top: 0.75rem;
-    border-top: 1px solid #e5e7eb;
+    margin: 0.5rem 0 0.75rem;
     font-size: 0.875rem;
     line-height: 1.5;
     color: #6b7280;
-    display: none;
-
-    &.active {
-        display: block;
-    }
 }
 
 /* Close Button */
@@ -601,16 +628,24 @@
 .digiconsent-settings-modal {
     .digiconsent-banner-inner {
         max-height: 80vh;
-        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .digiconsent-banner-content {
+        flex-shrink: 0;
     }
 
     .digiconsent-categories {
-        max-height: 400px;
+        flex: 1;
         overflow-y: auto;
+        min-height: 0;
     }
 
     .digiconsent-banner-actions {
-        box-shadow: 0 0 8px 2px rgba(0, 0, 0, 0.03);
+        flex-shrink: 0;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
     }
 }
 
@@ -704,5 +739,212 @@
 @media print {
     .digiconsent-banner {
         display: none !important;
+    }
+}
+
+/* ============================================
+   Cookie List - Modal Table
+   ============================================ */
+.digiconsent-category-cookies {
+    margin-top: 0.75rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.digiconsent-cookies-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.digiconsent-cookies-table th,
+.digiconsent-cookies-table td {
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.digiconsent-cookies-table th {
+    background: rgba(0, 0, 0, 0.04);
+    font-weight: 600;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: var(--digiconsent-text-secondary, #666);
+}
+
+.digiconsent-cookies-table tr:last-child td {
+    border-bottom: none;
+}
+
+.digiconsent-cookies-table code {
+    font-family: ui-monospace, "SF Mono", Monaco, "Cascadia Mono", monospace;
+    font-size: 0.6875rem;
+    background: rgba(0, 0, 0, 0.06);
+    padding: 0.125rem 0.375rem;
+    border-radius: 3px;
+    word-break: break-word;
+}
+
+.digiconsent-cookies-table .digiconsent-col-purpose {
+    max-width: 200px;
+}
+
+/* ==========================================================================
+   Cookie List - Shortcode Styles
+   ========================================================================== */
+
+.digiconsent-cookie-list {
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+        Arial, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: inherit;
+}
+
+/* Table Layout */
+.digiconsent-cookie-list-table .digiconsent-cookie-category {
+    margin-bottom: 2.5rem;
+}
+
+.digiconsent-cookie-list-table .digiconsent-cookie-category:last-child {
+    margin-bottom: 0;
+}
+
+.digiconsent-cookie-table-wrapper {
+    .digiconsent-cookie-table {
+        width: 100%;
+        margin: 0;
+
+        code {
+            font-family:
+                ui-monospace, "SF Mono", Monaco, "Cascadia Mono", monospace;
+            font-size: 0.6875rem;
+            background: rgba(0, 0, 0, 0.06);
+            padding: 0.125rem 0.375rem;
+            border-radius: 3px;
+            word-break: break-word;
+        }
+    }
+}
+
+/* ============================================
+   Responsive - Cookie List & Tables
+   ============================================ */
+@media (max-width: 768px) {
+    /* Modal Cookie Table - Card Layout */
+    .digiconsent-cookies-table {
+        box-shadow: none;
+    }
+
+    .digiconsent-cookies-table thead {
+        display: none;
+    }
+
+    .digiconsent-cookies-table,
+    .digiconsent-cookies-table tbody,
+    .digiconsent-cookies-table tr,
+    .digiconsent-cookies-table td {
+        display: block;
+    }
+
+    .digiconsent-cookies-table tr {
+        padding: 0.75rem;
+        margin-bottom: 0.5rem;
+        background: rgba(0, 0, 0, 0.02);
+        border-radius: 6px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .digiconsent-cookies-table tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .digiconsent-cookies-table td {
+        padding: 0.25rem 0;
+        border: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 0.375rem;
+    }
+
+    .digiconsent-cookies-table td::before {
+        content: attr(data-label) ": ";
+        font-weight: 600;
+        font-size: 0.625rem;
+        text-transform: uppercase;
+        color: var(--digiconsent-text-secondary, #888);
+        flex-shrink: 0;
+        width: 100%;
+    }
+
+    .digiconsent-cookies-table td:first-child::before {
+        display: none;
+    }
+
+    .digiconsent-cookies-table .digiconsent-col-purpose {
+        max-width: none;
+    }
+
+    /* Shortcode Table - Card Layout */
+    .digiconsent-cookie-table-wrapper {
+        .digiconsent-cookie-table {
+            box-shadow: none;
+
+            thead {
+                display: none;
+            }
+
+            &,
+            tbody,
+            tr,
+            td {
+                display: block;
+            }
+
+            tr {
+                padding: 1rem;
+                margin-bottom: 0.75rem;
+                background: #f8f9fa;
+                border-radius: 8px;
+                border: 1px solid #e0e0e0;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+
+            td {
+                padding: 0.25rem 0;
+                border: none;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                gap: 0.375rem;
+
+                &::before {
+                    content: attr(data-label) ": ";
+                    font-weight: 600;
+                    font-size: 0.75rem;
+                    text-transform: uppercase;
+                    color: #888;
+                    flex-shrink: 0;
+                    width: 100%;
+                }
+
+                &:first-child::before {
+                    display: none;
+                }
+            }
+
+            .digiconsent-col-purpose {
+                max-width: none;
+            }
+        }
     }
 }

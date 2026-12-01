@@ -14,6 +14,7 @@
             this.initConditionalFields();
             this.initMediaUploader();
             this.initTooltips();
+            this.initShortcodeCopy();
         },
 
         initToggleSwitches: function() {
@@ -1110,6 +1111,50 @@
             function hideTooltip(container) {
                 container.classList.remove('digiconsent-tooltip-visible');
             }
+        },
+
+        initShortcodeCopy: function() {
+            const copyButtons = document.querySelectorAll('.digiconsent-copy-shortcode');
+
+            copyButtons.forEach(button => {
+                button.addEventListener('click', async function(e) {
+                    e.preventDefault();
+
+                    const shortcode = this.dataset.shortcode;
+                    const originalText = this.innerHTML;
+
+                    try {
+                        await navigator.clipboard.writeText(shortcode);
+
+                        // Visual feedback
+                        this.classList.add('copied');
+                        this.innerHTML = '<span class="dashicons dashicons-yes"></span> Copied!';
+
+                        setTimeout(() => {
+                            this.classList.remove('copied');
+                            this.innerHTML = originalText;
+                        }, 2000);
+                    } catch (err) {
+                        // Fallback for older browsers
+                        const textArea = document.createElement('textarea');
+                        textArea.value = shortcode;
+                        textArea.style.position = 'fixed';
+                        textArea.style.left = '-9999px';
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textArea);
+
+                        this.classList.add('copied');
+                        this.innerHTML = '<span class="dashicons dashicons-yes"></span> Copied!';
+
+                        setTimeout(() => {
+                            this.classList.remove('copied');
+                            this.innerHTML = originalText;
+                        }, 2000);
+                    }
+                });
+            });
         },
 
     };

@@ -139,9 +139,16 @@ class DigiConsent_Consent {
 			return array();
 		}
 
+		// Validate action against allowed values.
+		$allowed_actions = array( 'accept', 'reject', 'custom', 'implicit_accept' );
+		$action          = isset( $data['action'] ) && in_array( $data['action'], $allowed_actions, true )
+			? $data['action']
+			: 'unknown';
+
 		$sanitized = array(
 			'policy_version' => isset( $data['policy_version'] ) ? sanitize_text_field( $data['policy_version'] ) : '1.0',
 			'user_id'        => isset( $data['user_id'] ) ? sanitize_text_field( $data['user_id'] ) : '',
+			'action'         => $action,
 			'categories'     => array(),
 		);
 

@@ -126,18 +126,34 @@
                 });
             }
 
-            const categories = this.modal.querySelectorAll('.digiconsent-category');
-            categories.forEach(category => {
-                category.addEventListener('click', (e) => {
+            // Category accordion toggle
+            const categoryHeaders = this.modal.querySelectorAll('.digiconsent-category-header');
+            categoryHeaders.forEach(header => {
+                header.addEventListener('click', (e) => {
+                    // Don't toggle if clicking on the toggle switch
                     if (e.target.closest('.digiconsent-category-toggle')) {
                         return;
                     }
-                    const description = category.querySelector('.digiconsent-category-description');
-                    if (description) {
-                        description.classList.toggle('active');
+
+                    const content = header.nextElementSibling;
+                    const isExpanded = header.getAttribute('aria-expanded') === 'true';
+
+                    header.setAttribute('aria-expanded', !isExpanded);
+
+                    if (content) {
+                        content.hidden = isExpanded;
+                    }
+                });
+
+                // Keyboard accessibility
+                header.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        header.click();
                     }
                 });
             });
+
         }
 
         setupHeroMediaControls() {
@@ -993,10 +1009,42 @@
                 }
             }
 
-            if (config.description_text) {
-                const description = this.banner.querySelector('.digiconsent-banner-content p');
-                if (description) {
+            // Handle description and privacy link updates together
+            const description = this.banner.querySelector('.digiconsent-banner-content p');
+            if (description) {
+                // Store privacy link data before any modifications
+                let existingLink = description.querySelector('.digiconsent-privacy-link');
+                let privacyLinkData = null;
+
+                if (existingLink) {
+                    privacyLinkData = {
+                        href: existingLink.href,
+                        text: existingLink.textContent
+                    };
+                }
+
+                // Update description text if provided
+                if (config.description_text) {
                     description.innerHTML = config.description_text;
+                }
+
+                // Determine privacy link settings - config overrides existing
+                const privacyUrl = config.privacy_policy_url || (privacyLinkData ? privacyLinkData.href : null);
+                const privacyText = config.privacy_policy_text || (privacyLinkData ? privacyLinkData.text : null) || this.i18n.privacyPolicy || 'Privacy Policy';
+                const hasPrivacyPage = config.privacy_policy_page || privacyLinkData;
+
+                // Add privacy link if we have URL (from config or preserved)
+                if (hasPrivacyPage && privacyUrl) {
+                    let privacyLink = description.querySelector('.digiconsent-privacy-link');
+                    if (!privacyLink) {
+                        privacyLink = document.createElement('a');
+                        privacyLink.className = 'digiconsent-privacy-link';
+                        privacyLink.target = '_blank';
+                        description.appendChild(document.createTextNode(' '));
+                        description.appendChild(privacyLink);
+                    }
+                    privacyLink.href = privacyUrl;
+                    privacyLink.textContent = privacyText;
                 }
             }
 

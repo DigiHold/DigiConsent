@@ -233,6 +233,11 @@ $description = isset( $category_data['description'] ) ? $category_data['descript
 <?php endif; ?>
 
 <?php
+// Include optional cookies section for this category.
+include DIGICONSENT_PLUGIN_DIR . 'admin/views/partials/optional-cookies.php';
+?>
+
+<?php
 /**
  * Allow Pro plugin to add custom script management section.
  *

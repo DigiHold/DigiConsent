@@ -340,6 +340,7 @@ class DigiConsent_Admin {
 				'recaptcha_site_key'  => isset( $category_data['recaptcha_site_key'] ) ? sanitize_text_field( $category_data['recaptcha_site_key'] ) : '',
 				'intercom_app_id'     => isset( $category_data['intercom_app_id'] ) ? sanitize_text_field( $category_data['intercom_app_id'] ) : '',
 				'zendesk_key'         => isset( $category_data['zendesk_key'] ) ? sanitize_text_field( $category_data['zendesk_key'] ) : '',
+				'optional_cookies'    => isset( $category_data['optional_cookies'] ) && is_array( $category_data['optional_cookies'] ) ? array_map( 'sanitize_key', $category_data['optional_cookies'] ) : array(),
 			);
 
 			/**
@@ -601,6 +602,14 @@ class DigiConsent_Admin {
 		if ( 'functional' === $category ) {
 			$category_settings['intercom_app_id'] = isset( $cookie_categories_data['intercom_app_id'] ) ? sanitize_text_field( $cookie_categories_data['intercom_app_id'] ) : '';
 			$category_settings['zendesk_key']     = isset( $cookie_categories_data['zendesk_key'] ) ? sanitize_text_field( $cookie_categories_data['zendesk_key'] ) : '';
+		}
+
+		// Save optional cookies checkboxes.
+		$category_settings['optional_cookies'] = array();
+		if ( isset( $cookie_categories_data['optional_cookies'] ) && is_array( $cookie_categories_data['optional_cookies'] ) ) {
+			foreach ( $cookie_categories_data['optional_cookies'] as $cookie_key ) {
+				$category_settings['optional_cookies'][] = sanitize_key( $cookie_key );
+			}
 		}
 
 		/**

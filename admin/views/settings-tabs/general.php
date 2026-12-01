@@ -217,3 +217,50 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div>
 </div>
+
+<div class="digiconsent-form-section">
+	<h2><?php esc_html_e( 'Cookie Settings Panel', 'digiconsent' ); ?></h2>
+	<div class="digiconsent-form-wrapper">
+		<div class="digiconsent-form-row">
+			<label><?php esc_html_e( 'Panel Title', 'digiconsent' ); ?></label>
+			<input type="text" name="digiconsent_settings[cookie_settings_title]" value="<?php echo esc_attr( isset( $settings['cookie_settings_title'] ) ? $settings['cookie_settings_title'] : __( 'Cookie Settings', 'digiconsent' ) ); ?>" class="regular-text" />
+		</div>
+
+		<div class="digiconsent-form-row">
+			<label><?php esc_html_e( 'Panel Description', 'digiconsent' ); ?></label>
+			<textarea name="digiconsent_settings[cookie_settings_description]" rows="3" class="large-text"><?php echo esc_textarea( isset( $settings['cookie_settings_description'] ) ? $settings['cookie_settings_description'] : __( 'We use cookies to enhance your browsing experience. You can choose which cookies you want to accept.', 'digiconsent' ) ); ?></textarea>
+		</div>
+	</div>
+</div>
+
+<div class="digiconsent-form-section">
+	<h2><?php esc_html_e( 'Shortcodes', 'digiconsent' ); ?></h2>
+	<p class="description"><?php esc_html_e( 'Use these shortcodes to display cookie information on your Privacy Policy or Cookie Policy pages.', 'digiconsent' ); ?></p>
+
+	<div class="digiconsent-shortcode-list">
+		<div class="digiconsent-shortcode-item">
+			<div class="digiconsent-shortcode-header">
+				<h4><?php esc_html_e( 'Cookie List', 'digiconsent' ); ?></h4>
+				<button type="button" class="button button-small digiconsent-copy-shortcode" data-shortcode='[digiconsent_cookie_list]'>
+					<span class="dashicons dashicons-clipboard"></span>
+					<?php esc_html_e( 'Copy', 'digiconsent' ); ?>
+				</button>
+			</div>
+			<code class="digiconsent-shortcode-code">[digiconsent_cookie_list]</code>
+			<p class="description"><?php esc_html_e( 'Displays all cookies grouped by category.', 'digiconsent' ); ?></p>
+		</div>
+
+		<div class="digiconsent-shortcode-item">
+			<div class="digiconsent-shortcode-header">
+				<h4><?php esc_html_e( 'Single Category', 'digiconsent' ); ?></h4>
+				<button type="button" class="button button-small digiconsent-copy-shortcode" data-shortcode='[digiconsent_cookie_list category="analytics"]'>
+					<span class="dashicons dashicons-clipboard"></span>
+					<?php esc_html_e( 'Copy', 'digiconsent' ); ?>
+				</button>
+			</div>
+			<code class="digiconsent-shortcode-code">[digiconsent_cookie_list category="analytics"]</code>
+			<p class="description"><?php esc_html_e( 'Displays cookies for a specific category only. Options: necessary, analytics, marketing, functional.', 'digiconsent' ); ?></p>
+		</div>
+
+	</div>
+</div>

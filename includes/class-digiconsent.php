@@ -53,6 +53,8 @@ class DigiConsent {
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-scripts.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-analytics.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-review-notice.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-cookie-database.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-shortcodes.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-admin.php';
 
 		register_activation_hook( DIGICONSENT_PLUGIN_FILE, array( $this, 'plugin_activation' ) );
@@ -226,6 +228,7 @@ class DigiConsent {
 		DigiConsent_Consent::get_instance();
 		DigiConsent_Scripts::get_instance();
 		DigiConsent_Analytics::get_instance();
+		DigiConsent_Shortcodes::get_instance();
 		DigiConsent_Admin::get_instance();
 		DigiConsent_Review_Notice::instance();
 	}
