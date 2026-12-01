@@ -54,6 +54,9 @@
             // Setup floating button regardless of banner presence (may only have modal).
             this.setupFloatingManageButton();
 
+            // Links to #digiconsent-settings reopen the preferences popup, so visitors can change their choice at any time.
+            this.setupSettingsLinks();
+
             // Setup iframe unblocking (Pro feature)
             this.setupIframeUnblocking();
 
@@ -147,6 +150,9 @@
 
                 // Keyboard accessibility
                 header.addEventListener('keydown', (e) => {
+                    // Keys pressed on the category checkbox must toggle it, not the accordion.
+                    if (e.target !== header) return;
+
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         header.click();
@@ -260,8 +266,8 @@
         }
 
         trackBannerView() {
-            // Track banner view in analytics via AJAX
-            if (!window.digiconsentData?.ajaxUrl || !window.digiconsentData?.nonce) return;
+            // Track banner view in analytics via AJAX, only when the banner analytics setting is on.
+            if (!this.settings.enable_analytics || !window.digiconsentData?.ajaxUrl || !window.digiconsentData?.nonce) return;
 
             // Get or create a functional user ID cookie (GDPR-compliant, strictly necessary)
             let userId = this.getCookie('digiconsent_id');
@@ -715,6 +721,8 @@
         }
 
         saveConsentToServer(consentData) {
+            // Nothing is stored server side when both the consent log and the banner analytics are off.
+            if (!this.settings.log_consent && !this.settings.enable_analytics) return;
             if (!window.digiconsentData?.ajaxUrl || !window.digiconsentData?.nonce) return;
 
             // Get user ID for analytics tracking
@@ -839,6 +847,18 @@
                     }
                 });
             }
+        }
+
+        setupSettingsLinks() {
+            if (!this.modal) return;
+
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('a[href$="#digiconsent-settings"], [data-digiconsent-settings]');
+                if (!link) return;
+
+                e.preventDefault();
+                this.openSettings();
+            });
         }
 
         setupFloatingManageButton() {

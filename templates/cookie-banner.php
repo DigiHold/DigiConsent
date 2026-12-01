@@ -20,7 +20,9 @@ $description     = isset( $settings['description_text'] ) ? $settings['descripti
 $show_logo       = isset( $settings['show_logo'] ) ? $settings['show_logo'] : false;
 $logo_url        = isset( $settings['logo_url'] ) ? $settings['logo_url'] : '';
 $categories      = isset( $settings['cookie_categories'] ) ? $settings['cookie_categories'] : array();
-$privacy_page_id = isset( $settings['privacy_policy_page'] ) ? $settings['privacy_policy_page'] : 0;
+$privacy_page_id = isset( $settings['privacy_policy_page'] ) ? absint( $settings['privacy_policy_page'] ) : 0;
+// Multilingual sites (WPML, Polylang): link the privacy page in the current language when a translation exists.
+$privacy_page_id = $privacy_page_id ? absint( apply_filters( 'wpml_object_id', $privacy_page_id, 'page', true ) ) : 0;
 $privacy_text    = isset( $settings['privacy_policy_text'] ) ? $settings['privacy_policy_text'] : __( 'Privacy Policy', 'digiconsent' );
 $hero_media_type = isset( $settings['hero_media_type'] ) ? $settings['hero_media_type'] : '';
 $hero_media_url  = isset( $settings['hero_media_url'] ) ? $settings['hero_media_url'] : '';
@@ -37,7 +39,7 @@ if ( 'side' === $layout ) {
 $animation_class = 'none' !== $animation_type ? 'digiconsent-animation-' . $animation_type : '';
 ?>
 
-<div id="digiconsent-cookie-banner" class="digiconsent-banner <?php echo esc_attr( $layout_class ); ?> <?php echo esc_attr( $animation_class ); ?><?php echo ( ! empty( $hero_media_url ) && ( 'image' === $hero_media_type || 'video' === $hero_media_type ) ) ? ' digiconsent-has-hero-media' : ''; ?>" role="dialog" aria-label="<?php esc_attr_e( 'Cookie Consent', 'digiconsent' ); ?>" aria-modal="true">
+<div id="digiconsent-cookie-banner" class="digiconsent-banner <?php echo esc_attr( $layout_class ); ?> <?php echo esc_attr( $animation_class ); ?><?php echo ( ! empty( $hero_media_url ) && ( 'image' === $hero_media_type || 'video' === $hero_media_type ) ) ? ' digiconsent-has-hero-media' : ''; ?>" role="dialog" aria-label="<?php esc_attr_e( 'Cookie Consent', 'digiconsent' ); ?>"<?php echo 'fullscreen' === $layout ? ' aria-modal="true"' : ''; ?>>
 	<div class="digiconsent-banner-overlay"></div>
 	<div class="digiconsent-banner-container">
 		<div class="digiconsent-banner-inner">

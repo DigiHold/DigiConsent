@@ -1,0 +1,267 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DigiConsent 1.0.9\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: digiconsent\n"
+
+msgid "A powerful and beautiful consent management solution for WordPress with advanced features, analytics, and full customization."
+msgstr "Una solución de gestión del consentimiento potente y elegante para WordPress, con funciones avanzadas, estadísticas y personalización completa."
+
+msgid "Invalid consent data"
+msgstr "Datos de consentimiento no válidos"
+
+msgid "Consent saved successfully"
+msgstr "Consentimiento guardado"
+
+msgid "Failed to save consent"
+msgstr "No se pudo guardar el consentimiento"
+
+msgid "Consent revoked successfully"
+msgstr "Consentimiento retirado"
+
+msgid "Banner analytics are disabled"
+msgstr "Las estadísticas del banner están desactivadas"
+
+msgid "View tracked successfully"
+msgstr "Visualización registrada"
+
+msgid "View already tracked"
+msgstr "Visualización ya registrada"
+
+msgid "This website"
+msgstr "Este sitio"
+
+msgid "Stores your cookie consent preferences."
+msgstr "Guarda sus preferencias de consentimiento de cookies."
+
+msgid "1 year"
+msgstr "1 año"
+
+msgid "Identifies logged-in users and their authentication details."
+msgstr "Identifica a los usuarios conectados y sus datos de acceso."
+
+msgid "14 days / Session"
+msgstr "14 días / sesión"
+
+msgid "Stores authentication details for secure areas."
+msgstr "Guarda los datos de acceso a las zonas protegidas."
+
+msgid "Stores user interface customization preferences."
+msgstr "Guarda las preferencias de personalización de la interfaz."
+
+msgid "Stores the time when wp-settings cookie was set."
+msgstr "Guarda la fecha en que se creó la cookie wp-settings."
+
+msgid "Stores preferences and information for Google Maps."
+msgstr "Guarda preferencias e información para Google Maps."
+
+msgid "6 months"
+msgstr "6 meses"
+
+msgid "Used by reCAPTCHA to provide spam and bot protection."
+msgstr "La usa reCAPTCHA para proteger contra el spam y los bots."
+
+msgid "Registers a unique ID to generate statistical data on website usage."
+msgstr "Registra un identificador único para generar estadísticas sobre el uso del sitio."
+
+msgid "2 years"
+msgstr "2 años"
+
+msgid "Used by Google Analytics to store and count pageviews."
+msgstr "La usa Google Analytics para guardar y contar las páginas vistas."
+
+msgid "Registers a unique ID for 24-hour visitor tracking."
+msgstr "Registra un identificador único para seguir a los visitantes durante 24 horas."
+
+msgid "24 hours"
+msgstr "24 horas"
+
+msgid "Daily visitor tracking (_gid)"
+msgstr "Seguimiento diario de visitantes (_gid)"
+
+msgid "Enable if you use enhanced analytics features."
+msgstr "Actívela si usa las funciones avanzadas de estadísticas."
+
+msgid "Used by Google AdSense for experimenting with advertisement efficiency."
+msgstr "La usa Google AdSense para probar la eficacia de los anuncios."
+
+msgid "3 months"
+msgstr "3 meses"
+
+msgid "Contains campaign related information for Google Ads."
+msgstr "Contiene información sobre las campañas de Google Ads."
+
+msgid "90 days"
+msgstr "90 días"
+
+msgid "Google Ads campaigns (_gac_*)"
+msgstr "Campañas de Google Ads (_gac_*)"
+
+msgid "Enable if you run Google Ads campaigns."
+msgstr "Actívela si publica campañas de Google Ads."
+
+msgid "Persists the Hotjar User ID across sessions."
+msgstr "Conserva el identificador de usuario de Hotjar entre sesiones."
+
+msgid "Holds current session data for analytics."
+msgstr "Contiene los datos de la sesión actual para las estadísticas."
+
+msgid "30 minutes"
+msgstr "30 minutos"
+
+msgid "Used by Facebook to deliver advertisement products such as real-time bidding."
+msgstr "La usa Facebook para ofrecer productos publicitarios como las pujas en tiempo real."
+
+msgid "Stores last visit timestamp and Facebook click identifier from ads."
+msgstr "Guarda la fecha de la última visita y el identificador de clic de los anuncios de Facebook."
+
+msgid "Facebook Ads click tracking (_fbc)"
+msgstr "Seguimiento de clics de Facebook Ads (_fbc)"
+
+msgid "Enable if you run Facebook Ads and need click attribution."
+msgstr "Actívela si publica anuncios en Facebook y necesita atribuir los clics."
+
+msgid "Used by TikTok to track visitors and measure ad conversions."
+msgstr "La usa TikTok para seguir a los visitantes y medir las conversiones de los anuncios."
+
+msgid "13 months"
+msgstr "13 meses"
+
+msgid "Used by LinkedIn for tracking and analytics."
+msgstr "La usa LinkedIn para el seguimiento y las estadísticas."
+
+msgid "Used to store information about the time a sync took place for LinkedIn analytics."
+msgstr "Guarda la fecha de la última sincronización de las estadísticas de LinkedIn."
+
+msgid "30 days"
+msgstr "30 días"
+
+msgid "LinkedIn Analytics sync"
+msgstr "Sincronización de estadísticas de LinkedIn"
+
+msgid "Enable if you use LinkedIn conversion tracking."
+msgstr "Actívela si usa el seguimiento de conversiones de LinkedIn."
+
+msgid "Used for LinkedIn Ads ID syncing."
+msgstr "Se usa para sincronizar los identificadores de LinkedIn Ads."
+
+msgid "LinkedIn Ads matching"
+msgstr "Correspondencia de LinkedIn Ads"
+
+msgid "Enable if you run LinkedIn Ads campaigns."
+msgstr "Actívela si publica campañas de LinkedIn Ads."
+
+msgid "Visitor identifier for Intercom Messenger."
+msgstr "Identificador del visitante para Intercom Messenger."
+
+msgid "9 months"
+msgstr "9 meses"
+
+msgid "Session identifier for current Intercom session."
+msgstr "Identificador de la sesión actual de Intercom."
+
+msgid "1 week"
+msgstr "1 semana"
+
+msgid "Intercom session tracking"
+msgstr "Seguimiento de sesiones de Intercom"
+
+msgid "Enable for persistent chat sessions."
+msgstr "Actívela para conservar las conversaciones entre visitas."
+
+msgid "Used to identify a device across visits for the Zendesk Chat widget."
+msgstr "Se usa para reconocer un dispositivo entre visitas en el chat de Zendesk."
+
+msgid "Cookie"
+msgstr "Cookie"
+
+msgid "Provider"
+msgstr "Proveedor"
+
+msgid "Purpose"
+msgstr "Finalidad"
+
+msgid "Expiry"
+msgstr "Duración"
+
+msgid "Hi there!"
+msgstr "¡Hola!"
+
+msgid "We're the cookies!"
+msgstr "¡Somos las cookies!"
+
+msgid "We need to know if we can keep you company during this visit. We are useful for making this site work."
+msgstr "Queremos saber si podemos acompañarle durante esta visita. Servimos para que este sitio funcione."
+
+msgid "Ok For Me"
+msgstr "Me parece bien"
+
+msgid "No Thanks"
+msgstr "No, gracias"
+
+msgid "Let Me Choose"
+msgstr "Prefiero elegir"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Privacy Policy"
+msgstr "Política de privacidad"
+
+msgid "Necessary Cookies"
+msgstr "Cookies necesarias"
+
+msgid "Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas. The website cannot function properly without these cookies."
+msgstr "Las cookies necesarias hacen que el sitio sea utilizable al activar funciones básicas como la navegación entre páginas y el acceso a zonas protegidas. El sitio no puede funcionar correctamente sin ellas."
+
+msgid "Analytics Cookies"
+msgstr "Cookies de estadísticas"
+
+msgid "Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website."
+msgstr "Las cookies de estadísticas nos ayudan a entender cómo usan los visitantes nuestro sitio, recogiendo información de forma anónima. Esto nos ayuda a mejorar el sitio."
+
+msgid "Marketing Cookies"
+msgstr "Cookies de marketing"
+
+msgid "Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user."
+msgstr "Las cookies de marketing siguen a los visitantes de un sitio a otro para mostrar anuncios relevantes para cada usuario."
+
+msgid "Functional Cookies"
+msgstr "Cookies funcionales"
+
+msgid "Functional cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third party providers."
+msgstr "Las cookies funcionales permiten al sitio ofrecer funciones avanzadas y personalización. Pueden instalarlas nosotros o proveedores externos."
+
+msgid "Cookie Preferences"
+msgstr "Preferencias de cookies"
+
+msgid "DigiConsent: Failed to save consent to server"
+msgstr "DigiConsent: no se pudo guardar el consentimiento en el servidor"
+
+msgid "Cookie Consent"
+msgstr "Consentimiento de cookies"
+
+msgid "Toggle sound"
+msgstr "Activar o silenciar el sonido"
+
+msgid "Banner hero"
+msgstr "Imagen del banner"
+
+msgid "What's New:"
+msgstr "Novedades:"
+
+msgid "Cookie Settings"
+msgstr "Ajustes de cookies"
+
+msgid "We use cookies to enhance your browsing experience. You can choose which cookies you want to accept."
+msgstr "Usamos cookies para mejorar su navegación. Puede elegir qué cookies acepta."
+
+msgid "Save Preferences"
+msgstr "Guardar preferencias"
+
+msgid "Accept All"
+msgstr "Aceptar todo"

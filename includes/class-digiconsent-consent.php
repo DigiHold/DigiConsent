@@ -51,9 +51,17 @@ class DigiConsent_Consent {
 	 * @return bool True on success, false on failure.
 	 */
 	public static function save_consent( $consent_data ) {
-		$is_update = DigiConsent_Database::log_consent( $consent_data );
+		$settings  = digiconsent_get_settings();
+		$is_update = false;
 
-		DigiConsent_Database::update_analytics( $consent_data, $is_update );
+		// The consent log stores the visitor's IP address and user agent: only when the setting allows it (on by default).
+		if ( ! isset( $settings['log_consent'] ) || ! empty( $settings['log_consent'] ) ) {
+			$is_update = DigiConsent_Database::log_consent( $consent_data );
+		}
+
+		if ( ! isset( $settings['enable_analytics'] ) || ! empty( $settings['enable_analytics'] ) ) {
+			DigiConsent_Database::update_analytics( $consent_data, $is_update );
+		}
 
 		return true;
 	}
@@ -113,6 +121,11 @@ class DigiConsent_Consent {
 	 */
 	public function ajax_track_view() {
 		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
+
+		$settings = digiconsent_get_settings();
+		if ( isset( $settings['enable_analytics'] ) && empty( $settings['enable_analytics'] ) ) {
+			wp_send_json_success( array( 'message' => __( 'Banner analytics are disabled', 'digiconsent' ) ) );
+		}
 
 		// Get user ID from request (functional cookie, GDPR-compliant)
 		$user_id = isset( $_POST['user_id'] ) ? sanitize_text_field( wp_unslash( $_POST['user_id'] ) ) : '';

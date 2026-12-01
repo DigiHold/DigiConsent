@@ -3,12 +3,13 @@
  * Plugin Name: DigiConsent
  * Plugin URI: https://digiconsent.me/
  * Description: A powerful and beautiful consent management solution for WordPress with advanced features, analytics, and full customization.
- * Version: 1.0.8
+ * Version: 1.0.9
  * Author: DigiHold
  * Author URI: https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiconsent
  * Text Domain: digiconsent
+ * Domain Path: /languages
  * Requires at least: 5.8
- * Tested up to: 6.9
+ * Tested up to: 7.1
  * Requires PHP: 7.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -21,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'DIGICONSENT_VERSION' ) ) {
-	define( 'DIGICONSENT_VERSION', '1.0.8' );
+	define( 'DIGICONSENT_VERSION', '1.0.9' );
 }
 if ( ! defined( 'DIGICONSENT_PLUGIN_DIR' ) ) {
 	define( 'DIGICONSENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );

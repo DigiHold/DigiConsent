@@ -64,7 +64,7 @@ class DigiConsent_Shortcodes {
 		$show_provider = filter_var( $atts['show_provider'], FILTER_VALIDATE_BOOLEAN );
 		$show_expiry   = filter_var( $atts['show_expiry'], FILTER_VALIDATE_BOOLEAN );
 
-		$settings   = DigiConsent::get_cached_settings();
+		$settings   = DigiConsent::translate_default_texts( DigiConsent::get_cached_settings() );
 		$categories = isset( $settings['cookie_categories'] ) ? $settings['cookie_categories'] : array();
 
 		// Filter to specific category if requested.

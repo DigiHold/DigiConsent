@@ -2,9 +2,9 @@
 Contributors: digihold
 Tags: cookie consent, gdpr, ccpa, cookie banner, privacy
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -347,6 +347,17 @@ Yes, DigiConsent is fully translation-ready and works with WPML, Polylang, and o
 13. **Geolocation Settings** - Target specific countries or regions (Pro)
 
 == Changelog ==
+
+= 1.0.9 =
+* Added: French and Spanish translations of the plugin texts.
+* Added: Banner, popup and category texts still set to their English defaults now show in the site language.
+* Added: wpml-config.xml, so Polylang and WPML can translate the banner, popup and category texts.
+* Added: Any link to #digiconsent-settings (or any element with a data-digiconsent-settings attribute) reopens the cookie preferences popup, so visitors can change or withdraw their consent from a footer link.
+* Fixed: The privacy policy link now points to the page in the visitor's language with Polylang or WPML.
+* Fixed: The consent log and banner statistics settings are now respected (no IP or user agent stored when logging is off).
+* Fixed: Keyboard users can switch a cookie category on or off in the preferences popup (Space on the checkbox opened the accordion instead).
+* Fixed: aria-modal is only set on the fullscreen layout.
+* Tested up to WordPress 7.1.
 
 = 1.0.8 =
 * Added: Cookies list in the manage cookies popup to see which cookies are added.

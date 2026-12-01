@@ -218,13 +218,78 @@ class DigiConsent {
 			}
 		}
 
-		return $saved;
+		return self::translate_default_texts( $saved );
+	}
+
+	/**
+	 * Show the visitor facing texts that still hold the English defaults in the site language.
+	 *
+	 * Activation stores the default texts in English, because the plugin textdomain is not loaded
+	 * yet at that point. A stored text equal to its English default is therefore replaced by its
+	 * translation at render time. Texts changed by the admin, or translated by Polylang or WPML,
+	 * are kept as they are.
+	 *
+	 * @param array $settings Plugin settings.
+	 * @return array Settings with untouched default texts translated.
+	 */
+	public static function translate_default_texts( $settings ) {
+		$texts = array(
+			'pre_heading_text'            => array( 'Hi there!', __( 'Hi there!', 'digiconsent' ) ),
+			'heading_text'                => array( "We're the cookies!", __( 'We\'re the cookies!', 'digiconsent' ) ),
+			'description_text'            => array( 'We need to know if we can keep you company during this visit. We are useful for making this site work.', __( 'We need to know if we can keep you company during this visit. We are useful for making this site work.', 'digiconsent' ) ),
+			'accept_button_text'          => array( 'Ok For Me', __( 'Ok For Me', 'digiconsent' ) ),
+			'reject_button_text'          => array( 'No Thanks', __( 'No Thanks', 'digiconsent' ) ),
+			'settings_button_text'        => array( 'Let Me Choose', __( 'Let Me Choose', 'digiconsent' ) ),
+			'close_button_text'           => array( 'Close', __( 'Close', 'digiconsent' ) ),
+			'privacy_policy_text'         => array( 'Privacy Policy', __( 'Privacy Policy', 'digiconsent' ) ),
+			'cookie_settings_title'       => array( 'Cookie Settings', __( 'Cookie Settings', 'digiconsent' ) ),
+			'cookie_settings_description' => array( 'We use cookies to enhance your browsing experience. You can choose which cookies you want to accept.', __( 'We use cookies to enhance your browsing experience. You can choose which cookies you want to accept.', 'digiconsent' ) ),
+		);
+		foreach ( $texts as $key => $text ) {
+			if ( ! isset( $settings[ $key ] ) || '' === $settings[ $key ] || $text[0] === $settings[ $key ] ) {
+				$settings[ $key ] = $text[1];
+			}
+		}
+
+		$categories = array(
+			'necessary'  => array(
+				'name'        => array( 'Necessary Cookies', __( 'Necessary Cookies', 'digiconsent' ) ),
+				'description' => array( 'Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas. The website cannot function properly without these cookies.', __( 'Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas. The website cannot function properly without these cookies.', 'digiconsent' ) ),
+			),
+			'analytics'  => array(
+				'name'        => array( 'Analytics Cookies', __( 'Analytics Cookies', 'digiconsent' ) ),
+				'description' => array( 'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website.', __( 'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website.', 'digiconsent' ) ),
+			),
+			'marketing'  => array(
+				'name'        => array( 'Marketing Cookies', __( 'Marketing Cookies', 'digiconsent' ) ),
+				'description' => array( 'Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user.', __( 'Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user.', 'digiconsent' ) ),
+			),
+			'functional' => array(
+				'name'        => array( 'Functional Cookies', __( 'Functional Cookies', 'digiconsent' ) ),
+				'description' => array( 'Functional cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third party providers.', __( 'Functional cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third party providers.', 'digiconsent' ) ),
+			),
+		);
+		foreach ( $categories as $category => $fields ) {
+			if ( ! isset( $settings['cookie_categories'][ $category ] ) || ! is_array( $settings['cookie_categories'][ $category ] ) ) {
+				continue;
+			}
+			foreach ( $fields as $field => $text ) {
+				if ( isset( $settings['cookie_categories'][ $category ][ $field ] ) && $text[0] === $settings['cookie_categories'][ $category ][ $field ] ) {
+					$settings['cookie_categories'][ $category ][ $field ] = $text[1];
+				}
+			}
+		}
+
+		return $settings;
 	}
 
 	/**
 	 * Initialize plugin components.
 	 */
 	public function init() {
+		// Bundled translations in /languages: on demand loading only reads WP_LANG_DIR, so they need this call.
+		load_plugin_textdomain( 'digiconsent', false, dirname( DIGICONSENT_PLUGIN_BASENAME ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
+
 		DigiConsent_Consent::get_instance();
 		DigiConsent_Scripts::get_instance();
 		DigiConsent_Analytics::get_instance();
@@ -330,6 +395,8 @@ class DigiConsent {
 		$frontend_settings = array(
 			'consent_behavior'  => isset( $settings['consent_behavior'] ) ? $settings['consent_behavior'] : 'notice-only',
 			'cookie_categories' => $cookie_categories,
+			'log_consent'       => ! isset( $settings['log_consent'] ) || ! empty( $settings['log_consent'] ),
+			'enable_analytics'  => ! isset( $settings['enable_analytics'] ) || ! empty( $settings['enable_analytics'] ),
 		);
 
 		/**
