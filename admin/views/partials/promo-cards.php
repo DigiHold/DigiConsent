@@ -66,7 +66,7 @@ $is_pro_active = defined( 'DIGICONSENT_PRO_VERSION' ) || class_exists( 'DigiCons
 		</div>
 
 		<div class="digiconsent-promo-actions">
-			<a href="https://digihold.click/digiconsent-pro" target="_blank" class="digiconsent-button digiconsent-button-primary">
+			<a href="https://digihold.me/pricing/" target="_blank" class="digiconsent-button digiconsent-button-primary">
 				<span><?php esc_html_e( 'Upgrade to Pro', 'digiconsent' ); ?></span>
 				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor"><path d="M505 273c9.4-9.4 9.4-24.6 0-33.9L369 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l95 95L24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l406.1 0-95 95c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0L505 273z"/></svg>
 			</a>
@@ -91,7 +91,7 @@ $is_pro_active = defined( 'DIGICONSENT_PRO_VERSION' ) || class_exists( 'DigiCons
 			<div class="digiconsent-resource-content">
 				<p><?php esc_html_e( 'Step-by-step guides to help you get the most out of DigiConsent.', 'digiconsent' ); ?></p>
 				<div class="digiconsent-link-wrapper">
-					<a href="https://digihold.click/digiconsent-docs" target="_blank" class="digiconsent-link">
+					<a href="https://digihold.me/docs/digiconsent/" target="_blank" class="digiconsent-link">
 						<span><?php esc_html_e( 'View Documentation', 'digiconsent' ); ?></span>
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"><path d="M505 273c9.4-9.4 9.4-24.6 0-33.9L369 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l95 95L24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l406.1 0-95 95c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0L505 273z"/></svg>
 					</a>
@@ -109,7 +109,7 @@ $is_pro_active = defined( 'DIGICONSENT_PRO_VERSION' ) || class_exists( 'DigiCons
 			<div class="digiconsent-resource-content">
 				<p><?php esc_html_e( 'Get help from our support team and community.', 'digiconsent' ); ?></p>
 				<div class="digiconsent-link-wrapper">
-					<a href="https://digihold.click/digiconsent-support" target="_blank" class="digiconsent-link">
+					<a href="https://digihold.me/contact/" target="_blank" class="digiconsent-link">
 						<span><?php esc_html_e( 'Get Support', 'digiconsent' ); ?></span>
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"><path d="M505 273c9.4-9.4 9.4-24.6 0-33.9L369 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l95 95L24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l406.1 0-95 95c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0L505 273z"/></svg>
 					</a>
@@ -127,7 +127,7 @@ $is_pro_active = defined( 'DIGICONSENT_PRO_VERSION' ) || class_exists( 'DigiCons
 			<div class="digiconsent-resource-content">
 				<p><?php esc_html_e( 'Enjoying DigiConsent? Show your support by leaving a review.', 'digiconsent' ); ?></p>
 				<div class="digiconsent-link-wrapper">
-					<a href="https://digihold.click/digiconsent-reviews" target="_blank" class="digiconsent-link">
+					<a href="https://wordpress.org/support/plugin/digiconsent/reviews/#new-post" target="_blank" class="digiconsent-link">
 						<span><?php esc_html_e( 'Write a Review', 'digiconsent' ); ?></span>
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"><path d="M505 273c9.4-9.4 9.4-24.6 0-33.9L369 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l95 95L24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l406.1 0-95 95c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0L505 273z"/></svg>
 					</a>
@@ -145,7 +145,7 @@ $is_pro_active = defined( 'DIGICONSENT_PRO_VERSION' ) || class_exists( 'DigiCons
 			<div class="digiconsent-resource-content">
 				<p><?php esc_html_e( 'Join our community and connect with other users.', 'digiconsent' ); ?></p>
 				<div class="digiconsent-link-wrapper">
-					<a href="https://digihold.click/fb-digiconsent" target="_blank" class="digiconsent-link">
+					<a href="https://www.facebook.com/groups/digihold" target="_blank" class="digiconsent-link">
 						<span><?php esc_html_e( 'Join Community', 'digiconsent' ); ?></span>
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"><path d="M505 273c9.4-9.4 9.4-24.6 0-33.9L369 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l95 95L24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l406.1 0-95 95c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0L505 273z"/></svg>
 					</a>

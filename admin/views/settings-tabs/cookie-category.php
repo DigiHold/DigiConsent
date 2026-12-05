@@ -264,7 +264,7 @@ if ( ! has_action( 'digiconsent_after_category_settings' ) ) :
 				<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Consent-based script blocking', 'digiconsent' ); ?></li>
 				<li><span class="dashicons dashicons-yes"></span> <?php esc_html_e( 'Per-category script management', 'digiconsent' ); ?></li>
 			</ul>
-			<a href="https://digihold.click/digiconsent-pro" target="_blank" rel="noopener noreferrer" class="button button-primary button-hero">
+			<a href="https://digihold.me/pricing/" target="_blank" rel="noopener noreferrer" class="button button-primary button-hero">
 				<?php esc_html_e( 'Upgrade to Pro', 'digiconsent' ); ?>
 				<span class="dashicons dashicons-external"></span>
 			</a>

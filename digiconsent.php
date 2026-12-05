@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: DigiConsent
- * Plugin URI: https://digiconsent.me/
+ * Plugin URI: https://digihold.me/wordpress-cookie-consent-plugin/
  * Description: A powerful and beautiful consent management solution for WordPress with advanced features, analytics, and full customization.
- * Version: 1.0.9
+ * Version: 1.0.10
  * Author: DigiHold
  * Author URI: https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiconsent
  * Text Domain: digiconsent
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'DIGICONSENT_VERSION' ) ) {
-	define( 'DIGICONSENT_VERSION', '1.0.9' );
+	define( 'DIGICONSENT_VERSION', '1.0.10' );
 }
 if ( ! defined( 'DIGICONSENT_PLUGIN_DIR' ) ) {
 	define( 'DIGICONSENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );

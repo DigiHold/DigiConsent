@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, cookie banner, privacy
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,7 +36,7 @@ Everything you need for cookie compliance, included in the free version:
 
 = 🚀 PRO FEATURES =
 
-Upgrade to [DigiConsent Pro](https://digihold.click/digiconsent-pro) for advanced targeting and behavior control:
+Upgrade to [DigiConsent Pro](https://digihold.me/pricing/) for advanced targeting and behavior control:
 
 **🌍 Geolocation Targeting**
 * **Country Targeting** - Show different banners to visitors from specific countries
@@ -74,7 +74,7 @@ Upgrade to [DigiConsent Pro](https://digihold.click/digiconsent-pro) for advance
 * **Per-Category Scripts** - Assign custom scripts to specific cookie categories
 * **Consent-Based Loading** - Scripts only execute after user consent
 
-[Learn more about DigiConsent Pro →](https://digihold.click/digiconsent-pro)
+[Learn more about DigiConsent Pro →](https://digihold.me/pricing/)
 
 = 🎨 Extensive Customization =
 
@@ -348,6 +348,9 @@ Yes, DigiConsent is fully translation-ready and works with WPML, Polylang, and o
 
 == Changelog ==
 
+= 1.0.10 - December 5, 2026 =
+* Updated: Links to the docs, support and Pro pages now point to digihold.me.
+
 = 1.0.9 =
 * Added: French and Spanish translations of the plugin texts.
 * Added: Banner, popup and category texts still set to their English defaults now show in the site language.
@@ -401,4 +404,4 @@ Get DigiConsent Pro for advanced features:
 * ⚙️ Regional compliance features
 * 🔄 Priority support and updates
 
-[Upgrade to DigiConsent Pro →](https://digihold.click/digiconsent-pro)
+[Upgrade to DigiConsent Pro →](https://digihold.me/pricing/)
