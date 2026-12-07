@@ -134,90 +134,52 @@
             });
         },
 
-        // The banner preview follows the fields of General and Design.
+        // The banner preview is the page of the site's banner: it loads again with the values of the form
+        // a moment after a field changes, and keeps its scroll.
         initPreview: function() {
-            const page = document.querySelector('[data-preview-page]');
-            if (!page) {
+            const frame = document.querySelector('[data-preview-frame]');
+            const form = frame && frame.closest('form');
+            if (!form) {
                 return;
             }
 
-            const banner = page.querySelector('.digiconsent-preview-banner');
-            const slot = name => page.querySelector(`[data-preview="${name}"]`);
-            const style = JSON.parse(page.dataset.style || '{}');
-            const vars = {
-                bg: '--preview-bg', pre: '--preview-pre', heading: '--preview-heading', text: '--preview-text',
-                radius: '--preview-radius', 'accept-bg': '--preview-accept-bg', 'accept-text': '--preview-accept-text',
-                'reject-bg': '--preview-reject-bg', 'reject-text': '--preview-reject-text',
-                'settings-bg': '--preview-settings-bg', 'settings-text': '--preview-settings-text'
-            };
-            const keys = {
-                background_color: 'bg', pre_heading_color: 'pre', heading_color: 'heading', text_color: 'text',
-                accept_button_color: 'accept-bg', accept_button_text_color: 'accept-text',
-                reject_button_color: 'reject-bg', reject_button_text_color: 'reject-text',
-                settings_button_color: 'settings-bg', settings_button_text_color: 'settings-text'
-            };
+            const post = document.createElement('form');
+            post.method = 'post';
+            post.action = frame.dataset.previewUrl;
+            post.target = frame.name;
+            post.hidden = true;
+            document.body.appendChild(post);
 
-            const paint = () => {
-                Object.keys(vars).forEach(key => {
-                    if (style[key]) {
-                        banner.style.setProperty(vars[key], style[key]);
+            let timer = 0;
+            let scroll = 0;
+
+            frame.addEventListener('load', () => {
+                frame.contentWindow.scrollTo(0, scroll);
+            });
+
+            const reload = () => {
+                scroll = frame.contentWindow.scrollY;
+                post.replaceChildren();
+                new FormData(form).forEach((value, name) => {
+                    if (!name.startsWith('digiconsent_settings[')) {
+                        return;
                     }
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = name;
+                    input.value = value;
+                    post.appendChild(input);
                 });
-                banner.style.setProperty('--preview-shadow', style.shadow ? '0 0 20px 0 rgba(0, 0, 0, 0.1)' : 'none');
-                page.style.setProperty('--preview-overlay', (parseInt(style.overlay, 10) || 0) / 100);
+                post.submit();
             };
-            paint();
 
-            const form = page.closest('form');
+            const later = () => {
+                clearTimeout(timer);
+                timer = setTimeout(reload, 300);
+            };
 
-            form.addEventListener('input', event => {
-                const field = event.target;
-                const key = (field.name || '').replace(/^digiconsent_settings\[(.*)\]$/, '$1');
-
-                if (field.dataset.feeds && slot(field.dataset.feeds)) {
-                    slot(field.dataset.feeds).textContent = field.value;
-                    if (field.dataset.feeds === 'pre_heading') {
-                        slot('pre_heading').hidden = field.value === '';
-                    }
-                }
-
-                if (keys[key]) {
-                    style[keys[key]] = field.value;
-                    paint();
-                }
-
-                if (field.dataset.cssFeed === 'radius') {
-                    style.radius = field.value;
-                    paint();
-                } else if (field.dataset.cssFeed === 'overlay') {
-                    style.overlay = field.value;
-                    paint();
-                }
-            });
-
-            form.addEventListener('change', event => {
-                const field = event.target;
-
-                if (field.dataset.previewLayout) {
-                    page.dataset.layout = field.value;
-                } else if (field.dataset.previewPosition) {
-                    page.dataset.position = field.value;
-                } else if (field.dataset.previewPrivacy) {
-                    slot('privacy').hidden = field.value === '0';
-                } else if (field.dataset.enables) {
-                    const button = slot(field.dataset.enables.replace(/^digiconsent_(.*)_button_text$/, '$1'));
-                    if (button) {
-                        button.hidden = !field.checked;
-                    }
-                } else if (field.dataset.cssFeed === 'shadow') {
-                    style.shadow = field.checked;
-                    paint();
-                } else if (field.dataset.cssFeed === 'logo') {
-                    slot('logo').hidden = !field.checked;
-                } else if (field.name === 'digiconsent_settings[logo_url]') {
-                    slot('logo').src = field.value;
-                }
-            });
+            form.addEventListener('input', later);
+            form.addEventListener('change', later);
         },
 
         // The button that saves is quiet until a field changes, and leaving asks before changes are lost.

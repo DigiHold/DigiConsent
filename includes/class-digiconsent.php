@@ -202,11 +202,12 @@ class DigiConsent {
 	/**
 	 * Get plugin settings merged with defaults.
 	 *
+	 * @param array|null $saved Settings to complete, the stored ones when null.
 	 * @return array Plugin settings with defaults applied.
 	 */
-	private function get_settings_with_defaults() {
+	private function get_settings_with_defaults( $saved = null ) {
 		$defaults = $this->get_default_options();
-		$saved    = self::get_cached_settings();
+		$saved    = null === $saved ? self::get_cached_settings() : $saved;
 
 		if ( empty( $saved ) ) {
 			return $defaults;
@@ -511,6 +512,68 @@ class DigiConsent {
 		if ( $show_banner || $show_modal ) {
 			$this->load_template( 'cookie-settings-modal.php', array( 'settings' => $settings ) );
 		}
+	}
+
+	/**
+	 * Page shown in the preview of the settings screen: the banner visitors get, from the same
+	 * template and styles, with the settings given, on a blank page that scrolls when it is taller.
+	 *
+	 * @param array $saved Settings as stored, or as the form holds them before a save.
+	 */
+	public function render_banner_preview( $saved ) {
+		$settings = $this->get_settings_with_defaults( $saved );
+		$styles   = wp_styles();
+		$before   = $styles->queue;
+
+		// The global styles of a block theme give the banner the line height and the link color it has on the site.
+		if ( function_exists( 'wp_is_block_theme' ) && function_exists( 'wp_get_global_stylesheet' ) && wp_is_block_theme() ) {
+			wp_register_style( 'digiconsent-preview-theme', false, array(), DIGICONSENT_VERSION );
+			wp_add_inline_style( 'digiconsent-preview-theme', wp_get_global_stylesheet() );
+			wp_enqueue_style( 'digiconsent-preview-theme' );
+		}
+
+		wp_enqueue_style( 'digiconsent-front', DIGICONSENT_PLUGIN_URL . 'assets/css/front.css', array(), DIGICONSENT_VERSION );
+		wp_add_inline_style( 'digiconsent-front', $this->generate_custom_css( $settings ) );
+
+		// DigiConsent Pro adds the styles of the picture and the video on wp_enqueue_scripts: only its callbacks run here.
+		global $wp_filter;
+		if ( isset( $wp_filter['wp_enqueue_scripts'] ) ) {
+			foreach ( $wp_filter['wp_enqueue_scripts']->callbacks as $callbacks ) {
+				foreach ( $callbacks as $callback ) {
+					$function = $callback['function'];
+					if ( is_array( $function ) && is_object( $function[0] ) && 0 === strpos( get_class( $function[0] ), 'DigiConsent_Pro' ) ) {
+						call_user_func( $function );
+					}
+				}
+			}
+		}
+
+		$handles = array_values( array_diff( $styles->queue, $before ) );
+		wp_enqueue_style( 'digiconsent-preview-frame', DIGICONSENT_PLUGIN_URL . 'assets/css/preview-frame.css', $handles, DIGICONSENT_VERSION );
+		$handles[] = 'digiconsent-preview-frame';
+		?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title><?php esc_html_e( 'Preview of your banner', 'digiconsent' ); ?></title>
+		<?php wp_print_styles( $handles ); ?>
+</head>
+<body>
+<div class="digiconsent-preview-stage" data-layout="<?php echo esc_attr( $settings['layout'] ); ?>">
+		<?php $this->load_template( 'cookie-banner.php', array( 'settings' => $settings ) ); ?>
+</div>
+		<?php
+		// Links do not leave the preview; the sound button works as on the site.
+		wp_print_inline_script_tag(
+			"document.addEventListener('click',function(e){e.preventDefault();var t=e.target.closest('.digiconsent-video-sound-toggle'),v=document.querySelector('.digiconsent-hero-video');if(!t||!v){return;}v.muted=!v.muted;t.querySelector('.digiconsent-sound-off-icon').style.display=v.muted?'':'none';t.querySelector('.digiconsent-sound-on-icon').style.display=v.muted?'none':'';},true);"
+		);
+		?>
+</body>
+</html>
+		<?php
 	}
 
 	/**

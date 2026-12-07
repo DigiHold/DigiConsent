@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, cookie banner, privacy
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -348,6 +348,11 @@ Yes, DigiConsent is fully translation-ready and works with WPML, Polylang, and o
 13. **Geolocation Settings** - Target specific countries or regions (Pro)
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed: The banner preview on General and Design draws the banner your visitors get, from the same template and the same styles, so the picture or video and the logo sit where the site shows them.
+* Fixed: A banner taller than the preview keeps the same frame height and scrolls inside it, and every button stays inside the banner.
+* Fixed: The preview shows the button colors of the Design tab as soon as the page opens, on every tab.
 
 = 1.1.0 =
 * Updated: New admin screens. One panel per screen, the tabs in a side list, one setting per row with its explanation, a live preview of the banner on General and Design, and a save bar that lights up once something changed.

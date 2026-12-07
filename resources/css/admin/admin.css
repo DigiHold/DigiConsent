@@ -1005,148 +1005,13 @@
     font-size: 12.5px;
 }
 
-.digiconsent-preview-page {
-    position: relative;
-    display: flex;
+.digiconsent-preview-frame {
+    display: block;
+    width: 100%;
     height: 210px;
-    padding: 0;
-    background:
-        linear-gradient(var(--da-line) 0 0) 24px 22px / 38% 10px no-repeat,
-        linear-gradient(var(--da-line-soft) 0 0) 24px 44px / 62% 8px no-repeat,
-        linear-gradient(var(--da-line-soft) 0 0) 24px 60px / 56% 8px no-repeat,
-        linear-gradient(var(--da-line-soft) 0 0) 24px 76px / 48% 8px no-repeat,
-        var(--da-ground);
+    background: var(--da-ground);
     border: 1px solid var(--da-line);
     border-radius: var(--da-radius);
-    overflow: hidden;
-
-    &[data-layout="bottom"] {
-        align-items: flex-end;
-    }
-
-    &[data-layout="top"] {
-        align-items: flex-start;
-    }
-
-    &[data-layout="side"] {
-        align-items: flex-end;
-        padding: 12px;
-    }
-
-    &[data-layout="side"][data-position="right"] {
-        justify-content: flex-end;
-    }
-
-    &[data-layout="fullscreen"] {
-        align-items: center;
-        justify-content: center;
-    }
-
-    &[data-layout="fullscreen"]::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(17, 24, 39, var(--preview-overlay, 0.5));
-    }
-}
-
-.digiconsent-preview-banner {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    width: 100%;
-    padding: 14px 18px;
-    background: var(--preview-bg, #fff);
-    box-shadow: var(--preview-shadow, 0 0 20px 0 rgba(0, 0, 0, 0.1));
-    color: var(--preview-text, #1f2937);
-    font-family: inherit;
-
-    img {
-        display: block;
-        flex: none;
-        width: 40px;
-        height: 40px;
-        object-fit: contain;
-    }
-
-    small {
-        display: block;
-        color: var(--preview-pre, #52555a);
-        font-size: 11.5px;
-    }
-
-    strong {
-        display: block;
-        color: var(--preview-heading, #111827);
-        font-size: 14px;
-        font-weight: 650;
-    }
-
-    p {
-        margin: 2px 0 0;
-        color: inherit;
-        font-size: 12.5px;
-        line-height: 1.45;
-    }
-
-    u {
-        text-underline-offset: 2px;
-    }
-
-    > div:nth-last-child(2) {
-        flex: 1;
-        min-width: 0;
-    }
-
-    > div:last-child {
-        display: flex;
-        flex: none;
-        gap: 8px;
-    }
-
-    b {
-        padding: 7px 12px;
-        border: 1px solid rgba(17, 24, 39, 0.12);
-        border-radius: 6px;
-        font-size: 12.5px;
-        font-weight: 600;
-        white-space: nowrap;
-    }
-
-    [data-preview="settings"] {
-        background: var(--preview-settings-bg, #fff);
-        color: var(--preview-settings-text, #111827);
-    }
-
-    [data-preview="reject"] {
-        background: var(--preview-reject-bg, #fff);
-        color: var(--preview-reject-text, #111827);
-    }
-
-    [data-preview="accept"] {
-        background: var(--preview-accept-bg, #3ca47d);
-        border-color: transparent;
-        color: var(--preview-accept-text, #fff);
-    }
-
-    [data-layout="top"] > &,
-    [data-layout="bottom"] > & {
-        border-radius: 0;
-    }
-
-    [data-layout="side"] > &,
-    [data-layout="fullscreen"] > & {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-        width: 320px;
-        border-radius: var(--preview-radius, 12px);
-    }
-
-    [data-layout="fullscreen"] > & {
-        width: 380px;
-    }
 }
 
 /* Cookie categories: the cookies a service may set, one switch each. */
@@ -1533,28 +1398,8 @@
         display: none;
     }
 
-    .digiconsent-preview-banner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-
-        > div:last-child {
-            flex-direction: column;
-        }
-
-        b {
-            text-align: center;
-        }
-
-        [data-layout="side"] > &,
-        [data-layout="fullscreen"] > & {
-            width: 100%;
-        }
-    }
-
-    .digiconsent-preview-page {
-        height: auto;
-        min-height: 230px;
+    .digiconsent-preview-frame {
+        height: 230px;
     }
 
     .digiconsent-figures {

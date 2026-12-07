@@ -1,0 +1,116 @@
+/* Page of the banner preview in the settings: the banner of the site, in the flow of a blank page that
+   scrolls when the banner is taller than the frame. Only the placement differs from the site. */
+
+html,
+body {
+    margin: 0;
+}
+
+/* A thin scrollbar that stays visible, so a banner taller than the frame shows it continues. */
+html::-webkit-scrollbar {
+    width: 8px;
+}
+
+html::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+    background: #b8c1be;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background-clip: padding-box;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    html {
+        scrollbar-width: thin;
+        scrollbar-color: #b8c1be transparent;
+    }
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(#e2e6e5 0 0) 24px 22px / 38% 10px no-repeat,
+        linear-gradient(#f0f3f2 0 0) 24px 44px / 62% 8px no-repeat,
+        linear-gradient(#f0f3f2 0 0) 24px 60px / 56% 8px no-repeat,
+        linear-gradient(#f0f3f2 0 0) 24px 76px / 48% 8px no-repeat,
+        #f9fafa;
+}
+
+.digiconsent-preview-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    /* A corner banner keeps its gap from the top of the window, as from the bottom. */
+    &[data-layout="side"] {
+        padding-top: 1.5rem;
+        box-sizing: border-box;
+    }
+}
+
+#digiconsent-cookie-banner.digiconsent-banner {
+    position: relative;
+    inset: auto;
+    display: block;
+    animation: none;
+    transition: none;
+
+    .digiconsent-banner-container,
+    .digiconsent-banner-overlay {
+        animation: none;
+    }
+
+    &.digiconsent-layout-bottom {
+        margin-top: auto;
+    }
+
+    &.digiconsent-layout-top {
+        margin-bottom: auto;
+    }
+
+    &.digiconsent-layout-side {
+        margin: auto 1.5rem 1.5rem;
+
+        &.digiconsent-position-left {
+            align-self: flex-start;
+        }
+
+        &.digiconsent-position-right {
+            align-self: flex-end;
+        }
+    }
+
+    &.digiconsent-layout-fullscreen {
+        display: flex;
+        flex: 1;
+
+        .digiconsent-banner-overlay {
+            position: absolute;
+        }
+
+        .digiconsent-banner-container {
+            position: relative;
+            top: auto;
+            left: auto;
+            max-height: none;
+            margin: 2rem auto;
+            align-self: center;
+            transform: none;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    #digiconsent-cookie-banner.digiconsent-banner.digiconsent-layout-side {
+        &,
+        &.digiconsent-position-left,
+        &.digiconsent-position-right {
+            margin: auto 0 0;
+            align-self: stretch;
+        }
+    }
+}

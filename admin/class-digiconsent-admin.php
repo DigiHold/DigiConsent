@@ -57,6 +57,7 @@ class DigiConsent_Admin {
 		add_action( 'wp_ajax_digiconsent_export_settings', array( $this, 'ajax_export_settings' ) );
 		add_action( 'wp_ajax_digiconsent_import_settings', array( $this, 'ajax_import_settings' ) );
 		add_action( 'admin_post_digiconsent_save_category_settings', array( $this, 'save_category_settings' ) );
+		add_action( 'admin_post_digiconsent_banner_preview', array( $this, 'banner_preview' ) );
 		add_filter( 'admin_footer_text', array( $this, 'footer_text' ) );
 	}
 
@@ -486,6 +487,25 @@ class DigiConsent_Admin {
 		$summary  = DigiConsent_Analytics::get_summary();
 		$settings = get_option( 'digiconsent_settings', array() );
 		require DIGICONSENT_PLUGIN_DIR . 'admin/views/dashboard.php';
+	}
+
+	/**
+	 * Page of the banner preview: the stored settings, or the values of the form before a save,
+	 * cleaned as a save would clean them. Nothing is stored.
+	 */
+	public function banner_preview() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to see this page.', 'digiconsent' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'digiconsent_banner_preview', 'digiconsent_preview_nonce' );
+
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Cleaned by sanitize_settings() below.
+		$posted   = isset( $_POST['digiconsent_settings'] ) ? wp_unslash( $_POST['digiconsent_settings'] ) : null;
+		$settings = is_array( $posted ) ? $this->sanitize_settings( $posted ) : get_option( 'digiconsent_settings', array() );
+
+		nocache_headers();
+		DigiConsent::get_instance()->render_banner_preview( is_array( $settings ) ? $settings : array() );
+		exit;
 	}
 
 	/**
