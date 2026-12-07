@@ -130,7 +130,7 @@ class DigiConsent_Cookie_Database {
 					$services[] = 'recaptcha';
 				}
 				// WordPress core cookies are always active.
-				$services[] = 'WordPress';
+				$services[] = 'wordpress'; // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText -- Service key, matches the 'service' of each core cookie below.
 				break;
 
 			case 'analytics':
