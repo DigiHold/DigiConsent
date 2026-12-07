@@ -4,6 +4,8 @@ Read `docs/DESIGN.md` for the look shared with DigiCommerce.
 
 ## Done (2026-12-07)
 
+- 1.1.1 (2026-12-07, same day): the banner preview of General, Design and the Pro Advanced tab is a frame showing the real banner (template `cookie-banner.php`, `front.css`, the Pro styles, the global styles of a block theme) from `admin-post.php?action=digiconsent_banner_preview`, reloaded with the form values 300 ms after a change; 210 px high with a thin scrollbar. Tests `dc-preview.cjs`: same size and places as the site for the video, logo, heading and buttons on every tab. Free on WordPress.org (SVN r3850511, tag r3850512), Pro on product 1738 (backup of the 1.1.0 zip and meta in `/root/backups/2026-12-07-digihold-consent-111/`), both installed on digihold.me.
+
 - DigiConsent 1.1.0 and DigiConsent Pro 1.1.0 built, tested on the local site and committed: new look, typed settings, consent on cached pages, visitor address, statistics range, uninstall, scripts per category (Pro), license check, Plugin Check clean on the release zip (one warning: the readme title differs from the plugin name, as in 1.0.10).
 - Browser tests: `cc-flow.cjs` (26 checks) and `ccpro-flow.cjs` (19 checks), saving every tab twice gives identical settings.
 - digihold.me itself runs DigiCommerce 1.1.0, DigiCommerce Pro 1.1.1, DigiConsent 1.1.0 and DigiConsent Pro 1.1.0 since 19:16 (backup in `/root/backups/2026-12-07-digihold-commerce-consent-110/` on the server). Store settings, REST routes, webhook answers and the license server answer are the same before and after; no PHP error.
