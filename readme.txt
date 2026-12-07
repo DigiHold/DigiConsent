@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, cookie banner, privacy
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.10
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -175,6 +175,7 @@ This plugin uses compiled/minified JavaScript and CSS files for optimal performa
 **Third-Party Libraries:**
 - Chart.js (v4.5.1) - MIT License - https://github.com/chartjs/Chart.js
 - Coloris - MIT License - https://github.com/mdbassit/Coloris
+- Inter typeface, in `assets/fonts/` for the admin screens - SIL Open Font License 1.1 - https://github.com/rsms/inter
 
 **Build Instructions:**
 The plugin uses npm for dependency management and build processes. To rebuild the assets from source:
@@ -347,6 +348,20 @@ Yes, DigiConsent is fully translation-ready and works with WPML, Polylang, and o
 13. **Geolocation Settings** - Target specific countries or regions (Pro)
 
 == Changelog ==
+
+= 1.1.0 =
+* Updated: New admin screens. One panel per screen, the tabs in a side list, one setting per row with its explanation, a live preview of the banner on General and Design, and a save bar that lights up once something changed.
+* Updated: The dashboard says in one sentence what the banner does and lists only what is left to set up.
+* Added: Switches for the consent log, its duration and the statistics in General, plus an option to shorten visitor addresses before they are stored.
+* Added: An option in Import and export to delete the settings, the log and the statistics when the plugin is deleted.
+* Fixed: Consent is recorded on pages served by a cache plugin or a CDN. The request of a visitor no longer depends on a security token that expires.
+* Fixed: Saving the Advanced tab of DigiConsent Pro 1.0 turned off the consent log and the statistics.
+* Fixed: Saving a tab without changing anything no longer changes the stored settings.
+* Fixed: The tab name in the address can only open a known tab.
+* Fixed: The visitor address comes from the connection, not from headers a visitor can set. A site behind a proxy can name the header it trusts with the digiconsent_client_ip_headers filter.
+* Fixed: Statistics follow the dates chosen in the custom period, and accepts and rejects are counted on MariaDB too.
+* Fixed: A banner view is counted once a day per browser, without one database row per visitor.
+* Fixed: Admin scripts load only on the screens that use them.
 
 = 1.0.10 - December 5, 2026 =
 * Updated: Links to the docs, support and Pro pages now point to digihold.me.

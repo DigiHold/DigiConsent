@@ -25,7 +25,7 @@
         "build:css-vendor-coloris": "postcss ./resources/css/vendor/coloris.css -o ./assets/css/coloris.min.css --env production",
         "watch": "npm run clean && npm run clean:ds_store && npm run dev:css-admin & npm run dev:css-review-notice & npm run dev:css-front & npm run dev:js-admin & npm run dev:js-review-notice & npm run dev:js-front & npm run dev:js-vendor-chart & npm run dev:js-vendor-coloris & npm run dev:css-vendor-coloris",
         "build": "npm run clean && npm run clean:ds_store && npm run build:css-admin && npm run build:css-review-notice && npm run build:css-front && npm run build:js-admin && npm run build:js-review-notice && npm run build:js-front && npm run build:js-vendor-chart && npm run build:js-vendor-coloris && npm run build:css-vendor-coloris",
-        "pack": "npm run build && find . -name '.DS_Store' -type f -delete && zip -r digiconsent.zip . -x '*node_modules*' -x '*/node_modules/*' -x '.*' -x '*/.*' -x '*.DS_Store' -x '*__MACOSX*' -x 'package.json' -x 'package-lock.json' -x 'postcss.config.js' -x 'composer.json' -x 'composer.lock' -x '.claude/*' -x '*.md' -x 'phpcs.xml' -x '.git/*' -x '.git/**/*'",
+        "pack": "npm run build && find . -name '.DS_Store' -type f -delete && zip -r digiconsent.zip . -x '*node_modules*' -x '*/node_modules/*' -x '.*' -x '*/.*' -x '*.DS_Store' -x '*__MACOSX*' -x 'docs/*' -x 'composer.json' -x 'composer.lock' -x '.claude/*' -x '*.md' -x 'phpcs.xml' -x '.git/*' -x '.git/**/*'",
         "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css,md,json}\""
     },
     "devDependencies": {

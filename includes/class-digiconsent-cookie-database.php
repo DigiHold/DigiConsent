@@ -50,10 +50,10 @@ class DigiConsent_Cookie_Database {
 	 * @return array Filtered array of cookies.
 	 */
 	public static function get_active_cookies( $category, $category_data ) {
-		$cookies              = self::get_cookies_by_category( $category );
-		$active_cookies       = array();
-		$enabled_services     = self::get_enabled_services( $category, $category_data );
-		$enabled_opt_cookies  = isset( $category_data['optional_cookies'] ) ? (array) $category_data['optional_cookies'] : array();
+		$cookies             = self::get_cookies_by_category( $category );
+		$active_cookies      = array();
+		$enabled_services    = self::get_enabled_services( $category, $category_data );
+		$enabled_opt_cookies = isset( $category_data['optional_cookies'] ) ? (array) $category_data['optional_cookies'] : array();
 
 		foreach ( $cookies as $cookie ) {
 			// Skip if service is not enabled and not core.
@@ -130,7 +130,7 @@ class DigiConsent_Cookie_Database {
 					$services[] = 'recaptcha';
 				}
 				// WordPress core cookies are always active.
-				$services[] = 'wordpress';
+				$services[] = 'WordPress';
 				break;
 
 			case 'analytics':

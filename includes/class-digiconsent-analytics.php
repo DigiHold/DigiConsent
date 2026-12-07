@@ -95,12 +95,12 @@ class DigiConsent_Analytics {
 	private function get_analytics_data( $days = 30 ) {
 		$raw_data = DigiConsent_Database::get_analytics_data( $days );
 
-		$labels            = array();
-		$total_views       = array();
-		$total_accepts     = array();
-		$total_rejects     = array();
-		$category_analytics = array();
-		$category_marketing = array();
+		$labels              = array();
+		$total_views         = array();
+		$total_accepts       = array();
+		$total_rejects       = array();
+		$category_analytics  = array();
+		$category_marketing  = array();
 		$category_functional = array();
 
 		$sum_views   = 0;
@@ -113,13 +113,13 @@ class DigiConsent_Analytics {
 			$total_accepts[] = intval( $row->total_accepts );
 			$total_rejects[] = intval( $row->total_rejects );
 
-			$analytics_data = json_decode( $row->category_analytics, true );
+			$analytics_data       = json_decode( $row->category_analytics, true );
 			$category_analytics[] = isset( $analytics_data['count'] ) ? intval( $analytics_data['count'] ) : 0;
 
-			$marketing_data = json_decode( $row->category_marketing, true );
+			$marketing_data       = json_decode( $row->category_marketing, true );
 			$category_marketing[] = isset( $marketing_data['count'] ) ? intval( $marketing_data['count'] ) : 0;
 
-			$functional_data = json_decode( $row->category_functional, true );
+			$functional_data       = json_decode( $row->category_functional, true );
 			$category_functional[] = isset( $functional_data['count'] ) ? intval( $functional_data['count'] ) : 0;
 
 			$sum_views   += intval( $row->total_views );
@@ -135,26 +135,26 @@ class DigiConsent_Analytics {
 		$device_data = DigiConsent_Database::get_device_analytics( $days );
 
 		return array(
-			'labels'              => $labels,
-			'datasets'            => array(
+			'labels'     => $labels,
+			'datasets'   => array(
 				'views'   => $total_views,
 				'accepts' => $total_accepts,
 				'rejects' => $total_rejects,
 			),
-			'categories'          => array(
+			'categories' => array(
 				'analytics'  => $category_analytics,
 				'marketing'  => $category_marketing,
 				'functional' => $category_functional,
 			),
-			'summary'             => array(
+			'summary'    => array(
 				'total_views'     => $sum_views,
 				'total_accepts'   => $sum_accepts,
 				'total_rejects'   => $sum_rejects,
 				'acceptance_rate' => $acceptance_rate,
 				'rejection_rate'  => $rejection_rate,
 			),
-			'geo'                 => $geo_data,
-			'devices'             => $device_data,
+			'geo'        => $geo_data,
+			'devices'    => $device_data,
 		);
 	}
 

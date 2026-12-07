@@ -202,6 +202,16 @@ class DigiConsent_Settings_Schema {
 			case 'html':
 				return wp_kses_post( (string) $value );
 
+			case 'codes':
+				$codes = preg_split( '/[\s,;]+/', strtoupper( (string) $value ) );
+				$codes = array_filter(
+					$codes,
+					static function ( $code ) {
+						return (bool) preg_match( '/^[A-Z0-9]{2,3}$/', $code );
+					}
+				);
+				return implode( ',', array_unique( $codes ) );
+
 			case 'list':
 				$items = is_array( $value ) ? $value : explode( ',', (string) $value );
 				return implode( ',', array_filter( array_map( 'sanitize_text_field', array_map( 'trim', $items ) ) ) );

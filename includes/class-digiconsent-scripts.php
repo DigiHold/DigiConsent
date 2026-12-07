@@ -358,14 +358,14 @@ gtag('consent', 'default', {
 	 * @param string $global_default_state Global default consent state.
 	 */
 	private function inject_gcm_with_location_rules( $settings, $global_gcm_enabled, $global_default_state ) {
-		$location_rules = $settings['location_rules'];
-		$output_rules   = array();
+		$location_rules     = $settings['location_rules'];
+		$output_rules       = array();
 		$fallback_gcm_state = null;
 
 		// Process each location rule to build regional GCM defaults
 		foreach ( $location_rules as $rule ) {
 			$rule_gcm_enabled = isset( $rule['gcm_enabled'] ) ? $rule['gcm_enabled'] : '';
-			$target_type = isset( $rule['target_type'] ) ? $rule['target_type'] : 'EU';
+			$target_type      = isset( $rule['target_type'] ) ? $rule['target_type'] : 'EU';
 
 			// Determine if GCM should be output for this rule
 			if ( '0' === $rule_gcm_enabled ) {
@@ -373,14 +373,14 @@ gtag('consent', 'default', {
 				continue;
 			} elseif ( '1' === $rule_gcm_enabled ) {
 				// Rule explicitly enables GCM
-				$use_gcm = true;
+				$use_gcm       = true;
 				$default_state = isset( $rule['gcm_default_state'] ) ? $rule['gcm_default_state'] : 'denied';
 			} elseif ( '' === $rule_gcm_enabled || ! isset( $rule['gcm_enabled'] ) ) {
 				// Rule uses global setting
 				if ( ! $global_gcm_enabled ) {
 					continue;
 				}
-				$use_gcm = true;
+				$use_gcm       = true;
 				$default_state = $global_default_state;
 			} else {
 				continue;
@@ -418,7 +418,7 @@ gtag('consent', 'default', {
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
-<?php foreach ( $output_rules as $gcm_rule ) : ?>
+		<?php foreach ( $output_rules as $gcm_rule ) : ?>
 gtag('consent', 'default', {
 	'ad_storage': '<?php echo esc_js( $gcm_rule['state'] ); ?>',
 	'ad_user_data': '<?php echo esc_js( $gcm_rule['state'] ); ?>',
@@ -426,13 +426,13 @@ gtag('consent', 'default', {
 	'analytics_storage': '<?php echo esc_js( $gcm_rule['state'] ); ?>',
 	'region': <?php echo wp_json_encode( $gcm_rule['regions'] ); ?>
 });
-<?php endforeach; ?>
-<?php
-	// Determine which state to use for global fallback: fallback rule's state or global default
-	$final_fallback_state = ( null !== $fallback_gcm_state ) ? $fallback_gcm_state : $global_default_state;
-	$fallback_enabled = ( null !== $fallback_gcm_state ) || $global_gcm_enabled;
-?>
-<?php if ( $fallback_enabled ) : ?>
+		<?php endforeach; ?>
+		<?php
+		// Determine which state to use for global fallback: fallback rule's state or global default
+		$final_fallback_state = ( null !== $fallback_gcm_state ) ? $fallback_gcm_state : $global_default_state;
+		$fallback_enabled     = ( null !== $fallback_gcm_state ) || $global_gcm_enabled;
+		?>
+		<?php if ( $fallback_enabled ) : ?>
 gtag('consent', 'default', {
 	'ad_storage': '<?php echo esc_js( $final_fallback_state ); ?>',
 	'ad_user_data': '<?php echo esc_js( $final_fallback_state ); ?>',

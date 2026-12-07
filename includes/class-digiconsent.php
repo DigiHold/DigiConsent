@@ -98,55 +98,55 @@ class DigiConsent {
 	 * @return array Default plugin options.
 	 */
 	public function get_default_options() {
-		$default_logo = DIGICONSENT_PLUGIN_URL . 'assets/images/cookies.svg';
+		$default_logo        = DIGICONSENT_PLUGIN_URL . 'assets/images/cookies.svg';
 		$default_manage_icon = DIGICONSENT_PLUGIN_URL . 'assets/images/cookie.svg';
 
 		$defaults = array(
-			'layout'                 => 'bottom',
-			'position'               => 'left',
-			'background_color'       => '#FFFFFF',
-			'pre_heading_color'      => '#52555A',
-			'heading_color'          => '#111827',
-			'text_color'             => '#1F2937',
-			'button_style'           => 'rounded',
-			'border_radius'          => '12px',
-			'box_shadow'             => true,
-			'overlay_opacity'        => '50',
-			'animation_type'         => 'slide',
-			'animation_speed'        => '400',
-			'show_logo'              => true,
-			'logo_url'               => $default_logo,
-			'logo_width'             => '100px',
-			'logo_height'            => '64px',
-			'pre_heading_text'       => __( 'Hi there!', 'digiconsent' ),
-			'heading_text'           => __( 'We\'re the cookies!', 'digiconsent' ),
-			'description_text'       => __( 'We need to know if we can keep you company during this visit. We are useful for making this site work.', 'digiconsent' ),
-			'accept_button_text'     => __( 'Ok For Me', 'digiconsent' ),
-			'reject_button_text'     => __( 'No Thanks', 'digiconsent' ),
-			'settings_button_text'   => __( 'Let Me Choose', 'digiconsent' ),
-			'close_button_text'      => __( 'Close', 'digiconsent' ),
-			'show_accept_button'     => true,
-			'show_reject_button'     => true,
-			'show_settings_button'   => true,
-			'reject_button_color'    => '#ffffff',
-			'reject_button_hover_color' => '#e9e9e9',
-			'reject_button_text_color' => '#111827',
-			'reject_button_hover_text_color' => '#111827',
-			'settings_button_color'  => '#ffffff',
-			'settings_button_hover_color' => '#e9e9e9',
-			'settings_button_text_color' => '#111827',
+			'layout'                           => 'bottom',
+			'position'                         => 'left',
+			'background_color'                 => '#FFFFFF',
+			'pre_heading_color'                => '#52555A',
+			'heading_color'                    => '#111827',
+			'text_color'                       => '#1F2937',
+			'button_style'                     => 'rounded',
+			'border_radius'                    => '12px',
+			'box_shadow'                       => true,
+			'overlay_opacity'                  => '50',
+			'animation_type'                   => 'slide',
+			'animation_speed'                  => '400',
+			'show_logo'                        => true,
+			'logo_url'                         => $default_logo,
+			'logo_width'                       => '100px',
+			'logo_height'                      => '64px',
+			'pre_heading_text'                 => __( 'Hi there!', 'digiconsent' ),
+			'heading_text'                     => __( 'We\'re the cookies!', 'digiconsent' ),
+			'description_text'                 => __( 'We need to know if we can keep you company during this visit. We are useful for making this site work.', 'digiconsent' ),
+			'accept_button_text'               => __( 'Ok For Me', 'digiconsent' ),
+			'reject_button_text'               => __( 'No Thanks', 'digiconsent' ),
+			'settings_button_text'             => __( 'Let Me Choose', 'digiconsent' ),
+			'close_button_text'                => __( 'Close', 'digiconsent' ),
+			'show_accept_button'               => true,
+			'show_reject_button'               => true,
+			'show_settings_button'             => true,
+			'reject_button_color'              => '#ffffff',
+			'reject_button_hover_color'        => '#e9e9e9',
+			'reject_button_text_color'         => '#111827',
+			'reject_button_hover_text_color'   => '#111827',
+			'settings_button_color'            => '#ffffff',
+			'settings_button_hover_color'      => '#e9e9e9',
+			'settings_button_text_color'       => '#111827',
 			'settings_button_hover_text_color' => '#111827',
-			'accept_button_color'    => '#3ca47d',
-			'accept_button_hover_color' => '#64748b',
-			'accept_button_text_color' => '#FFFFFF',
-			'accept_button_hover_text_color' => '#FFFFFF',
-			'consent_expiry'         => 365,
-			'privacy_policy_page'    => 0,
-			'privacy_policy_text'    => __( 'Privacy Policy', 'digiconsent' ),
-			'consent_behavior'       => 'notice-only',
-			'enable_gcm'             => false,
-			'gcm_default_state'      => 'denied',
-			'cookie_categories'      => array(
+			'accept_button_color'              => '#3ca47d',
+			'accept_button_hover_color'        => '#64748b',
+			'accept_button_text_color'         => '#FFFFFF',
+			'accept_button_hover_text_color'   => '#FFFFFF',
+			'consent_expiry'                   => 365,
+			'privacy_policy_page'              => 0,
+			'privacy_policy_text'              => __( 'Privacy Policy', 'digiconsent' ),
+			'consent_behavior'                 => 'notice-only',
+			'enable_gcm'                       => false,
+			'gcm_default_state'                => 'denied',
+			'cookie_categories'                => array(
 				'necessary'  => array(
 					'enabled'       => true,
 					'default_state' => true,
@@ -172,9 +172,9 @@ class DigiConsent {
 					'description'   => __( 'Functional cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third party providers.', 'digiconsent' ),
 				),
 			),
-			'enable_analytics'       => true,
-			'log_consent'            => true,
-			'log_retention_days'     => 730,
+			'enable_analytics'                 => true,
+			'log_consent'                      => true,
+			'log_retention_days'               => 730,
 		);
 
 		return apply_filters( 'digiconsent_default_settings', $defaults );
@@ -341,14 +341,14 @@ class DigiConsent {
 		$geolocation_enabled = isset( $settings['enable_geolocation'] ) && $settings['enable_geolocation'];
 
 		$localize_data = array(
-			'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
-			'nonce'           => wp_create_nonce( 'digiconsent-nonce' ),
-			'settings'        => $frontend_settings,
-			'consentExpiry'   => intval( $settings['consent_expiry'] ),
-			'policyVersion'   => isset( $settings['policy_version'] ) ? $settings['policy_version'] : '1.0',
-			'i18n'            => array(
-				'cookiePreferences'     => __( 'Cookie Preferences', 'digiconsent' ),
-				'failedToSaveConsent'   => __( 'DigiConsent: Failed to save consent to server', 'digiconsent' ),
+			'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
+			'nonce'         => wp_create_nonce( 'digiconsent-nonce' ),
+			'settings'      => $frontend_settings,
+			'consentExpiry' => intval( $settings['consent_expiry'] ),
+			'policyVersion' => isset( $settings['policy_version'] ) ? $settings['policy_version'] : '1.0',
+			'i18n'          => array(
+				'cookiePreferences'   => __( 'Cookie Preferences', 'digiconsent' ),
+				'failedToSaveConsent' => __( 'DigiConsent: Failed to save consent to server', 'digiconsent' ),
 			),
 		);
 
@@ -452,12 +452,12 @@ class DigiConsent {
 
 		if ( 'fullscreen' === $settings['layout'] && ! empty( $settings['overlay_opacity'] ) ) {
 			$opacity = intval( $settings['overlay_opacity'] ) / 100;
-			$css .= '--digiconsent-overlay-opacity: ' . esc_attr( $opacity ) . ';';
+			$css    .= '--digiconsent-overlay-opacity: ' . esc_attr( $opacity ) . ';';
 		}
 
 		if ( ! empty( $settings['animation_speed'] ) ) {
 			$speed = intval( $settings['animation_speed'] );
-			$css .= '--digiconsent-animation-speed: ' . $speed . 'ms;';
+			$css  .= '--digiconsent-animation-speed: ' . $speed . 'ms;';
 		}
 
 		if ( ! empty( $settings['logo_width'] ) ) {

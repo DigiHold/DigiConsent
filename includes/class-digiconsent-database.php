@@ -112,7 +112,7 @@ class DigiConsent_Database {
 			array( '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
 
-		return $result !== false ? $is_update : false;
+		return false !== $result ? $is_update : false;
 	}
 
 	/**
@@ -167,7 +167,7 @@ class DigiConsent_Database {
 		$has_non_essential = ( isset( $categories['analytics'] ) && $categories['analytics'] ) ||
 							( isset( $categories['marketing'] ) && $categories['marketing'] ) ||
 							( isset( $categories['functional'] ) && $categories['functional'] );
-		$current_action = $has_non_essential ? 'accept' : 'reject';
+		$current_action    = $has_non_essential ? 'accept' : 'reject';
 
 		// Get user's previous action from transient (if any)
 		$previous_action = null;
@@ -324,7 +324,6 @@ class DigiConsent_Database {
 				array( '%s', '%d', '%d', '%d', '%s', '%s', '%s', '%s' )
 			);
 		}
-
 	}
 
 	/**
@@ -627,7 +626,7 @@ class DigiConsent_Database {
 			}
 
 			$total_deleted += $deleted;
-			$batches_run++;
+			++$batches_run;
 
 			// If we deleted fewer rows than batch_size, we're done
 			if ( $deleted < $batch_size ) {

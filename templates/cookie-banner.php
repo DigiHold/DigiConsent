@@ -22,7 +22,7 @@ $logo_url        = isset( $settings['logo_url'] ) ? $settings['logo_url'] : '';
 $categories      = isset( $settings['cookie_categories'] ) ? $settings['cookie_categories'] : array();
 $privacy_page_id = isset( $settings['privacy_policy_page'] ) ? absint( $settings['privacy_policy_page'] ) : 0;
 // Multilingual sites (WPML, Polylang): link the privacy page in the current language when a translation exists.
-$privacy_page_id = $privacy_page_id ? absint( apply_filters( 'wpml_object_id', $privacy_page_id, 'page', true ) ) : 0;
+$privacy_page_id = $privacy_page_id ? absint( apply_filters( 'wpml_object_id', $privacy_page_id, 'page', true ) ) : 0; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Hook of WPML and Polylang.
 $privacy_text    = isset( $settings['privacy_policy_text'] ) ? $settings['privacy_policy_text'] : __( 'Privacy Policy', 'digiconsent' );
 $hero_media_type = isset( $settings['hero_media_type'] ) ? $settings['hero_media_type'] : '';
 $hero_media_url  = isset( $settings['hero_media_url'] ) ? $settings['hero_media_url'] : '';

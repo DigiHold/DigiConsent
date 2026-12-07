@@ -13,19 +13,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a method: its variables are local.
 
-$choices = array(
+$choices        = array(
 	'accept'          => array( __( 'Accepted', 'digiconsent' ), 'is-accept' ),
 	'implicit_accept' => array( __( 'Accepted by browsing', 'digiconsent' ), 'is-accept' ),
 	'reject'          => array( __( 'Rejected', 'digiconsent' ), 'is-reject' ),
 	'custom'          => array( __( 'Chose categories', 'digiconsent' ), '' ),
 );
-$names   = array(
+$category_names = array(
 	'necessary'  => __( 'Necessary', 'digiconsent' ),
 	'analytics'  => __( 'Analytics', 'digiconsent' ),
 	'marketing'  => __( 'Marketing', 'digiconsent' ),
 	'functional' => __( 'Functional', 'digiconsent' ),
 );
-$format  = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+$format         = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 ?>
 
 <div class="wrap digiconsent-admin-wrap">
@@ -61,24 +61,24 @@ $format  = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 						<tbody>
 							<?php foreach ( $logs as $log ) : ?>
 								<?php
-								$data       = json_decode( $log->consent_data, true );
-								$action     = isset( $data['action'] ) ? $data['action'] : '';
-								$choice     = isset( $choices[ $action ] ) ? $choices[ $action ] : array( __( 'Unknown', 'digiconsent' ), '' );
+								$log_data   = json_decode( $log->consent_data, true );
+								$choice_key = isset( $log_data['action'] ) ? $log_data['action'] : '';
+								$choice     = isset( $choices[ $choice_key ] ) ? $choices[ $choice_key ] : array( __( 'Unknown', 'digiconsent' ), '' );
 								$accepted   = json_decode( $log->categories, true );
 								$accepted   = is_array( $accepted ) ? array_keys( array_filter( $accepted ) ) : array();
 								$labels     = array_map(
-									static function ( $key ) use ( $names ) {
-										return isset( $names[ $key ] ) ? $names[ $key ] : $key;
+									static function ( $key ) use ( $category_names ) {
+										return isset( $category_names[ $key ] ) ? $category_names[ $key ] : $key;
 									},
 									$accepted
 								);
-								$user       = $log->user_id ? get_userdata( (int) $log->user_id ) : false;
+								$log_user   = $log->user_id ? get_userdata( (int) $log->user_id ) : false;
 								?>
 								<tr>
 									<td><?php echo esc_html( mysql2date( $format, $log->created_at ) ); ?></td>
 									<td><span class="digiconsent-choice <?php echo esc_attr( $choice[1] ); ?>"><?php echo esc_html( $choice[0] ); ?></span></td>
 									<td><?php echo esc_html( $labels ? implode( ', ', $labels ) : '' ); ?></td>
-									<td><?php echo esc_html( $user ? $user->display_name : __( 'Visitor', 'digiconsent' ) ); ?></td>
+									<td><?php echo esc_html( $log_user ? $log_user->display_name : __( 'Visitor', 'digiconsent' ) ); ?></td>
 									<td class="digiconsent-mono"><?php echo esc_html( $log->ip_address ); ?></td>
 									<td><?php echo esc_html( $log->policy_version ); ?></td>
 								</tr>
@@ -90,7 +90,7 @@ $format  = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 				<?php if ( $total_pages > 1 ) : ?>
 					<nav class="digiconsent-pagination" aria-label="<?php esc_attr_e( 'Pages of the log', 'digiconsent' ); ?>">
 						<?php
-						$pages = paginate_links(
+						$page_links = paginate_links(
 							array(
 								'base'      => add_query_arg( 'paged', '%#%', admin_url( 'admin.php?page=digiconsent-logs' ) ),
 								'format'    => '',
@@ -100,8 +100,8 @@ $format  = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 								'prev_next' => false,
 							)
 						);
-						foreach ( (array) $pages as $link ) {
-							echo wp_kses_post( str_replace( 'current', 'is-current', $link ) );
+						foreach ( (array) $page_links as $page_link ) {
+							echo wp_kses_post( str_replace( 'current', 'is-current', $page_link ) );
 						}
 						?>
 					</nav>

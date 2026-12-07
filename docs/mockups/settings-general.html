@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiConsent settings, General (mockup)</title>
+<link rel="stylesheet" href="wp-chrome.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="wpmock-bar"><span>W</span><span>My site</span><span>Howdy, admin</span></div>
+<ul class="wpmock-menu">
+	<li>Dashboard</li>
+	<li>Posts</li>
+	<li>Media</li>
+	<li>Pages</li>
+	<li class="is-open">DigiConsent</li>
+	<li class="is-sub">Dashboard</li>
+	<li class="is-sub is-current">Settings</li>
+	<li class="is-sub">Consent logs</li>
+	<li class="is-sub">Analytics</li>
+	<li class="is-sub">License</li>
+	<li>Appearance</li>
+	<li>Plugins</li>
+	<li>Users</li>
+</ul>
+
+<div class="wpmock-content">
+<div class="wrap digiconsent-admin-wrap">
+
+	<header class="digiconsent-header">
+		<div class="digiconsent-header-logo"><img src="logo.svg" alt="DigiConsent"></div>
+		<nav class="digiconsent-header-nav" aria-label="DigiConsent screens">
+			<a href="#">Dashboard</a>
+			<a href="#" class="is-current" aria-current="page">Settings</a>
+			<a href="#">Consent logs</a>
+			<a href="#">Analytics</a>
+			<a href="#">License</a>
+		</nav>
+		<div class="digiconsent-header-help">
+			<a href="#">Documentation</a>
+			<a href="#">Support</a>
+		</div>
+	</header>
+
+	<div class="digiconsent-sheet digiconsent-settings">
+
+		<div class="digiconsent-settings-select"><select aria-label="Settings tab"><option selected>General</option><option>Design</option><option>Behavior</option><option>Advanced</option><option>Necessary</option><option>Analytics</option><option>Marketing</option><option>Functional</option><option>Import and export</option></select></div>
+
+		<nav class="digiconsent-settings-nav" aria-label="Settings tabs">
+			<h2>Banner</h2>
+			<ul>
+				<li><a href="#" class="is-current" aria-current="page">General</a></li>
+				<li><a href="#">Design</a></li>
+				<li><a href="#">Behavior</a></li>
+				<li><a href="#">Advanced</a></li>
+			</ul>
+			<h2>Cookie categories</h2>
+			<ul>
+				<li><a href="#">Necessary</a></li>
+				<li><a href="#">Analytics</a></li>
+				<li><a href="#">Marketing</a></li>
+				<li><a href="#">Functional</a></li>
+			</ul>
+			<h2>Tools</h2>
+			<ul>
+				<li><a href="#">Import and export</a></li>
+			</ul>
+		</nav>
+
+		<form class="digiconsent-form" onsubmit="return false">
+
+			<div class="digiconsent-preview" aria-hidden="true">
+				<div class="digiconsent-preview-head"><span>Preview of your banner</span><span>Colors come from the Design tab</span></div>
+				<div class="digiconsent-preview-page" data-layout="bottom">
+					<div class="digiconsent-preview-banner">
+						<div>
+							<strong data-preview="heading">We're the cookies!</strong>
+							<p data-preview="message">We need to know if we can keep you company during this visit. We are useful for making this site work.</p>
+						</div>
+						<div>
+							<b data-preview="settings">Let me choose</b>
+							<b data-preview="reject">No thanks</b>
+							<b data-preview="accept">Ok for me</b>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="digiconsent-form-section">
+				<h2>Banner</h2>
+				<p class="description">What visitors read the first time they open your site, and what happens to cookies before they answer.</p>
+
+				<div class="digiconsent-form-row">
+					<div class="digiconsent-row-label">
+						<span class="digiconsent-row-title" id="cc-layout">Layout</span>
+					</div>
+					<div class="digiconsent-field-wrap">
+						<div class="digiconsent-button-group" role="radiogroup" aria-labelledby="cc-layout">
+							<label><input type="radio" name="layout" value="bottom" checked><span>Bottom</span></label>
+							<label><input type="radio" name="layout" value="top"><span>Top</span></label>
+							<label><input type="radio" name="layout" value="side"><span>Corner</span></label>
+							<label><input type="radio" name="layout" value="fullscreen"><span>Full screen</span></label>
+						</div>
+					</div>
+				</div>
+
+				<div class="digiconsent-form-row">
+					<div class="digiconsent-row-label">
+						<label for="consent_behavior">Before the visitor answers</label>
+						<p class="description">Opt in keeps every optional cookie off until the visitor says yes.</p>
+					</div>
+					<div class="digiconsent-field-wrap">
+						<select id="consent_behavior">
+							<option>Notice only, cookies load right away</option>
+							<option selected>Opt in, cookies wait for a yes</option>
+							<option>Opt out, cookies load until a no</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="digiconsent-form-row">
+					<div class="digiconsent-row-label">
+						<label for="heading_text">Heading</label>
+					</div>
+					<div class="digiconsent-field-wrap">
+						<input type="text" id="heading_text" data-feeds="heading" value="We're the cookies!">
+					</div>
+				</div>
+
+				<div class="digiconsent-form-row">
+					<div class="digiconsent-row-label">
+						<label for="description_text">Message</label>
+						<p class="description">Two short sentences read better than a legal paragraph.</p>
+					</div>
+					<div class="digiconsent-field-wrap">
+						<textarea id="description_text" data-feeds="message" rows="3">We need to know if we can keep you company during this visit. We are useful for making this site work.</textarea>
+					</div>
+				</div>
+
+				<div class="digiconsent-form-row">
+					<div class="digiconsent-row-label">
+						<label for="privacy_policy_page">Privacy policy page</label>
+						<p class="description">The banner links to it after the message.</p>
+					</div>
+					<div class="digiconsent-field-wrap">
+						<select id="privacy_policy_page">
+							<option>Privacy Policy</option>
+							<option>Legal notice</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="digiconsent-form-row">
+					<div class="digiconsent-row-label">
+						<label for="consent_expiry">Ask again after</label>
+						<p class="description">How long an answer stays valid before the banner comes back.</p>
+					</div>
+					<div class="digiconsent-field-wrap">
+						<div class="digiconsent-unit-field">
+							<input type="number" id="consent_expiry" value="365" min="1" step="1" inputmode="numeric">
+							<span>days</span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="digiconsent-form-section">
+				<h2>Buttons</h2>
+				<p class="description">The choices a visitor gets on the banner, each with its own text.</p>
+
+				<div class="digiconsent-form-row">
+					<div class="digiconsent-row-label">
+						<label for="accept_button_text">Accept</label>
+						<p class="description">Turns every cookie category on.</p>
+					</div>
+					<div class="digiconsent-field-wrap">
+						<div class="digiconsent-toggle-field">
+							<label class="digiconsent-toggle-switch"><input type="checkbox" data-shows="accept" aria-label="Show the accept button" checked><span class="digiconsent-toggle-slider"></span></label>
+							<input type="text" id="accept_button_text" data-feeds="accept" value="Ok for me">
+						</div>
+					</div>
+				</div>
+
+				<div class="digiconsent-form-row">
+					<div class="digiconsent-row-label">
+						<label for="reject_button_text">Reject</label>
+						<p class="description">Keeps only the necessary cookies.</p>
+					</div>
+					<div class="digiconsent-field-wrap">
+						<div class="digiconsent-toggle-field">
+							<label class="digiconsent-toggle-switch"><input type="checkbox" data-shows="reject" aria-label="Show the reject button" checked><span class="digiconsent-toggle-slider"></span></label>
+							<input type="text" id="reject_button_text" data-feeds="reject" value="No thanks">
+						</div>
+					</div>
+				</div>
+
+				<div class="digiconsent-form-row">
+					<div class="digiconsent-row-label">
+						<label for="settings_button_text">Settings</label>
+						<p class="description">Opens the panel where a visitor picks categories one by one.</p>
+					</div>
+					<div class="digiconsent-field-wrap">
+						<div class="digiconsent-toggle-field">
+							<label class="digiconsent-toggle-switch"><input type="checkbox" data-shows="settings" aria-label="Show the settings button" checked><span class="digiconsent-toggle-slider"></span></label>
+							<input type="text" id="settings_button_text" data-feeds="settings" value="Let me choose">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="digiconsent-form-section">
+				<h2>Google Consent Mode</h2>
+				<p class="description">For sites that run Google Analytics or Google Ads through Google Tag Manager or gtag.</p>
+
+				<div class="digiconsent-form-row">
+					<div class="digiconsent-row-label">
+						<label for="enable_gcm">Send consent to Google</label>
+						<p class="description">Google tags then follow the choice of each visitor, with Consent Mode v2.</p>
+					</div>
+					<div class="digiconsent-field-wrap">
+						<div class="digiconsent-toggle-field">
+							<label class="digiconsent-toggle-switch"><input type="checkbox" id="enable_gcm"><span class="digiconsent-toggle-slider"></span></label>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="digiconsent-form-actions">
+				<span class="digiconsent-save-status" role="status">All changes are saved</span>
+				<button type="submit" class="digiconsent-button" disabled>Save settings</button>
+			</div>
+		</form>
+	</div>
+</div>
+</div>
+
+<script>
+// Mockup only: the preview follows the fields, and the bar that saves lights up once a field changed.
+const form = document.querySelector('.digiconsent-form');
+const page = form.querySelector('.digiconsent-preview-page');
+const slot = (name) => form.querySelector('[data-preview="' + name + '"]');
+
+form.addEventListener('input', (event) => {
+	const field = event.target;
+	if (field.dataset.feeds) {
+		slot(field.dataset.feeds).textContent = field.value;
+	}
+	if (field.dataset.shows) {
+		slot(field.dataset.shows).hidden = !field.checked;
+		form.querySelector('[data-feeds="' + field.dataset.shows + '"]').disabled = !field.checked;
+	}
+	if (field.name === 'layout') {
+		page.dataset.layout = field.value;
+	}
+	form.querySelector('.digiconsent-save-status').textContent = 'You have changes to save';
+	form.querySelector('.digiconsent-button').disabled = false;
+});
+</script>
+</body>
+</html>
