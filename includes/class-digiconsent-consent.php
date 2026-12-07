@@ -70,15 +70,14 @@ class DigiConsent_Consent {
 	 * Handle AJAX request to save consent.
 	 */
 	public function ajax_save_consent() {
-		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
+		$this->verify_request();
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON data sanitized via sanitize_consent_data() below
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Checked in verify_request(), JSON cleaned by sanitize_consent_data() below.
 		$consent_data_raw = isset( $_POST['consent_data'] ) ? json_decode( wp_unslash( $_POST['consent_data'] ), true ) : array();
-		$user_id          = isset( $_POST['user_id'] ) ? sanitize_text_field( wp_unslash( $_POST['user_id'] ) ) : '';
+		$user_id          = $this->get_visitor_id();
 
-		// Validate JSON decode success and data structure.
-		if ( empty( $consent_data_raw ) || ! is_array( $consent_data_raw ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid consent data', 'digiconsent' ) ) );
+		if ( empty( $consent_data_raw ) || ! is_array( $consent_data_raw ) || '' === $user_id ) {
+			wp_send_json_error( array( 'message' => 'invalid_consent' ), 400 );
 		}
 
 		// Sanitize consent data.
@@ -100,7 +99,7 @@ class DigiConsent_Consent {
 	 * Handle AJAX request to get consent.
 	 */
 	public function ajax_get_consent() {
-		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
+		$this->verify_request();
 
 		$consent = $this->get_user_consent();
 
@@ -111,7 +110,7 @@ class DigiConsent_Consent {
 	 * Handle AJAX request to revoke consent.
 	 */
 	public function ajax_revoke_consent() {
-		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
+		$this->verify_request();
 
 		wp_send_json_success( array( 'message' => __( 'Consent revoked successfully', 'digiconsent' ) ) );
 	}
@@ -120,25 +119,41 @@ class DigiConsent_Consent {
 	 * Handle AJAX request to track banner view.
 	 */
 	public function ajax_track_view() {
-		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
+		$this->verify_request();
 
 		$settings = digiconsent_get_settings();
 		if ( isset( $settings['enable_analytics'] ) && empty( $settings['enable_analytics'] ) ) {
 			wp_send_json_success( array( 'message' => __( 'Banner analytics are disabled', 'digiconsent' ) ) );
 		}
 
-		// Get user ID from request (functional cookie, GDPR-compliant)
-		$user_id = isset( $_POST['user_id'] ) ? sanitize_text_field( wp_unslash( $_POST['user_id'] ) ) : '';
-
-		// Check if this user has already been tracked today
-		$already_tracked = DigiConsent_Database::is_view_tracked( $user_id );
-
-		if ( ! $already_tracked ) {
-			DigiConsent_Database::update_analytics_views( $user_id );
-			wp_send_json_success( array( 'message' => __( 'View tracked successfully', 'digiconsent' ) ) );
-		} else {
-			wp_send_json_success( array( 'message' => __( 'View already tracked', 'digiconsent' ) ) );
+		// The browser sends one view a day per visitor, so no row is stored per visitor here.
+		if ( '' === $this->get_visitor_id() ) {
+			wp_send_json_error( array( 'message' => 'invalid_visitor' ), 400 );
 		}
+
+		DigiConsent_Database::update_analytics_views();
+		wp_send_json_success();
+	}
+
+	/**
+	 * A logged in user proves the request with a nonce. A visitor has none worth checking: every
+	 * visitor shares the same one, and a cached page serves it after it expired.
+	 */
+	private function verify_request() {
+		if ( is_user_logged_in() && ! check_ajax_referer( 'digiconsent-nonce', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => 'invalid_nonce' ), 403 );
+		}
+	}
+
+	/**
+	 * The random id the banner script stores in the digiconsent_id cookie, or an empty string when the posted one does not match its format.
+	 *
+	 * @return string
+	 */
+	private function get_visitor_id() {
+		$id = isset( $_POST['user_id'] ) ? sanitize_text_field( wp_unslash( $_POST['user_id'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in verify_request().
+
+		return preg_match( '/^dc_\d{10,14}_[a-z0-9]{1,16}$/', $id ) ? $id : '';
 	}
 
 	/**

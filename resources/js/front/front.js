@@ -267,7 +267,16 @@
 
         trackBannerView() {
             // Track banner view in analytics via AJAX, only when the banner analytics setting is on.
-            if (!this.settings.enable_analytics || !window.digiconsentData?.ajaxUrl || !window.digiconsentData?.nonce) return;
+            if (!this.settings.enable_analytics || !window.digiconsentData?.ajaxUrl) return;
+
+            // One view a day per visitor: the day of the last view stays in this browser.
+            const today = new Date().toISOString().slice(0, 10);
+            try {
+                if (window.localStorage.getItem('digiconsent_view_day') === today) return;
+                window.localStorage.setItem('digiconsent_view_day', today);
+            } catch (e) {
+                // Storage blocked: the view is still counted.
+            }
 
             // Get or create a functional user ID cookie (GDPR-compliant, strictly necessary)
             let userId = this.getCookie('digiconsent_id');
@@ -278,7 +287,7 @@
 
             const formData = new FormData();
             formData.append('action', 'digiconsent_track_view');
-            formData.append('nonce', window.digiconsentData.nonce);
+            formData.append('nonce', window.digiconsentData.nonce || '');
             formData.append('user_id', userId);
 
             // Use sendBeacon instead of fetch to prevent blocking page load metrics
@@ -723,7 +732,7 @@
         saveConsentToServer(consentData) {
             // Nothing is stored server side when both the consent log and the banner analytics are off.
             if (!this.settings.log_consent && !this.settings.enable_analytics) return;
-            if (!window.digiconsentData?.ajaxUrl || !window.digiconsentData?.nonce) return;
+            if (!window.digiconsentData?.ajaxUrl) return;
 
             // Get user ID for analytics tracking
             let userId = this.getCookie('digiconsent_id');
@@ -734,7 +743,7 @@
 
             const formData = new FormData();
             formData.append('action', 'digiconsent_save_consent');
-            formData.append('nonce', window.digiconsentData.nonce);
+            formData.append('nonce', window.digiconsentData.nonce || '');
             formData.append('consent_data', JSON.stringify(consentData));
             formData.append('user_id', userId);
 

@@ -1,110 +1,85 @@
 <?php
 /**
- * DigiConsent Settings View
+ * Settings screen: the tabs in a side list, the form of the current tab beside it.
  *
- * phpcs:disable WordPress.Security.NonceVerification.Recommended
- * phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+ * Variables from DigiConsent_Admin::render_settings_page(): $settings, $active_tab, $tab_groups, $tab_file.
  *
- * GET parameters used for display/navigation only, not data modification.
- * Local template variables don't need prefixing.
+ * @package DigiConsent
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$category_param = isset( $_GET['category'] ) ? sanitize_text_field( wp_unslash( $_GET['category'] ) ) : '';
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a method: its variables are local.
+
+$is_category = in_array( $active_tab, DigiConsent_Admin::CATEGORIES, true );
 ?>
 
 <div class="wrap digiconsent-admin-wrap">
-	<?php require_once DIGICONSENT_PLUGIN_DIR . 'admin/views/partials/header.php'; ?>
+	<?php require DIGICONSENT_PLUGIN_DIR . 'admin/views/partials/header.php'; ?>
 
-	<div class="digiconsent-admin-content">
-		<?php if ( isset( $_GET['updated'] ) && 'true' === $_GET['updated'] ) : ?>
-			<div class="digiconsent-notice digiconsent-notice-success">
-				<?php esc_html_e( 'Settings saved successfully!', 'digiconsent' ); ?>
-			</div>
-		<?php endif; ?>
+	<?php if ( isset( $_GET['updated'] ) && 'true' === $_GET['updated'] ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only shows a notice. ?>
+		<div class="digiconsent-notice" role="status"><p><?php esc_html_e( 'The settings of this tab are saved.', 'digiconsent' ); ?></p></div>
+	<?php endif; ?>
 
-		<?php settings_errors( 'digiconsent_settings' ); ?>
+	<?php settings_errors( 'digiconsent_settings' ); ?>
 
-		<div class="digiconsent-settings-container">
-		<div class="digiconsent-tabs-sidebar">
-			<h3><?php esc_html_e( 'General Settings', 'digiconsent' ); ?></h3>
-			<ul class="digiconsent-tabs-nav">
-				<li><a href="?page=digiconsent-settings&tab=general" class="<?php echo 'general' === $active_tab ? 'active' : ''; ?>"><span class="dashicons dashicons-admin-generic"></span> <?php esc_html_e( 'General', 'digiconsent' ); ?></a></li>
-				<li><a href="?page=digiconsent-settings&tab=design" class="<?php echo 'design' === $active_tab ? 'active' : ''; ?>"><span class="dashicons dashicons-admin-appearance"></span> <?php esc_html_e( 'Design', 'digiconsent' ); ?></a></li>
-				<?php
-				// Allow Pro plugin to add additional tabs.
-				do_action( 'digiconsent_settings_tabs_after_design', $active_tab );
-				?>
-			</ul>
-
-			<h3><?php esc_html_e( 'Cookie Categories', 'digiconsent' ); ?></h3>
-			<ul class="digiconsent-tabs-nav">
-				<li><a href="?page=digiconsent-settings&tab=necessary" class="<?php echo 'necessary' === $active_tab ? 'active' : ''; ?>"><span class="dashicons dashicons-shield"></span> <?php esc_html_e( 'Necessary', 'digiconsent' ); ?></a></li>
-				<li><a href="?page=digiconsent-settings&tab=analytics" class="<?php echo 'analytics' === $active_tab ? 'active' : ''; ?>"><span class="dashicons dashicons-chart-bar"></span> <?php esc_html_e( 'Analytics', 'digiconsent' ); ?></a></li>
-				<li><a href="?page=digiconsent-settings&tab=marketing" class="<?php echo 'marketing' === $active_tab ? 'active' : ''; ?>"><span class="dashicons dashicons-megaphone"></span> <?php esc_html_e( 'Marketing', 'digiconsent' ); ?></a></li>
-				<li><a href="?page=digiconsent-settings&tab=functional" class="<?php echo 'functional' === $active_tab ? 'active' : ''; ?>"><span class="dashicons dashicons-admin-plugins"></span> <?php esc_html_e( 'Functional', 'digiconsent' ); ?></a></li>
-			</ul>
-
-			<h3><?php esc_html_e( 'Tools', 'digiconsent' ); ?></h3>
-			<ul class="digiconsent-tabs-nav">
-				<li><a href="?page=digiconsent-settings&tab=import-export" class="<?php echo 'import-export' === $active_tab ? 'active' : ''; ?>"><span class="dashicons dashicons-database-import"></span> <?php esc_html_e( 'Import/Export', 'digiconsent' ); ?></a></li>
-				<?php
-				// Allow Pro plugin to add additional tools tabs.
-				do_action( 'digiconsent_settings_tools_tabs', $active_tab );
-				?>
-			</ul>
+	<div class="digiconsent-sheet digiconsent-settings">
+		<div class="digiconsent-settings-select">
+			<select aria-label="<?php esc_attr_e( 'Settings tab', 'digiconsent' ); ?>" data-tab-select>
+				<?php foreach ( $tab_groups as $group ) : ?>
+					<optgroup label="<?php echo esc_attr( $group['title'] ); ?>">
+						<?php foreach ( $group['tabs'] as $tab_id => $tab_label ) : ?>
+							<option value="<?php echo esc_url( admin_url( 'admin.php?page=digiconsent-settings&tab=' . $tab_id ) ); ?>" <?php selected( $active_tab, $tab_id ); ?>><?php echo esc_html( $tab_label ); ?></option>
+						<?php endforeach; ?>
+					</optgroup>
+				<?php endforeach; ?>
+			</select>
 		</div>
 
-		<div class="digiconsent-dashboard-columns">
-			<div class="digiconsent-dashboard-col digiconsent-dashboard-first">
-				<div class="digiconsent-tab-content-wrapper">
-					<form method="post" action="<?php echo in_array( $active_tab, array( 'necessary', 'analytics', 'marketing', 'functional' ), true ) ? esc_url( admin_url( 'admin-post.php' ) ) : 'options.php'; ?>" class="digiconsent-form">
-						<?php
-						if ( in_array( $active_tab, array( 'necessary', 'analytics', 'marketing', 'functional' ), true ) ) {
-							wp_nonce_field( 'digiconsent_save_category_settings', 'digiconsent_category_nonce' );
-							?>
-							<input type="hidden" name="action" value="digiconsent_save_category_settings">
-							<input type="hidden" name="category" value="<?php echo esc_attr( $active_tab ); ?>">
-							<input type="hidden" name="redirect_page" value="digiconsent-settings">
-							<input type="hidden" name="redirect_tab" value="<?php echo esc_attr( $active_tab ); ?>">
-							<?php
-						} else {
-							settings_fields( 'digiconsent_settings' );
-						}
+		<nav class="digiconsent-settings-nav" aria-label="<?php esc_attr_e( 'Settings tabs', 'digiconsent' ); ?>">
+			<?php foreach ( $tab_groups as $group ) : ?>
+				<h2><?php echo esc_html( $group['title'] ); ?></h2>
+				<ul>
+					<?php foreach ( $group['tabs'] as $tab_id => $tab_label ) : ?>
+						<li><a href="<?php echo esc_url( admin_url( 'admin.php?page=digiconsent-settings&tab=' . $tab_id ) ); ?>" <?php echo $active_tab === $tab_id ? 'class="is-current" aria-current="page"' : ''; ?>><?php echo esc_html( $tab_label ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endforeach; ?>
 
-						$cookie_categories = array( 'necessary', 'analytics', 'marketing', 'functional' );
-						if ( in_array( $active_tab, $cookie_categories, true ) ) {
-							$category = $active_tab;
-							$category_data = isset( $settings['cookie_categories'][ $category ] ) ? $settings['cookie_categories'][ $category ] : array();
-							require DIGICONSENT_PLUGIN_DIR . 'admin/views/settings-tabs/cookie-category.php';
-						} else {
-							$tab_file = DIGICONSENT_PLUGIN_DIR . 'admin/views/settings-tabs/' . $active_tab . '.php';
-							// Allow Pro plugin to override tab file path.
-							$tab_file = apply_filters( 'digiconsent_settings_tab_file_path', $tab_file, $active_tab );
-							if ( file_exists( $tab_file ) ) {
-								require $tab_file;
-							} else {
-								require DIGICONSENT_PLUGIN_DIR . 'admin/views/settings-tabs/general.php';
-							}
-						}
-						?>
+			<?php if ( ! defined( 'DIGICONSENT_PRO_VERSION' ) ) : ?>
+				<p class="digiconsent-settings-pro">
+					<?php
+					printf(
+						/* translators: %s: link to DigiConsent Pro */
+						esc_html__( '%s adds your own scripts per category, rules by country and state, display triggers and the consent button that stays on the page.', 'digiconsent' ),
+						'<a href="https://digihold.me/pricing/" target="_blank" rel="noopener noreferrer">DigiConsent Pro</a>'
+					);
+					?>
+				</p>
+			<?php endif; ?>
+		</nav>
 
-						<?php if ( 'import-export' !== $active_tab ) : ?>
-							<div class="digiconsent-form-actions">
-								<?php submit_button( __( 'Save Settings', 'digiconsent' ), 'primary', 'submit', false ); ?>
-							</div>
-						<?php endif; ?>
-					</form>
-				</div>
+		<form method="post" action="<?php echo $is_category ? esc_url( admin_url( 'admin-post.php' ) ) : 'options.php'; ?>" class="digiconsent-form" data-digiconsent-form>
+			<?php
+			if ( $is_category ) {
+				wp_nonce_field( 'digiconsent_save_category_settings', 'digiconsent_category_nonce' );
+				printf( '<input type="hidden" name="action" value="digiconsent_save_category_settings" /><input type="hidden" name="category" value="%s" />', esc_attr( $active_tab ) );
+				$category      = $active_tab;
+				$category_data = isset( $settings['cookie_categories'][ $category ] ) ? $settings['cookie_categories'][ $category ] : array();
+			} else {
+				settings_fields( 'digiconsent_settings' );
+				printf( '<input type="hidden" name="digiconsent_settings[_tab]" value="%s" />', esc_attr( $active_tab ) );
+			}
+
+			require $tab_file;
+			?>
+
+			<div class="digiconsent-form-actions">
+				<span class="digiconsent-save-status" role="status" data-save-status><?php esc_html_e( 'All changes are saved', 'digiconsent' ); ?></span>
+				<button type="submit" class="digiconsent-button" data-save-button><?php esc_html_e( 'Save settings', 'digiconsent' ); ?></button>
 			</div>
-
-			<div class="digiconsent-dashboard-col digiconsent-dashboard-second">
-				<?php require_once DIGICONSENT_PLUGIN_DIR . 'admin/views/partials/promo-cards.php'; ?>
-			</div>
-		</div>
-	</div>
+		</form>
 	</div>
 </div>

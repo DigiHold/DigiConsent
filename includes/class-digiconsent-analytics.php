@@ -45,10 +45,16 @@ class DigiConsent_Analytics {
 		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions', 'digiconsent' ) ) );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'digiconsent' ) ), 403 );
 		}
 
-		$days = isset( $_POST['days'] ) ? intval( $_POST['days'] ) : 30;
+		$days = isset( $_POST['days'] ) ? absint( $_POST['days'] ) : 30;
+		if ( ! empty( $_POST['start'] ) && ! empty( $_POST['end'] ) ) {
+			$days = array(
+				'start' => sanitize_text_field( wp_unslash( $_POST['start'] ) ),
+				'end'   => sanitize_text_field( wp_unslash( $_POST['end'] ) ),
+			);
+		}
 
 		$data = $this->get_analytics_data( $days );
 
@@ -62,10 +68,16 @@ class DigiConsent_Analytics {
 		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions', 'digiconsent' ) ) );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'digiconsent' ) ), 403 );
 		}
 
-		$days = isset( $_POST['days'] ) ? intval( $_POST['days'] ) : 30;
+		$days = isset( $_POST['days'] ) ? absint( $_POST['days'] ) : 30;
+		if ( ! empty( $_POST['start'] ) && ! empty( $_POST['end'] ) ) {
+			$days = array(
+				'start' => sanitize_text_field( wp_unslash( $_POST['start'] ) ),
+				'end'   => sanitize_text_field( wp_unslash( $_POST['end'] ) ),
+			);
+		}
 
 		$data = $this->get_analytics_data( $days );
 
@@ -96,7 +108,7 @@ class DigiConsent_Analytics {
 		$sum_rejects = 0;
 
 		foreach ( $raw_data as $row ) {
-			$labels[]        = gmdate( 'M j', strtotime( $row->date ) );
+			$labels[]        = date_i18n( 'j M', strtotime( $row->date ) );
 			$total_views[]   = intval( $row->total_views );
 			$total_accepts[] = intval( $row->total_accepts );
 			$total_rejects[] = intval( $row->total_rejects );

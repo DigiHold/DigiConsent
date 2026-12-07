@@ -49,6 +49,7 @@ class DigiConsent {
 	 */
 	private function __construct() {
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-database.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-settings-schema.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-consent.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-scripts.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-analytics.php';
@@ -56,6 +57,7 @@ class DigiConsent {
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-cookie-database.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-shortcodes.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-admin.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-admin-ui.php';
 
 		register_activation_hook( DIGICONSENT_PLUGIN_FILE, array( $this, 'plugin_activation' ) );
 		register_deactivation_hook( DIGICONSENT_PLUGIN_FILE, array( $this, 'plugin_deactivation' ) );
@@ -95,7 +97,7 @@ class DigiConsent {
 	 *
 	 * @return array Default plugin options.
 	 */
-	private function get_default_options() {
+	public function get_default_options() {
 		$default_logo = DIGICONSENT_PLUGIN_URL . 'assets/images/cookies.svg';
 		$default_manage_icon = DIGICONSENT_PLUGIN_URL . 'assets/images/cookie.svg';
 

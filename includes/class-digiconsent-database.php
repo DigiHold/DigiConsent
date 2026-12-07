@@ -281,42 +281,12 @@ class DigiConsent_Database {
 	}
 
 	/**
-	 * Check if a user's view has already been tracked today.
-	 *
-	 * Uses individual transient per user for scalability (high-traffic sites).
-	 * Transients expire at midnight to allow fresh tracking each day.
-	 *
-	 * @param string $user_id User ID from digiconsent_id cookie.
-	 * @return bool True if already tracked, false otherwise.
-	 */
-	public static function is_view_tracked( $user_id ) {
-		if ( empty( $user_id ) ) {
-			return false;
-		}
-
-		// Use individual transient per user (scalable for high traffic)
-		$transient_key = 'digiconsent_view_' . md5( $user_id );
-		$tracked_date  = get_transient( $transient_key );
-
-		// Check if tracked today
-		return $tracked_date === current_time( 'Y-m-d' );
-	}
-
-	/**
 	 * Track banner view in analytics.
 	 *
-	 * This should be called when the consent banner is displayed to a user.
-	 * Uses individual transient per user for scalability on high-traffic sites.
-	 *
-	 * @param string $user_id User ID from digiconsent_id cookie.
+	 * Called once a day per visitor: the banner script keeps the day of the last view in the browser.
 	 */
-	public static function update_analytics_views( $user_id = '' ) {
+	public static function update_analytics_views() {
 		global $wpdb;
-
-		// Don't track if already tracked today
-		if ( ! empty( $user_id ) && self::is_view_tracked( $user_id ) ) {
-			return;
-		}
 
 		$table_name = $wpdb->prefix . 'digiconsent_analytics';
 		$today      = current_time( 'Y-m-d' );
@@ -355,12 +325,26 @@ class DigiConsent_Database {
 			);
 		}
 
-		// Mark this user as tracked for today (individual transient, scalable)
-		if ( ! empty( $user_id ) ) {
-			$transient_key          = 'digiconsent_view_' . md5( $user_id );
-			$seconds_until_midnight = strtotime( 'tomorrow' ) - time();
-			set_transient( $transient_key, $today, $seconds_until_midnight );
+	}
+
+	/**
+	 * First and last day of a period, in the site timezone.
+	 *
+	 * @param int|array $days Number of days up to today, or array( 'start' => Y-m-d, 'end' => Y-m-d ).
+	 * @return string[] Start and end dates, Y-m-d.
+	 */
+	public static function get_range( $days ) {
+		$today = current_time( 'Y-m-d' );
+
+		if ( is_array( $days ) && isset( $days['start'], $days['end'] ) ) {
+			$start = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $days['start'] ) ? $days['start'] : $today;
+			$end   = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $days['end'] ) ? $days['end'] : $today;
+			return $start <= $end ? array( $start, $end ) : array( $end, $start );
 		}
+
+		$days = max( 1, min( 3650, (int) $days ) );
+
+		return array( gmdate( 'Y-m-d', strtotime( $today . ' -' . ( $days - 1 ) . ' days' ) ), $today );
 	}
 
 	/**
@@ -373,11 +357,13 @@ class DigiConsent_Database {
 		global $wpdb;
 
 		$table_name = $wpdb->prefix . 'digiconsent_analytics';
+		$range      = self::get_range( $days );
 
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT * FROM $table_name WHERE date >= DATE_SUB(CURDATE(), INTERVAL %d DAY) ORDER BY date ASC",
-				$days
+				"SELECT * FROM $table_name WHERE date BETWEEN %s AND %s ORDER BY date ASC",
+				$range[0],
+				$range[1]
 			)
 		);
 
@@ -449,17 +435,36 @@ class DigiConsent_Database {
 	 * @return string Client IP address.
 	 */
 	private static function get_client_ip() {
-		$ip_address = '';
+		/**
+		 * Headers to read the visitor address from, for a site behind a proxy or a CDN (for example
+		 * CF-Connecting-IP or X-Forwarded-For). Empty by default: visitors can set these headers themselves.
+		 *
+		 * @since 1.1.0
+		 *
+		 * @param string[] $headers Header names.
+		 */
+		$headers = (array) apply_filters( 'digiconsent_client_ip_headers', array() );
+		$ip      = '';
 
-		if ( isset( $_SERVER['HTTP_CLIENT_IP'] ) ) {
-			$ip_address = sanitize_text_field( wp_unslash( $_SERVER['HTTP_CLIENT_IP'] ) );
-		} elseif ( isset( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-			$ip_address = sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) );
-		} elseif ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
-			$ip_address = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
+		foreach ( $headers as $header ) {
+			$key = 'HTTP_' . strtoupper( str_replace( '-', '_', $header ) );
+			if ( ! empty( $_SERVER[ $key ] ) ) {
+				$first = trim( explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) )[0] );
+				if ( filter_var( $first, FILTER_VALIDATE_IP ) ) {
+					$ip = $first;
+					break;
+				}
+			}
 		}
 
-		return $ip_address;
+		if ( '' === $ip && isset( $_SERVER['REMOTE_ADDR'] ) ) {
+			$remote = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
+			$ip     = filter_var( $remote, FILTER_VALIDATE_IP ) ? $remote : '';
+		}
+
+		$settings = digiconsent_get_settings();
+
+		return ( '' !== $ip && ! empty( $settings['anonymize_ip'] ) ) ? wp_privacy_anonymize_ip( $ip ) : $ip;
 	}
 
 	/**
@@ -511,21 +516,25 @@ class DigiConsent_Database {
 		global $wpdb;
 
 		$table_name = $wpdb->prefix . 'digiconsent_consent_log';
+		$range      = self::get_range( $days );
 
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT
 					country,
 					COUNT(*) as total_consents,
-					SUM(CASE WHEN JSON_EXTRACT(consent_data, '$.action') = 'accept' THEN 1 ELSE 0 END) as accepts,
-					SUM(CASE WHEN JSON_EXTRACT(consent_data, '$.action') = 'reject' THEN 1 ELSE 0 END) as rejects
+					SUM(CASE WHEN consent_data LIKE %s THEN 1 ELSE 0 END) as accepts,
+					SUM(CASE WHEN consent_data LIKE %s THEN 1 ELSE 0 END) as rejects
 				FROM $table_name
 				WHERE country IS NOT NULL
-					AND created_at >= DATE_SUB(CURDATE(), INTERVAL %d DAY)
+					AND created_at >= %s AND created_at < %s
 				GROUP BY country
 				ORDER BY total_consents DESC
 				LIMIT 10",
-				$days
+				'%"action":"accept"%',
+				'%"action":"reject"%',
+				$range[0] . ' 00:00:00',
+				gmdate( 'Y-m-d', strtotime( $range[1] . ' +1 day' ) ) . ' 00:00:00'
 			)
 		);
 
@@ -542,21 +551,25 @@ class DigiConsent_Database {
 		global $wpdb;
 
 		$table_name = $wpdb->prefix . 'digiconsent_consent_log';
+		$range      = self::get_range( $days );
 
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT
 					device,
 					COUNT(*) as total_consents,
-					SUM(CASE WHEN JSON_EXTRACT(consent_data, '$.action') = 'accept' THEN 1 ELSE 0 END) as accepts,
-					SUM(CASE WHEN JSON_EXTRACT(consent_data, '$.action') = 'reject' THEN 1 ELSE 0 END) as rejects
+					SUM(CASE WHEN consent_data LIKE %s THEN 1 ELSE 0 END) as accepts,
+					SUM(CASE WHEN consent_data LIKE %s THEN 1 ELSE 0 END) as rejects
 				FROM $table_name
 				WHERE device IS NOT NULL
-					AND created_at >= DATE_SUB(CURDATE(), INTERVAL %d DAY)
+					AND created_at >= %s AND created_at < %s
 				GROUP BY device
 				ORDER BY total_consents DESC
 				LIMIT 10",
-				$days
+				'%"action":"accept"%',
+				'%"action":"reject"%',
+				$range[0] . ' 00:00:00',
+				gmdate( 'Y-m-d', strtotime( $range[1] . ' +1 day' ) ) . ' 00:00:00'
 			)
 		);
 
