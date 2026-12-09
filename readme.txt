@@ -2,9 +2,9 @@
 Contributors: digihold
 Tags: cookie consent, gdpr, ccpa, cookie banner, privacy
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,9 @@ Everything you need for cookie compliance, included in the free version:
 * **Import/Export Settings** - Easily transfer settings between sites
 * **Quick Script Setup** - Built-in templates for Google Analytics, Facebook Pixel, and more
 * **Google Consent Mode v2** - Full support for Google's consent framework
+* **Global Privacy Control**: honors the opt out signal of the browser for the categories that sell or share personal data, as twelve US states require
+* **Do Not Sell or Share Link**: at the bottom of every page, with a shortcode or with a block
+* **Works With Optimization Plugins**: WP Rocket, LiteSpeed Cache, Autoptimize, SiteGround Speed Optimizer, W3 Total Cache, Perfmatters and FlyingPress leave the banner alone
 * **Privacy Policy Links** - Direct links to your privacy policy page
 * **Responsive Design** - Perfect display on all devices and screen sizes
 * **Translation Ready** - Full support for multilingual sites
@@ -64,6 +67,7 @@ Upgrade to [DigiConsent Pro](https://digihold.me/pricing/) for advanced targetin
 **⚙️ Regional Compliance**
 * **Regional Consent Modes** - Different opt-in/opt-out behavior per location
 * **Regional Google Consent Mode** - Location-specific GCM settings
+* **Global Privacy Control by State**: honor the signal only in the US states whose law requires it
 * **Consent Expiry Per Region** - Different cookie lifetimes by location
 * **Regional Button Visibility** - Show/hide buttons based on location
 
@@ -348,6 +352,16 @@ Yes, DigiConsent is fully translation-ready and works with WPML, Polylang, and o
 13. **Geolocation Settings** - Target specific countries or regions (Pro)
 
 == Changelog ==
+
+= 1.2.0 =
+* Added: Global Privacy Control. When the browser of a visitor sends the signal, the categories that sell or share personal data stay off, the cookie settings panel says the signal was honored and the consent log marks the answer GPC. It's on by default, in General.
+* Added: A Do Not Sell or Share link at the bottom of every page, with the shortcode [digiconsent_do_not_sell] or with its block. It opens the cookie settings panel with those categories off.
+* Added: A switch in each cookie category to mark it as selling or sharing personal data. Marketing is marked by default.
+* Added: Two Google Consent Mode options for visitors who refuse advertising cookies, url_passthrough and ads_data_redaction.
+* Added: WP Rocket, LiteSpeed Cache, Autoptimize, SiteGround Speed Optimizer, W3 Total Cache, Perfmatters and FlyingPress leave the banner, its script and the Consent Mode defaults alone, with nothing to paste in their settings.
+* Fixed: A script blocked until consent can no longer run early when an optimization plugin merges script files.
+* Fixed: Google tags learn the choice of the visitor before they run, so the first measurement after a choice, or on a returning visit, carries it.
+* Fixed: In notice only mode, a visitor who refuses the categories that sell or share personal data no longer gets their scripts.
 
 = 1.1.1 =
 * Fixed: The banner preview on General and Design draws the banner your visitors get, from the same template and the same styles, so the picture or video and the logo sit where the site shows them.

@@ -20,7 +20,7 @@
         "dev:js-front": "esbuild ./resources/js/front/front.js --bundle --outfile=assets/js/front.js --watch",
         "build:js-front": "esbuild ./resources/js/front/front.js --bundle --minify --outfile=assets/js/front.js",
         "dev:js-block": "esbuild ./resources/js/blocks/do-not-sell.js --bundle --outfile=assets/js/block-do-not-sell.js --watch",
-        "build:js-block": "esbuild ./resources/js/blocks/do-not-sell.js --bundle --minify --outfile=assets/js/block-do-not-sell.js",
+        "build:js-block": "esbuild ./resources/js/blocks/do-not-sell.js --bundle --outfile=assets/js/block-do-not-sell.js",
         "dev:js-vendor-chart": "esbuild ./resources/js/vendor/chart.js --minify --outfile=assets/js/chart.min.js --watch",
         "build:js-vendor-chart": "esbuild ./resources/js/vendor/chart.js --minify --outfile=assets/js/chart.min.js",
         "dev:js-vendor-coloris": "esbuild ./resources/js/vendor/coloris.js --minify --outfile=assets/js/coloris.min.js --watch",

@@ -1,1 +1,26 @@
-(()=>{(function(e){let{registerBlockType:o}=e.blocks,{createElement:t}=e.element,{useBlockProps:n,RichText:l}=e.blockEditor,{__:i}=e.i18n;o("digiconsent/do-not-sell",{edit({attributes:c,setAttributes:r}){return t("p",n(),t(l,{tagName:"a",value:c.text,onChange:a=>r({text:a}),placeholder:window.digiconsentBlock?.text||i("Do Not Sell or Share My Personal Information","digiconsent"),allowedFormats:[],withoutInteractiveFormatting:!0}))},save:()=>null})})(window.wp);})();
+(() => {
+  // resources/js/blocks/do-not-sell.js
+  (function(wp) {
+    const { registerBlockType } = wp.blocks;
+    const { createElement: el } = wp.element;
+    const { useBlockProps, RichText } = wp.blockEditor;
+    const { __ } = wp.i18n;
+    registerBlockType("digiconsent/do-not-sell", {
+      edit({ attributes, setAttributes }) {
+        return el(
+          "p",
+          useBlockProps(),
+          el(RichText, {
+            tagName: "a",
+            value: attributes.text,
+            onChange: (text) => setAttributes({ text }),
+            placeholder: window.digiconsentBlock?.text || __("Do Not Sell or Share My Personal Information", "digiconsent"),
+            allowedFormats: [],
+            withoutInteractiveFormatting: true
+          })
+        );
+      },
+      save: () => null
+    });
+  })(window.wp);
+})();
