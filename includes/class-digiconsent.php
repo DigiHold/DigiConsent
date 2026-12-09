@@ -332,12 +332,26 @@ class DigiConsent {
 	 * Enqueue frontend assets.
 	 */
 	public function enqueue_frontend_assets() {
+		if ( $this->front_script_runs() ) {
+			$this->load_frontend_assets();
+		}
+	}
+
+	/**
+	 * Whether the banner script loads on this page: with the banner, or with the preferences panel alone.
+	 *
+	 * @return bool
+	 */
+	public function front_script_runs() {
+		return $this->should_show_banner() || $this->should_show_modal() || self::$dns_link_used;
+	}
+
+	/**
+	 * The banner styles and script, with their settings.
+	 */
+	private function load_frontend_assets() {
 		// Each asset once, even when a Do Not Sell or Share link asks again after wp_enqueue_scripts.
 		if ( wp_script_is( 'digiconsent-front', 'enqueued' ) ) {
-			return;
-		}
-
-		if ( ! $this->should_show_banner() && ! $this->should_show_modal() ) {
 			return;
 		}
 
@@ -581,7 +595,7 @@ class DigiConsent {
 
 		// A link placed after wp_enqueue_scripts, on a page that shows no banner, still needs the script.
 		if ( did_action( 'wp_enqueue_scripts' ) ) {
-			self::get_instance()->enqueue_frontend_assets();
+			self::get_instance()->load_frontend_assets();
 		}
 
 		return sprintf(

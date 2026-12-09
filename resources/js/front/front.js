@@ -50,7 +50,12 @@
 
             this.gpcApplies = this.gpcAppliesHere();
             if (this.gpcApplies) {
-                this.deleteRejectedCategoryCookies(this.withGpc({}));
+                // A choice saved before the signal loses what sells or shares, once: the cookie keeps the new state.
+                if (this.consent?.categories && this.saleShare.some(category => this.consent.categories[category] === true)) {
+                    this.consent.categories = this.withGpc(this.consent.categories);
+                    this.setCookie('digiconsent_consent', JSON.stringify(this.consent), this.consentExpiry);
+                    this.deleteRejectedCategoryCookies(this.withGpc({}));
+                }
                 this.denySaleShareInGoogle();
             }
 
@@ -67,6 +72,16 @@
 
             // Links to #digiconsent-settings reopen the preferences popup, so visitors can change their choice at any time.
             this.setupSettingsLinks();
+
+            // After a Do Not Sell or Share click that had to reload the page, the panel shows the new choice.
+            try {
+                if (window.sessionStorage.getItem('digiconsent_open') && this.modal) {
+                    window.sessionStorage.removeItem('digiconsent_open');
+                    this.openSettings();
+                }
+            } catch (e) {
+                // Storage blocked: the choice is saved, only the panel does not reopen.
+            }
 
             // Setup iframe unblocking (Pro feature)
             this.setupIframeUnblocking();
@@ -575,15 +590,14 @@
             this.enableBlockedScripts();
         }
 
-        // A Do Not Sell or Share link opens the panel with the categories that sell or share turned off.
-        openSettings(optOut = false) {
+        openSettings() {
             if (!this.modal) return;
 
             const checkboxes = this.modal.querySelectorAll('[data-category]');
             checkboxes.forEach(checkbox => {
                 const category = checkbox.getAttribute('data-category');
                 const blocked = this.isBlockedByGpc(category);
-                if (blocked || (optOut && this.saleShare.includes(category))) {
+                if (blocked) {
                     checkbox.checked = false;
                 } else if (this.consent && this.consent.categories) {
                     checkbox.checked = this.consent.categories[category] === true;
@@ -620,32 +634,46 @@
         }
 
         enableBlockedScripts() {
-            const blockedScripts = document.querySelectorAll('script[type="text/plain"][data-category]');
+            const queue = Array.from(document.querySelectorAll('script[type="text/plain"][data-category]'))
+                .filter(script => this.hasConsent(script.getAttribute('data-category')));
 
-            blockedScripts.forEach(oldScript => {
-                const category = oldScript.getAttribute('data-category');
+            // Taken out of the selector at once, so a second call while files load never runs a script twice.
+            queue.forEach(script => script.setAttribute('type', 'text/digiconsent-queued'));
 
-                if (this.hasConsent(category)) {
-                    const newScript = document.createElement('script');
+            const next = () => {
+                const oldScript = queue.shift();
+                if (!oldScript) return;
 
-                    // Copy all attributes from old script except type and data-category; the blocked address becomes src again.
-                    Array.from(oldScript.attributes).forEach(attr => {
-                        if (attr.name === 'data-digiconsent-src') {
-                            newScript.setAttribute('src', attr.value);
-                        } else if (attr.name !== 'type' && attr.name !== 'data-category') {
-                            newScript.setAttribute(attr.name, attr.value);
-                        }
-                    });
+                const newScript = document.createElement('script');
 
-                    // Copy script content (innerHTML)
-                    if (oldScript.innerHTML) {
-                        newScript.innerHTML = oldScript.innerHTML;
+                // Copy all attributes from old script except type and data-category; the blocked address becomes src again.
+                Array.from(oldScript.attributes).forEach(attr => {
+                    if (attr.name === 'data-digiconsent-src') {
+                        newScript.setAttribute('src', attr.value);
+                    } else if (attr.name !== 'type' && attr.name !== 'data-category') {
+                        newScript.setAttribute(attr.name, attr.value);
                     }
+                });
 
-                    oldScript.parentNode.insertBefore(newScript, oldScript);
-                    oldScript.remove();
+                if (oldScript.innerHTML) {
+                    newScript.innerHTML = oldScript.innerHTML;
                 }
-            });
+
+                // As when the browser reads the page: a file without async or defer runs before the scripts after it.
+                const waits = newScript.hasAttribute('src') && !newScript.hasAttribute('async') && !newScript.hasAttribute('defer');
+                if (waits) {
+                    newScript.async = false;
+                    newScript.addEventListener('load', next);
+                    newScript.addEventListener('error', next);
+                }
+
+                oldScript.parentNode.insertBefore(newScript, oldScript);
+                oldScript.remove();
+
+                if (!waits) next();
+            };
+
+            next();
         }
 
         setCookie(name, value, days) {
@@ -712,7 +740,7 @@
                     // Twitter/X Pixel
                     'muc_ads', 'personalization_id', 'guest_id',
                     // LinkedIn Ads
-                    'li_sugr', 'UserMatchHistory', 'AnalyticsSyncHistory', 'lms_ads', 'lang', 'bcookie', 'lidc',
+                    'li_sugr', 'UserMatchHistory', 'AnalyticsSyncHistory', 'lms_ads', 'bcookie', 'lidc',
                     // Google Ads & DoubleClick
                     'IDE', 'test_cookie', '__gads', '__gac', 'DSID', 'FLC', 'AID', 'TAID', 'exchange_uid',
                     // Bing Ads
@@ -749,7 +777,9 @@
 
                         // Check if this cookie matches any pattern for the rejected category
                         cookiePatterns[category].forEach(pattern => {
-                            if (cookieName.startsWith(pattern)) {
+                            // Short names match exactly, so a cookie of the site such as trp_language is never taken for "tr".
+                            const prefix = pattern.startsWith('_') || pattern.endsWith('_') || pattern.length >= 6;
+                            if (prefix ? cookieName.startsWith(pattern) : cookieName === pattern) {
                                 // Delete cookie for all possible paths and domains
                                 this.deleteCookie(cookieName);
                                 // Also try deleting with domain variants
@@ -900,8 +930,43 @@
                 if (!link) return;
 
                 e.preventDefault();
-                this.openSettings(!!optOut);
+                if (optOut) {
+                    this.doNotSell();
+                } else {
+                    this.openSettings();
+                }
             });
+        }
+
+        // The visitor refuses the sale or sharing of their data: saved and logged at once, the rest of their choice kept.
+        doNotSell() {
+            const categories = { necessary: true };
+            if (this.consent?.categories) {
+                Object.assign(categories, this.consent.categories);
+            } else {
+                this.modal.querySelectorAll('[data-category]').forEach(box => {
+                    categories[box.getAttribute('data-category')] = box.defaultChecked;
+                });
+            }
+            this.saleShare.forEach(category => {
+                categories[category] = false;
+            });
+
+            // Scripts already running stop only with a new page.
+            const reload = this.isRemovingConsent(categories);
+            this.saveConsent(categories, 'do_not_sell');
+
+            if (reload) {
+                try {
+                    window.sessionStorage.setItem('digiconsent_open', '1');
+                } catch (e) {
+                    // Storage blocked: the page reloads without the panel.
+                }
+                window.location.reload();
+                return;
+            }
+
+            this.openSettings();
         }
 
         // Where the signal counts: everywhere, or in the listed US states, and wherever the location is unknown.

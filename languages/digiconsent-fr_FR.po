@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DigiConsent 1.0.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiconsent\n"
-"POT-Creation-Date: 2026-12-09T07:35:34+00:00\n"
+"POT-Creation-Date: 2026-12-09T07:45:31+00:00\n"
 "PO-Revision-Date: 2026-12-07T10:57:28+00:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -106,21 +106,21 @@ msgstr ""
 msgid "Cookie categories"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:123 admin/views/logs.php:23
+#: admin/class-digiconsent-admin.php:123 admin/views/logs.php:24
 msgid "Necessary"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:124 admin/views/logs.php:24
+#: admin/class-digiconsent-admin.php:124 admin/views/logs.php:25
 #: includes/class-digiconsent-analytics.php:181
 msgid "Analytics"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:125 admin/views/logs.php:25
+#: admin/class-digiconsent-admin.php:125 admin/views/logs.php:26
 #: includes/class-digiconsent-analytics.php:182
 msgid "Marketing"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:126 admin/views/logs.php:26
+#: admin/class-digiconsent-admin.php:126 admin/views/logs.php:27
 #: includes/class-digiconsent-analytics.php:183
 msgid "Functional"
 msgstr ""
@@ -240,7 +240,7 @@ msgstr ""
 msgid "Answers by day"
 msgstr ""
 
-#: admin/views/analytics.php:24 admin/views/logs.php:55
+#: admin/views/analytics.php:24 admin/views/logs.php:56
 msgid "Categories accepted"
 msgstr ""
 
@@ -389,59 +389,65 @@ msgstr ""
 msgid "Chose categories"
 msgstr ""
 
-#: admin/views/logs.php:38
+#: admin/views/logs.php:21
+msgid "Refused sale or sharing"
+msgstr "A refusé la vente ou le partage"
+
+#: admin/views/logs.php:39
 msgid "Consent log"
 msgstr ""
 
 #. translators: %s: number of answers stored
-#: admin/views/logs.php:42
+#: admin/views/logs.php:43
 #, php-format
 msgid "%s answer kept as proof of consent."
 msgid_plural "%s answers kept as proof of consent."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/views/logs.php:53 includes/class-digiconsent-analytics.php:177
+#: admin/views/logs.php:54 includes/class-digiconsent-analytics.php:177
 msgid "Date"
 msgstr ""
 
-#: admin/views/logs.php:54
+#: admin/views/logs.php:55
 msgid "Choice"
 msgstr ""
 
-#: admin/views/logs.php:56 admin/views/logs.php:86
+#: admin/views/logs.php:57 admin/views/logs.php:87
 msgid "Visitor"
 msgstr ""
 
-#: admin/views/logs.php:57
+#: admin/views/logs.php:58
 msgid "Address"
 msgstr ""
 
-#: admin/views/logs.php:58
+#: admin/views/logs.php:59
 msgid "Policy"
 msgstr ""
 
-#: admin/views/logs.php:66
+#: admin/views/logs.php:67
 msgid "Unknown"
 msgstr ""
 
-#: admin/views/logs.php:82
+#: admin/views/logs.php:83
 msgid ""
 "The browser sent Global Privacy Control, so what sells or shares personal "
 "data stayed off."
-msgstr "Le navigateur a envoyé Global Privacy Control, donc ce qui vend ou partage des données personnelles est resté désactivé."
+msgstr ""
+"Le navigateur a envoyé Global Privacy Control, donc ce qui vend ou partage "
+"des données personnelles est resté désactivé."
 
-#: admin/views/logs.php:96
+#: admin/views/logs.php:97
 msgid "Pages of the log"
 msgstr ""
 
-#: admin/views/logs.php:115
+#: admin/views/logs.php:116
 msgid "No answer yet. Each choice a visitor makes on the banner shows here."
 msgstr ""
 
 #: admin/views/partials/banner-preview.php:25
 #: admin/views/partials/banner-preview.php:32
-#: includes/class-digiconsent.php:699
+#: includes/class-digiconsent.php:713
 msgid "Preview of your banner"
 msgstr ""
 
@@ -588,7 +594,10 @@ msgid ""
 "As US privacy laws define it, such as ads that follow visitors from site to "
 "site. Global Privacy Control and the Do Not Sell or Share link turn this "
 "category off."
-msgstr "Au sens des lois américaines sur la vie privée, comme les publicités qui suivent les visiteurs de site en site. Global Privacy Control et le lien Do Not Sell or Share désactivent cette catégorie."
+msgstr ""
+"Au sens des lois américaines sur la vie privée, comme les publicités qui "
+"suivent les visiteurs de site en site. Global Privacy Control et le lien Do "
+"Not Sell or Share désactivent cette catégorie."
 
 #: admin/views/settings-tabs/cookie-category.php:95
 msgid "Name"
@@ -956,7 +965,10 @@ msgid ""
 "When a visitor refuses advertising cookies, the click id of the ad follows "
 "them from page to page in the address instead of a cookie, so Google can "
 "still count some of the conversions."
-msgstr "Quand un visiteur refuse les cookies publicitaires, l'identifiant du clic sur l'annonce le suit de page en page dans l'adresse au lieu d'un cookie, et Google peut encore compter certaines conversions."
+msgstr ""
+"Quand un visiteur refuse les cookies publicitaires, l'identifiant du clic "
+"sur l'annonce le suit de page en page dans l'adresse au lieu d'un cookie, et "
+"Google peut encore compter certaines conversions."
 
 #: admin/views/settings-tabs/general.php:224
 msgid "Remove ad click ids"
@@ -966,7 +978,10 @@ msgstr "Retirer les identifiants de clic publicitaire"
 msgid ""
 "When a visitor refuses advertising cookies, Google Ads and Floodlight tags "
 "drop the ad click ids from the requests they send."
-msgstr "Quand un visiteur refuse les cookies publicitaires, les balises Google Ads et Floodlight retirent les identifiants de clic publicitaire des requêtes qu'elles envoient."
+msgstr ""
+"Quand un visiteur refuse les cookies publicitaires, les balises Google Ads "
+"et Floodlight retirent les identifiants de clic publicitaire des requêtes "
+"qu'elles envoient."
 
 #: admin/views/settings-tabs/general.php:233
 msgid "Do Not Sell or Share"
@@ -976,7 +991,10 @@ msgstr "Do Not Sell or Share"
 msgid ""
 "US privacy laws let visitors refuse the sale or sharing of their personal "
 "data, by a link on your site or by a setting of their browser."
-msgstr "Les lois américaines sur la vie privée permettent aux visiteurs de refuser la vente ou le partage de leurs données personnelles, par un lien sur votre site ou par un réglage de leur navigateur."
+msgstr ""
+"Les lois américaines sur la vie privée permettent aux visiteurs de refuser "
+"la vente ou le partage de leurs données personnelles, par un lien sur votre "
+"site ou par un réglage de leur navigateur."
 
 #: admin/views/settings-tabs/general.php:238
 msgid "Honor Global Privacy Control"
@@ -987,7 +1005,10 @@ msgid ""
 "When the browser of a visitor sends this signal, the categories that sell or "
 "share personal data stay off without a question, and the cookie settings "
 "panel says the signal was honored."
-msgstr "Quand le navigateur d'un visiteur envoie ce signal, les catégories qui vendent ou partagent des données personnelles restent désactivées sans question, et le panneau des cookies indique que le signal a été respecté."
+msgstr ""
+"Quand le navigateur d'un visiteur envoie ce signal, les catégories qui "
+"vendent ou partagent des données personnelles restent désactivées sans "
+"question, et le panneau des cookies indique que le signal a été respecté."
 
 #: admin/views/settings-tabs/general.php:247
 msgid "Link at the bottom of every page"
@@ -995,9 +1016,12 @@ msgstr "Lien en bas de chaque page"
 
 #: admin/views/settings-tabs/general.php:248
 msgid ""
-"The link opens the cookie settings panel with the categories that sell or "
-"share personal data turned off."
-msgstr "Le lien ouvre le panneau des cookies avec les catégories qui vendent ou partagent des données personnelles désactivées."
+"A click turns off the categories that sell or share personal data, logs it, "
+"and opens the cookie settings panel to show the result."
+msgstr ""
+"Un clic désactive les catégories qui vendent ou partagent des données "
+"personnelles, le note dans le journal et ouvre le panneau des cookies pour "
+"montrer le résultat."
 
 #: admin/views/settings-tabs/general.php:258
 msgid "Link anywhere else"
@@ -1007,7 +1031,9 @@ msgstr "Lien ailleurs sur le site"
 msgid ""
 "Paste this shortcode, or add the Do Not Sell or Share block, in a menu, a "
 "footer or your privacy page."
-msgstr "Collez ce shortcode, ou ajoutez le bloc Do Not Sell or Share, dans un menu, un pied de page ou votre page de confidentialité."
+msgstr ""
+"Collez ce shortcode, ou ajoutez le bloc Do Not Sell or Share, dans un menu, "
+"un pied de page ou votre page de confidentialité."
 
 #: admin/views/settings-tabs/general.php:268
 msgid "Global Privacy Control by state"
@@ -1018,7 +1044,10 @@ msgid ""
 "Limit the signal to the US states whose law requires it, with the visitor "
 "location of the Advanced tab. Without that location, the signal counts "
 "everywhere."
-msgstr "Limitez le signal aux États américains dont la loi l'exige, avec la localisation des visiteurs de DigiConsent Pro. Sans cette localisation, le signal compte partout."
+msgstr ""
+"Limitez le signal aux États américains dont la loi l'exige, avec la "
+"localisation des visiteurs de DigiConsent Pro. Sans cette localisation, le "
+"signal compte partout."
 
 #: admin/views/settings-tabs/general.php:279
 msgid "Where the signal counts"
@@ -1040,7 +1069,9 @@ msgstr "États"
 msgid ""
 "Two letter codes, separated by commas. Filled with the states whose law "
 "requires the signal in December 2026."
-msgstr "Codes à deux lettres, séparés par des virgules. Rempli avec les États dont la loi exige le signal en décembre 2026."
+msgstr ""
+"Codes à deux lettres, séparés par des virgules. Rempli avec les États dont "
+"la loi exige le signal en décembre 2026."
 
 #: admin/views/settings-tabs/general.php:309
 msgid "Proof and statistics"
@@ -1616,11 +1647,11 @@ msgstr ""
 "Nous utilisons des cookies pour améliorer votre navigation. Vous pouvez "
 "choisir les cookies que vous acceptez."
 
-#: includes/class-digiconsent.php:379
+#: includes/class-digiconsent.php:393
 msgid "Cookie Preferences"
 msgstr "Préférences cookies"
 
-#: includes/class-digiconsent.php:380
+#: includes/class-digiconsent.php:394
 msgid "DigiConsent: Failed to save consent to server"
 msgstr "DigiConsent : échec de l'enregistrement du consentement sur le serveur"
 
@@ -1644,7 +1675,10 @@ msgstr "Nouveautés :"
 msgid ""
 "We honored the opt out preference signal of your browser (Global Privacy "
 "Control), so the categories that sell or share personal data stay off."
-msgstr "Nous avons respecté le signal de refus de votre navigateur (Global Privacy Control), donc les catégories qui vendent ou partagent des données personnelles restent désactivées."
+msgstr ""
+"Nous avons respecté le signal de refus de votre navigateur (Global Privacy "
+"Control), donc les catégories qui vendent ou partagent des données "
+"personnelles restent désactivées."
 
 #: templates/cookie-settings-modal.php:127
 msgid "Save Preferences"
@@ -1663,7 +1697,9 @@ msgstr "Do Not Sell or Share"
 msgctxt "block description"
 msgid ""
 "A link that lets visitors refuse the sale or sharing of their personal data."
-msgstr "Un lien qui permet aux visiteurs de refuser la vente ou le partage de leurs données personnelles."
+msgstr ""
+"Un lien qui permet aux visiteurs de refuser la vente ou le partage de leurs "
+"données personnelles."
 
 #: blocks/do-not-sell/block.json
 msgctxt "block keyword"

@@ -18,6 +18,7 @@ $choices        = array(
 	'implicit_accept' => array( __( 'Accepted by browsing', 'digiconsent' ), 'is-accept' ),
 	'reject'          => array( __( 'Rejected', 'digiconsent' ), 'is-reject' ),
 	'custom'          => array( __( 'Chose categories', 'digiconsent' ), '' ),
+	'do_not_sell'     => array( __( 'Refused sale or sharing', 'digiconsent' ), 'is-reject' ),
 );
 $category_names = array(
 	'necessary'  => __( 'Necessary', 'digiconsent' ),

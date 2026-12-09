@@ -120,7 +120,7 @@ class DigiConsent_Scripts {
 		// Categories that sell or share stay blocked for a browser sending Global Privacy Control, and for a visitor
 		// with no saved choice, since a cached page cannot know the signal: the banner script decides in the browser.
 		$sale_share  = DigiConsent::sale_share_categories( $settings );
-		$gpc_blocked = DigiConsent::gpc_enabled( $settings ) && ( DigiConsent::gpc_header() || null === $user_consent ) ? $sale_share : array();
+		$gpc_blocked = DigiConsent::gpc_enabled( $settings ) && ( DigiConsent::gpc_header() || ( null === $user_consent && DigiConsent::get_instance()->front_script_runs() ) ) ? $sale_share : array();
 
 		$categories = $settings['cookie_categories'];
 
@@ -415,9 +415,11 @@ class DigiConsent_Scripts {
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 (function () {
-	var gpc = navigator.globalPrivacyControl === true, ads = gpc && <?php echo $ads && ! $by_state ? 'true' : 'false'; ?>, analytics = gpc && <?php echo $analytics && ! $by_state ? 'true' : 'false'; ?>;
+	var gpc = navigator.globalPrivacyControl === true, ads = gpc && <?php echo $ads && ! $by_state ? 'true' : 'false'; ?>, analytics = gpc && <?php echo $analytics && ! $by_state ? 'true' : 'false'; ?>, gpcRegions = <?php echo wp_json_encode( $regional ? $regional['region'] : array() ); ?>;
 	function setDefault(state, region) {
-		var ad = ads ? 'denied' : state, consent = { ad_storage: ad, ad_user_data: ad, ad_personalization: ad, analytics_storage: analytics ? 'denied' : state };
+		// A region of a location rule that is also a Global Privacy Control state gets the same denial, so each region has one answer.
+		var listed = gpc && region && region.some(function (code) { return gpcRegions.indexOf(code) !== -1; });
+		var ad = ads || (listed && <?php echo $ads ? 'true' : 'false'; ?>) ? 'denied' : state, consent = { ad_storage: ad, ad_user_data: ad, ad_personalization: ad, analytics_storage: analytics || (listed && <?php echo $analytics ? 'true' : 'false'; ?>) ? 'denied' : state };
 		if (region) { consent.region = region; }
 		gtag('consent', 'default', consent);
 	}
@@ -433,7 +435,8 @@ function gtag() { dataLayer.push(arguments); }
 		<?php if ( ! empty( $settings['gcm_ads_data_redaction'] ) ) : ?>
 	gtag('set', 'ads_data_redaction', true);
 		<?php endif; ?>
-	// A saved choice reaches Google before any tag, on cached pages too; the banner script refines it later.
+	// A saved choice reaches Google before any tag, on cached pages too. A browser sending Global Privacy Control keeps what sells
+	// or shares denied here wherever it is: with the US states choice, the banner script grants it again outside those states.
 	try {
 		var saved = document.cookie.match(/(?:^|;\s*)digiconsent_consent=([^;]*)/), choice = saved && JSON.parse(saved[1].charAt(0) === '%' ? decodeURIComponent(saved[1]) : saved[1]);
 		if (choice && choice.categories && choice.version === <?php echo wp_json_encode( isset( $settings['policy_version'] ) ? (string) $settings['policy_version'] : '1.0' ); ?>) {

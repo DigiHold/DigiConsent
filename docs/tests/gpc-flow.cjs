@@ -138,17 +138,19 @@ async function settled(page) {
 			await settled(page);
 			check('footer link printed', await page.locator('.digiconsent-dns-footer a[data-digiconsent-do-not-sell]').count() === 1);
 			check('accepted visitor: pixel loaded', await page.evaluate(() => typeof window.fbq === 'function'));
-			await page.click('.digiconsent-dns-footer a');
+			const before = Number(php('global $wpdb; echo $wpdb->get_var("SELECT MAX(id) FROM {$wpdb->prefix}digiconsent_consent_log");')) || 0;
+			await Promise.all([page.waitForNavigation(), page.click('.digiconsent-dns-footer a')]);
+			await settled(page);
 			const state = await page.evaluate(() => {
 				const modal = document.querySelector('#digiconsent-settings-modal');
 				const box = modal.querySelector('[data-category="marketing"]');
 				return { open: modal.style.display === 'block', marketing: box.checked, locked: box.disabled, analytics: modal.querySelector('[data-category="analytics"]').checked };
 			});
-			check('footer link: panel opens with marketing off, analytics kept', state.open && !state.marketing && !state.locked && state.analytics);
-			await Promise.all([page.waitForNavigation(), page.click('#digiconsent-settings-modal .digiconsent-btn-secondary')]);
-			await settled(page);
+			check('footer link: refusal saved, page reloaded, panel shows marketing off and analytics kept', state.open && !state.marketing && !state.locked && state.analytics);
 			const cookie = await consentCookie(context);
-			check('footer link: saving stores marketing off and stops the pixel', cookie && cookie.categories.marketing === false && (await page.evaluate(() => typeof window.fbq === 'undefined')));
+			check('footer link: cookie holds marketing off and the pixel stopped', cookie && cookie.categories.marketing === false && cookie.categories.analytics === true && (await page.evaluate(() => typeof window.fbq === 'undefined')));
+			const row = php(`global $wpdb; echo $wpdb->get_var("SELECT consent_data FROM {$wpdb->prefix}digiconsent_consent_log WHERE id > ${before} ORDER BY id DESC LIMIT 1");`);
+			check('footer link: the log holds the answer do_not_sell', /"action":"do_not_sell"/.test(row), row.slice(0, 120));
 
 			await page.goto(base + '/?page_id=' + shortcode);
 			await settled(page);
@@ -213,6 +215,38 @@ async function settled(page) {
 			check('category not sold or shared: pixel loads under the signal', await page.evaluate(() => typeof window.fbq === 'function'));
 			await context.close();
 		}
+		// 10. Blocked files start in page order: an inline script that needs a file runs after it.
+		{
+			setSettings({ consent_behavior: 'notice-only', enable_geolocation: '', gpc_scope: 'everywhere', enable_gcm: false }, { marketing: { sale_share: true, head_scripts: '<script src="/wp-content/plugins/digiconsent/docs/tests/lib.js"></script><script>window.dcLibInit = window.dcLib ? "ok" : "missing";</script>' } });
+			const { context, page, errors } = await visitor(browser);
+			await page.goto(base + '/');
+			await settled(page);
+			check('script order: the inline script found the file loaded before it', (await page.evaluate(() => window.dcLibInit)) === 'ok', await page.evaluate(() => String(window.dcLibInit)));
+			check('script order: no page error', errors.length === 0, errors.join(' | '));
+			await context.close();
+			setSettings({}, { marketing: { head_scripts: '' } });
+		}
+
+		// 11. Refusing marketing leaves the cookies of the site alone (trp_language starts like the pattern "tr").
+		{
+			const { context, page } = await visitor(browser, { cookies: [{ name: 'trp_language', value: 'fr_FR' }, { name: '_fbp', value: 'fb.1.1' }] });
+			await page.goto(base + '/');
+			await settled(page);
+			await page.click('#digiconsent-cookie-banner [data-action="reject"]').catch(() => {});
+			await page.waitForTimeout(1500);
+			const names = (await context.cookies(base)).map((c) => c.name);
+			check('cookie cleanup: the site cookie trp_language kept', names.includes('trp_language'));
+			check('cookie cleanup: the Meta cookie _fbp deleted', !names.includes('_fbp'));
+			await context.close();
+		}
+
+		// 12. The PHP API follows the header of the browser.
+		{
+			const cookie = JSON.stringify({ categories: { necessary: true, analytics: true, marketing: true, functional: true }, version: '1.0' }).replace(/"/g, '\\"');
+			const answer = php(`$_COOKIE['digiconsent_consent'] = "${cookie}"; $a = DigiConsent_Consent::has_consent('marketing') ? 'yes' : 'no'; $_SERVER['HTTP_SEC_GPC'] = '1'; $b = DigiConsent_Consent::has_consent('marketing') ? 'yes' : 'no'; $c = DigiConsent_Consent::has_consent('analytics') ? 'yes' : 'no'; echo "$a $b $c";`);
+			check('has_consent: marketing yes without the header, no with it, analytics still yes', answer === 'yes no yes', answer);
+		}
+
 		// 9. Signal limited to US states (location of DigiConsent Pro): honored in California, not in Florida.
 		{
 			setSettings({ consent_behavior: 'notice-only', enable_geolocation: '1', geolocation_type: '', gpc_scope: 'us_states', gpc_us_states: 'CA,CO', enable_gcm: true, gcm_default_state: 'granted' }, { marketing: { sale_share: true } });
@@ -230,6 +264,17 @@ async function settled(page) {
 				check(`US states, visitor in ${state}: no page error`, errors.length === 0, errors.join(' | '));
 				await context.close();
 			}
+
+			// A Pro location rule for California with Consent Mode granted: a GPC browser gets one answer, denied.
+			setSettings({ geolocation_type: 'custom_rules', location_rules: [{ target_type: 'us_states', us_states: 'CA', gcm_enabled: '1', gcm_default_state: 'granted' }] });
+			const { context, page } = await visitor(browser, { gpc: true });
+			await page.route(/digiconsent\/v1\/config/, (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ should_show: true, config: { consent_behavior: 'notice-only' }, detected: { country: 'US', state: 'CA' } }) }));
+			await page.goto(base + '/');
+			await settled(page);
+			const californian = await page.evaluate(() => (window.dataLayer || []).map((e) => Array.from(e)).filter((a) => a[0] === 'consent' && a[1] === 'default' && a[2].region && a[2].region.includes('US-CA')).map((a) => a[2].ad_storage));
+			check('location rule plus signal: every default for US-CA denies ads', californian.length >= 2 && californian.every((v) => v === 'denied'), JSON.stringify(californian));
+			await context.close();
+			setSettings({ geolocation_type: '', location_rules: [] });
 		}
 	} finally {
 		await browser.close();

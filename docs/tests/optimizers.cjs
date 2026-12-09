@@ -43,7 +43,7 @@ const plugins = {
 			}
 			wp('eval', 'w3tc_flush_all();');
 		},
-		flush: () => wp('eval', 'w3tc_flush_all();'),
+		flush: () => wp('eval', "w3tc_flush_all(); require_once ABSPATH . 'wp-admin/includes/file.php'; WP_Filesystem(); global $wp_filesystem; $wp_filesystem->rmdir(WP_CONTENT_DIR . '/cache/page_enhanced', true);"),
 		mark: /cache\/minify\//,
 	},
 	'litespeed-cache': {

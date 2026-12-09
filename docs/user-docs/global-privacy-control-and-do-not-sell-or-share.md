@@ -46,7 +46,7 @@ Three ways, and you can use several at once.
 2. Paste the shortcode `[digiconsent_do_not_sell]` in a page, a widget or a footer. Give it its own text with `[digiconsent_do_not_sell text="Your Privacy Choices"]`.
 3. In the block editor, add the block named Do Not Sell or Share and type its text in place. It takes the font size and link color settings of the editor.
 
-A click on the link opens the cookie settings panel with the categories that sell or share personal data turned off. The visitor confirms with Save Preferences. You can also add `#digiconsent-do-not-sell` at the end of any link, a menu item for instance, to get the same result.
+A click on the link turns off the categories that sell or share personal data at once, keeps the rest of the visitor's choice, and records the answer in the consent log as Refused sale or sharing. The cookie settings panel then opens to show the result, after a reload of the page when those scripts were already running. You can also add `#digiconsent-do-not-sell` at the end of any link, a menu item for instance, to get the same result.
 
 ## Does a refusal still count in notice only mode?
 

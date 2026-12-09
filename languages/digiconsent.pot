@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T07:35:34+00:00\n"
+"POT-Creation-Date: 2026-12-09T07:45:31+00:00\n"
 "Project-Id-Version: DigiConsent 1.2.0 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiconsent\n"
 "X-Domain: digiconsent\n"
@@ -107,24 +107,24 @@ msgid "Cookie categories"
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:123
-#: admin/views/logs.php:23
+#: admin/views/logs.php:24
 msgid "Necessary"
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:124
-#: admin/views/logs.php:24
+#: admin/views/logs.php:25
 #: includes/class-digiconsent-analytics.php:181
 msgid "Analytics"
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:125
-#: admin/views/logs.php:25
+#: admin/views/logs.php:26
 #: includes/class-digiconsent-analytics.php:182
 msgid "Marketing"
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:126
-#: admin/views/logs.php:26
+#: admin/views/logs.php:27
 #: includes/class-digiconsent-analytics.php:183
 msgid "Functional"
 msgstr ""
@@ -254,7 +254,7 @@ msgid "Answers by day"
 msgstr ""
 
 #: admin/views/analytics.php:24
-#: admin/views/logs.php:55
+#: admin/views/logs.php:56
 msgid "Categories accepted"
 msgstr ""
 
@@ -396,59 +396,63 @@ msgstr ""
 msgid "Chose categories"
 msgstr ""
 
-#: admin/views/logs.php:38
+#: admin/views/logs.php:21
+msgid "Refused sale or sharing"
+msgstr ""
+
+#: admin/views/logs.php:39
 msgid "Consent log"
 msgstr ""
 
 #. translators: %s: number of answers stored
-#: admin/views/logs.php:42
+#: admin/views/logs.php:43
 #, php-format
 msgid "%s answer kept as proof of consent."
 msgid_plural "%s answers kept as proof of consent."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/views/logs.php:53
+#: admin/views/logs.php:54
 #: includes/class-digiconsent-analytics.php:177
 msgid "Date"
 msgstr ""
 
-#: admin/views/logs.php:54
+#: admin/views/logs.php:55
 msgid "Choice"
 msgstr ""
 
-#: admin/views/logs.php:56
-#: admin/views/logs.php:86
+#: admin/views/logs.php:57
+#: admin/views/logs.php:87
 msgid "Visitor"
 msgstr ""
 
-#: admin/views/logs.php:57
+#: admin/views/logs.php:58
 msgid "Address"
 msgstr ""
 
-#: admin/views/logs.php:58
+#: admin/views/logs.php:59
 msgid "Policy"
 msgstr ""
 
-#: admin/views/logs.php:66
+#: admin/views/logs.php:67
 msgid "Unknown"
 msgstr ""
 
-#: admin/views/logs.php:82
+#: admin/views/logs.php:83
 msgid "The browser sent Global Privacy Control, so what sells or shares personal data stayed off."
 msgstr ""
 
-#: admin/views/logs.php:96
+#: admin/views/logs.php:97
 msgid "Pages of the log"
 msgstr ""
 
-#: admin/views/logs.php:115
+#: admin/views/logs.php:116
 msgid "No answer yet. Each choice a visitor makes on the banner shows here."
 msgstr ""
 
 #: admin/views/partials/banner-preview.php:25
 #: admin/views/partials/banner-preview.php:32
-#: includes/class-digiconsent.php:699
+#: includes/class-digiconsent.php:713
 msgid "Preview of your banner"
 msgstr ""
 
@@ -959,7 +963,7 @@ msgid "Link at the bottom of every page"
 msgstr ""
 
 #: admin/views/settings-tabs/general.php:248
-msgid "The link opens the cookie settings panel with the categories that sell or share personal data turned off."
+msgid "A click turns off the categories that sell or share personal data, logs it, and opens the cookie settings panel to show the result."
 msgstr ""
 
 #: admin/views/settings-tabs/general.php:258
@@ -1532,11 +1536,11 @@ msgstr ""
 msgid "We use cookies to enhance your browsing experience. You can choose which cookies you want to accept."
 msgstr ""
 
-#: includes/class-digiconsent.php:379
+#: includes/class-digiconsent.php:393
 msgid "Cookie Preferences"
 msgstr ""
 
-#: includes/class-digiconsent.php:380
+#: includes/class-digiconsent.php:394
 msgid "DigiConsent: Failed to save consent to server"
 msgstr ""
 

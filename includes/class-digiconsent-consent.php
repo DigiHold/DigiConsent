@@ -168,7 +168,7 @@ class DigiConsent_Consent {
 		}
 
 		// Validate action against allowed values.
-		$allowed_actions = array( 'accept', 'reject', 'custom', 'implicit_accept' );
+		$allowed_actions = array( 'accept', 'reject', 'custom', 'implicit_accept', 'do_not_sell' );
 		$action          = isset( $data['action'] ) && in_array( $data['action'], $allowed_actions, true )
 			? $data['action']
 			: 'unknown';
@@ -221,6 +221,12 @@ class DigiConsent_Consent {
 	public static function has_consent( $category = 'necessary' ) {
 		if ( 'necessary' === $category ) {
 			return true;
+		}
+
+		// A browser sending Global Privacy Control never agrees to what sells or shares personal data.
+		$settings = digiconsent_get_settings();
+		if ( DigiConsent::gpc_enabled( $settings ) && DigiConsent::gpc_header() && in_array( $category, DigiConsent::sale_share_categories( $settings ), true ) ) {
+			return false;
 		}
 
 		$consent_cookie = self::get_consent_cookie();

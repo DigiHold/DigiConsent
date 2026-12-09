@@ -245,7 +245,7 @@ $ui::toggle_text(
 	array(
 		'key'         => 'dns_footer_link',
 		'label'       => __( 'Link at the bottom of every page', 'digiconsent' ),
-		'description' => __( 'The link opens the cookie settings panel with the categories that sell or share personal data turned off.', 'digiconsent' ),
+		'description' => __( 'A click turns off the categories that sell or share personal data, logs it, and opens the cookie settings panel to show the result.', 'digiconsent' ),
 		'checked'     => ! empty( $settings['dns_footer_link'] ),
 		'text_key'    => 'dns_link_text',
 		'text'        => $settings['dns_link_text'],
