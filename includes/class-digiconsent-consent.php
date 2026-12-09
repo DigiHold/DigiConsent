@@ -190,6 +190,16 @@ class DigiConsent_Consent {
 			}
 		}
 
+		// An answer given under Global Privacy Control is marked in the log, and never grants what sells or shares.
+		if ( ! empty( $data['gpc'] ) && DigiConsent::gpc_enabled( digiconsent_get_settings() ) ) {
+			$sanitized['gpc'] = true;
+			foreach ( DigiConsent::sale_share_categories( digiconsent_get_settings() ) as $category ) {
+				if ( isset( $sanitized['categories'][ $category ] ) ) {
+					$sanitized['categories'][ $category ] = false;
+				}
+			}
+		}
+
 		return $sanitized;
 	}
 

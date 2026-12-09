@@ -1246,6 +1246,17 @@
     }
 }
 
+.digiconsent-gpc-mark {
+    margin-left: 8px;
+    padding: 1px 5px;
+    border: 1px solid var(--da-line);
+    border-radius: 4px;
+    color: var(--da-muted);
+    font-family: var(--da-mono);
+    font-size: 11px;
+    cursor: help;
+}
+
 .digiconsent-pagination {
     display: flex;
     flex-wrap: wrap;

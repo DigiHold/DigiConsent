@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "digiconsent/do-not-sell",
+	"title": "Do Not Sell or Share",
+	"category": "widgets",
+	"icon": "privacy",
+	"description": "A link that lets visitors refuse the sale or sharing of their personal data.",
+	"keywords": [ "privacy", "ccpa", "opt out", "cookies" ],
+	"textdomain": "digiconsent",
+	"attributes": {
+		"text": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"typography": {
+			"fontSize": true
+		},
+		"color": {
+			"text": true,
+			"link": true,
+			"background": false
+		},
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "digiconsent-block-do-not-sell"
+}

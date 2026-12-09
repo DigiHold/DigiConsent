@@ -33,6 +33,18 @@ class DigiConsent {
 	private $plugin_name = 'digiconsent';
 
 	/**
+	 * US states whose privacy law makes sites honor an opt-out signal such as Global Privacy Control.
+	 */
+	const GPC_US_STATES = 'CA,CO,CT,DE,MD,MN,MT,NE,NH,NJ,OR,TX';
+
+	/**
+	 * Whether a Do Not Sell or Share link is on the page, so the preferences panel it opens is printed.
+	 *
+	 * @var bool
+	 */
+	private static $dns_link_used = false;
+
+	/**
 	 * Get singleton instance of the DigiConsent class.
 	 *
 	 * @return DigiConsent Singleton instance.
@@ -52,6 +64,7 @@ class DigiConsent {
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-settings-schema.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-consent.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-scripts.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-optimizers.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-analytics.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-review-notice.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-cookie-database.php';
@@ -64,6 +77,7 @@ class DigiConsent {
 
 		add_action( 'init', array( $this, 'init' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
+		add_action( 'wp_footer', array( $this, 'render_dns_footer_link' ), 998 );
 		add_action( 'wp_footer', array( $this, 'render_cookie_banner' ), 999 );
 		add_action( 'digiconsent_daily_cleanup', array( 'DigiConsent_Database', 'cleanup_old_logs' ) );
 	}
@@ -146,28 +160,39 @@ class DigiConsent {
 			'consent_behavior'                 => 'notice-only',
 			'enable_gcm'                       => false,
 			'gcm_default_state'                => 'denied',
+			'gcm_url_passthrough'              => false,
+			'gcm_ads_data_redaction'           => false,
+			'gpc_enabled'                      => true,
+			'gpc_scope'                        => 'everywhere',
+			'gpc_us_states'                    => self::GPC_US_STATES,
+			'dns_footer_link'                  => false,
+			'dns_link_text'                    => __( 'Do Not Sell or Share My Personal Information', 'digiconsent' ),
 			'cookie_categories'                => array(
 				'necessary'  => array(
 					'enabled'       => true,
 					'default_state' => true,
+					'sale_share'    => false,
 					'name'          => __( 'Necessary Cookies', 'digiconsent' ),
 					'description'   => __( 'Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas. The website cannot function properly without these cookies.', 'digiconsent' ),
 				),
 				'analytics'  => array(
 					'enabled'       => true,
 					'default_state' => false,
+					'sale_share'    => false,
 					'name'          => __( 'Analytics Cookies', 'digiconsent' ),
 					'description'   => __( 'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website.', 'digiconsent' ),
 				),
 				'marketing'  => array(
 					'enabled'       => true,
 					'default_state' => false,
+					'sale_share'    => true,
 					'name'          => __( 'Marketing Cookies', 'digiconsent' ),
 					'description'   => __( 'Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user.', 'digiconsent' ),
 				),
 				'functional' => array(
 					'enabled'       => true,
 					'default_state' => false,
+					'sale_share'    => false,
 					'name'          => __( 'Functional Cookies', 'digiconsent' ),
 					'description'   => __( 'Functional cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third party providers.', 'digiconsent' ),
 				),
@@ -245,6 +270,7 @@ class DigiConsent {
 			'settings_button_text'        => array( 'Let Me Choose', __( 'Let Me Choose', 'digiconsent' ) ),
 			'close_button_text'           => array( 'Close', __( 'Close', 'digiconsent' ) ),
 			'privacy_policy_text'         => array( 'Privacy Policy', __( 'Privacy Policy', 'digiconsent' ) ),
+			'dns_link_text'               => array( 'Do Not Sell or Share My Personal Information', __( 'Do Not Sell or Share My Personal Information', 'digiconsent' ) ),
 			'cookie_settings_title'       => array( 'Cookie Settings', __( 'Cookie Settings', 'digiconsent' ) ),
 			'cookie_settings_description' => array( 'We use cookies to enhance your browsing experience. You can choose which cookies you want to accept.', __( 'We use cookies to enhance your browsing experience. You can choose which cookies you want to accept.', 'digiconsent' ) ),
 		);
@@ -295,6 +321,7 @@ class DigiConsent {
 
 		DigiConsent_Consent::get_instance();
 		DigiConsent_Scripts::get_instance();
+		DigiConsent_Optimizers::get_instance();
 		DigiConsent_Analytics::get_instance();
 		DigiConsent_Shortcodes::get_instance();
 		DigiConsent_Admin::get_instance();
@@ -305,11 +332,12 @@ class DigiConsent {
 	 * Enqueue frontend assets.
 	 */
 	public function enqueue_frontend_assets() {
-		$show_banner = $this->should_show_banner();
-		$show_modal  = $this->should_show_modal();
+		// Each asset once, even when a Do Not Sell or Share link asks again after wp_enqueue_scripts.
+		if ( wp_script_is( 'digiconsent-front', 'enqueued' ) ) {
+			return;
+		}
 
-		// If neither banner nor modal should be shown, don't load any assets.
-		if ( ! $show_banner && ! $show_modal ) {
+		if ( ! $this->should_show_banner() && ! $this->should_show_modal() ) {
 			return;
 		}
 
@@ -400,7 +428,17 @@ class DigiConsent {
 			'cookie_categories' => $cookie_categories,
 			'log_consent'       => ! isset( $settings['log_consent'] ) || ! empty( $settings['log_consent'] ),
 			'enable_analytics'  => ! isset( $settings['enable_analytics'] ) || ! empty( $settings['enable_analytics'] ),
+			'sale_share'        => self::sale_share_categories( $settings ),
 		);
+
+		if ( self::gpc_enabled( $settings ) ) {
+			// The US states choice needs the visitor location of DigiConsent Pro; without it the signal counts everywhere.
+			$by_state                 = 'us_states' === ( isset( $settings['gpc_scope'] ) ? $settings['gpc_scope'] : '' ) && ! empty( $settings['enable_geolocation'] );
+			$frontend_settings['gpc'] = array(
+				'scope'  => $by_state ? 'us_states' : 'everywhere',
+				'states' => $by_state ? self::gpc_us_states( $settings ) : array(),
+			);
+		}
 
 		/**
 		 * Filter frontend settings before passing to JavaScript.
@@ -492,7 +530,7 @@ class DigiConsent {
 	 */
 	public function render_cookie_banner() {
 		$show_banner = $this->should_show_banner();
-		$show_modal  = $this->should_show_modal();
+		$show_modal  = $this->should_show_modal() || self::$dns_link_used;
 
 		// If neither banner nor modal should be shown, bail early.
 		if ( ! $show_banner && ! $show_modal ) {
@@ -512,6 +550,106 @@ class DigiConsent {
 		if ( $show_banner || $show_modal ) {
 			$this->load_template( 'cookie-settings-modal.php', array( 'settings' => $settings ) );
 		}
+	}
+
+	/**
+	 * The Do Not Sell or Share link at the bottom of every page, when the setting asks for it.
+	 */
+	public function render_dns_footer_link() {
+		$settings = $this->get_settings_with_defaults();
+
+		if ( empty( $settings['dns_footer_link'] ) ) {
+			return;
+		}
+
+		echo '<div class="digiconsent-dns-footer">' . self::dns_link() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in dns_link().
+	}
+
+	/**
+	 * A Do Not Sell or Share link: it opens the preferences with the categories that sell or share turned off.
+	 *
+	 * @param string $text  Link text, the one of the settings when empty.
+	 * @param string $attrs Extra attributes, already escaped (the block wrapper attributes).
+	 * @return string
+	 */
+	public static function dns_link( $text = '', $attrs = '' ) {
+		if ( '' === trim( $text ) ) {
+			$text = self::dns_link_text();
+		}
+
+		self::$dns_link_used = true;
+
+		// A link placed after wp_enqueue_scripts, on a page that shows no banner, still needs the script.
+		if ( did_action( 'wp_enqueue_scripts' ) ) {
+			self::get_instance()->enqueue_frontend_assets();
+		}
+
+		return sprintf(
+			'<a href="#digiconsent-do-not-sell" class="digiconsent-dns-link" data-digiconsent-do-not-sell%s>%s</a>',
+			$attrs ? ' ' . $attrs : '',
+			esc_html( $text )
+		);
+	}
+
+	/**
+	 * Text of the Do Not Sell or Share link set in General, in the site language while it is the default.
+	 *
+	 * @return string
+	 */
+	public static function dns_link_text() {
+		$settings = self::get_instance()->get_settings_with_defaults();
+
+		return $settings['dns_link_text'];
+	}
+
+	/**
+	 * Whether the site honors the Global Privacy Control signal (on unless the admin turned it off).
+	 *
+	 * @param array $settings Stored settings.
+	 * @return bool
+	 */
+	public static function gpc_enabled( $settings ) {
+		return ! isset( $settings['gpc_enabled'] ) || ! empty( $settings['gpc_enabled'] );
+	}
+
+	/**
+	 * Keys of the categories that sell or share personal information. Marketing is one until the admin says otherwise.
+	 *
+	 * @param array $settings Stored settings.
+	 * @return string[]
+	 */
+	public static function sale_share_categories( $settings ) {
+		$keys = array();
+
+		foreach ( array( 'analytics', 'marketing', 'functional' ) as $key ) {
+			$category = isset( $settings['cookie_categories'][ $key ] ) && is_array( $settings['cookie_categories'][ $key ] ) ? $settings['cookie_categories'][ $key ] : array();
+			if ( isset( $category['sale_share'] ) ? ! empty( $category['sale_share'] ) : 'marketing' === $key ) {
+				$keys[] = $key;
+			}
+		}
+
+		return $keys;
+	}
+
+	/**
+	 * Two letter codes of the US states where the signal counts, when the admin limits it to them.
+	 *
+	 * @param array $settings Stored settings.
+	 * @return string[]
+	 */
+	public static function gpc_us_states( $settings ) {
+		$codes = isset( $settings['gpc_us_states'] ) && '' !== $settings['gpc_us_states'] ? $settings['gpc_us_states'] : self::GPC_US_STATES;
+
+		return array_values( array_filter( explode( ',', strtoupper( (string) $codes ) ) ) );
+	}
+
+	/**
+	 * Whether the request carries the Global Privacy Control header of the browser.
+	 *
+	 * @return bool
+	 */
+	public static function gpc_header() {
+		return isset( $_SERVER['HTTP_SEC_GPC'] ) && '1' === trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_SEC_GPC'] ) ) );
 	}
 
 	/**
@@ -611,12 +749,8 @@ class DigiConsent {
 	private function should_show_modal() {
 		$settings = $this->get_settings_with_defaults();
 
-		// Only show modal if floating button is enabled.
-		if ( empty( $settings['show_manage_button'] ) ) {
-			return false;
-		}
-
-		return true;
+		// The floating button and the footer Do Not Sell or Share link both open the preferences.
+		return ! empty( $settings['show_manage_button'] ) || ! empty( $settings['dns_footer_link'] );
 	}
 
 	/**

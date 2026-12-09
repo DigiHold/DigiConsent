@@ -13,6 +13,12 @@
             this.modal = null;
             this.consent = this.getConsent();
 
+            // Global Privacy Control: categories that sell or share stay off where the signal counts.
+            this.gpc = this.settings.gpc || null;
+            this.saleShare = Array.isArray(this.settings.sale_share) ? this.settings.sale_share : [];
+            this.gpcSignal = !!this.gpc && navigator.globalPrivacyControl === true;
+            this.gpcApplies = false;
+
             // Store initial consent state (before any modifications).
             // This is crucial for determining if user had previous consent for changelog display.
             this.hadPreviousConsent = this.consent !== null;
@@ -42,6 +48,11 @@
                 await this.fetchLocationConfig();
             }
 
+            this.gpcApplies = this.gpcAppliesHere();
+            if (this.gpcApplies) {
+                this.deleteRejectedCategoryCookies(this.withGpc({}));
+                this.denySaleShareInGoogle();
+            }
 
             // If neither banner nor modal exists, nothing to do.
             if (!this.banner && !this.modal) return;
@@ -62,11 +73,11 @@
 
             // Only enable scripts if user already has valid consent saved.
             if (this.consent && this.consent.version === this.policyVersion) {
+                // Google learns the choice before the tags it governs run.
+                this.updateGoogleConsentMode(this.consent.categories);
                 this.enableBlockedScripts();
                 // Unblock iframes based on saved consent
                 this.unblockAllIframes();
-                // Update Google Consent Mode based on saved consent
-                this.updateGoogleConsentMode(this.consent.categories);
                 // Fire event for third-party integrations
                 this.triggerConsentEvent(this.consent);
             }
@@ -393,6 +404,8 @@
         }
 
         saveConsent(categories, action) {
+            categories = this.withGpc(categories);
+
             const consentData = {
                 categories: categories,
                 version: this.policyVersion,
@@ -400,6 +413,10 @@
                 action: action,
                 policy_version: this.policyVersion
             };
+
+            if (this.gpcApplies) {
+                consentData.gpc = true;
+            }
 
             this.setCookie('digiconsent_consent', JSON.stringify(consentData), this.consentExpiry);
             this.consent = consentData;
@@ -411,16 +428,18 @@
             // This ensures proper cleanup for GDPR compliance
             this.deleteRejectedCategoryCookies(categories);
 
-            this.enableBlockedScripts();
-
-            // Update Google Consent Mode if enabled
+            // Google learns the choice before the tags it governs run.
             this.updateGoogleConsentMode(categories);
+
+            this.enableBlockedScripts();
 
             this.saveConsentToServer(consentData);
             this.triggerConsentEvent(consentData);
         }
 
         updateGoogleConsentMode(categories) {
+            categories = this.withGpc(categories);
+
             // Determine consent state based on user's category choices
             // For analytics and marketing, we update all related GCM parameters
             const analyticsConsent = categories.analytics === true ? 'granted' : 'denied';
@@ -470,6 +489,7 @@
 
         hasConsent(category) {
             if (category === 'necessary') return true;
+            if (this.isBlockedByGpc(category)) return false;
             if (!this.consent || !this.consent.categories) return false;
             return this.consent.categories[category] === true;
         }
@@ -536,12 +556,12 @@
         }
 
         implicitlyAcceptAll() {
-            const categories = {
+            const categories = this.withGpc({
                 necessary: true,
                 analytics: true,
                 marketing: true,
                 functional: true
-            };
+            });
 
             const consentData = {
                 categories: categories,
@@ -555,19 +575,30 @@
             this.enableBlockedScripts();
         }
 
-        openSettings() {
+        // A Do Not Sell or Share link opens the panel with the categories that sell or share turned off.
+        openSettings(optOut = false) {
             if (!this.modal) return;
 
             const checkboxes = this.modal.querySelectorAll('[data-category]');
             checkboxes.forEach(checkbox => {
                 const category = checkbox.getAttribute('data-category');
-                if (this.consent && this.consent.categories) {
+                const blocked = this.isBlockedByGpc(category);
+                if (blocked || (optOut && this.saleShare.includes(category))) {
+                    checkbox.checked = false;
+                } else if (this.consent && this.consent.categories) {
                     checkbox.checked = this.consent.categories[category] === true;
                 } else {
-                    const defaultChecked = checkbox.defaultChecked;
-                    checkbox.checked = defaultChecked;
+                    checkbox.checked = checkbox.defaultChecked;
+                }
+                if (category !== 'necessary') {
+                    checkbox.disabled = blocked;
                 }
             });
+
+            const gpcNotice = this.modal.querySelector('.digiconsent-gpc-notice');
+            if (gpcNotice) {
+                gpcNotice.hidden = !this.gpcApplies;
+            }
 
             this.modal.style.display = 'block';
             document.body.style.overflow = 'hidden';
@@ -597,9 +628,11 @@
                 if (this.hasConsent(category)) {
                     const newScript = document.createElement('script');
 
-                    // Copy all attributes from old script except type and data-category
+                    // Copy all attributes from old script except type and data-category; the blocked address becomes src again.
                     Array.from(oldScript.attributes).forEach(attr => {
-                        if (attr.name !== 'type' && attr.name !== 'data-category') {
+                        if (attr.name === 'data-digiconsent-src') {
+                            newScript.setAttribute('src', attr.value);
+                        } else if (attr.name !== 'type' && attr.name !== 'data-category') {
                             newScript.setAttribute(attr.name, attr.value);
                         }
                     });
@@ -798,7 +831,7 @@
                 };
             }
 
-            this.consent.categories[category] = value;
+            this.consent.categories[category] = value && !this.isBlockedByGpc(category);
             this.setCookie('digiconsent_consent', JSON.stringify(this.consent), this.consentExpiry);
             this.saveConsentToServer(this.consent);
             this.triggerConsentEvent(this.consent);
@@ -862,12 +895,62 @@
             if (!this.modal) return;
 
             document.addEventListener('click', (e) => {
-                const link = e.target.closest('a[href$="#digiconsent-settings"], [data-digiconsent-settings]');
+                const optOut = e.target.closest('a[href$="#digiconsent-do-not-sell"], [data-digiconsent-do-not-sell]');
+                const link = optOut || e.target.closest('a[href$="#digiconsent-settings"], [data-digiconsent-settings]');
                 if (!link) return;
 
                 e.preventDefault();
-                this.openSettings();
+                this.openSettings(!!optOut);
             });
+        }
+
+        // Where the signal counts: everywhere, or in the listed US states, and wherever the location is unknown.
+        gpcAppliesHere() {
+            if (!this.gpcSignal) return false;
+            if (this.gpc.scope !== 'us_states') return true;
+
+            const detected = this.locationConfig?.detected || {};
+            const country = String(detected.country || '').toUpperCase();
+            const state = String(detected.state || '').toUpperCase();
+
+            if (!/^[A-Z]{2}$/.test(country) || country === 'XX' || country === 'T1') return true;
+            if (country !== 'US') return false;
+            if (!/^[A-Z]{2}$/.test(state)) return true;
+
+            return (this.gpc.states || []).includes(state);
+        }
+
+        isBlockedByGpc(category) {
+            return this.gpcApplies && this.saleShare.includes(category);
+        }
+
+        // The same choice with the categories that sell or share turned off, when the signal counts.
+        withGpc(categories) {
+            if (!this.gpcApplies) return categories;
+
+            const result = { ...categories };
+            this.saleShare.forEach(category => {
+                result[category] = false;
+            });
+            return result;
+        }
+
+        // Google tags stop the storage of the categories that sell or share, whatever the default of the site.
+        denySaleShareInGoogle() {
+            if (typeof gtag !== 'function') return;
+
+            const update = {};
+            if (this.saleShare.includes('marketing')) {
+                update.ad_storage = 'denied';
+                update.ad_user_data = 'denied';
+                update.ad_personalization = 'denied';
+            }
+            if (this.saleShare.includes('analytics')) {
+                update.analytics_storage = 'denied';
+            }
+            if (Object.keys(update).length) {
+                gtag('consent', 'update', update);
+            }
         }
 
         setupFloatingManageButton() {

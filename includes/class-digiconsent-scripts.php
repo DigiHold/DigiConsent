@@ -117,6 +117,11 @@ class DigiConsent_Scripts {
 		// Check if user has saved consent preferences.
 		$user_consent = $this->get_user_consent();
 
+		// Categories that sell or share stay blocked for a browser sending Global Privacy Control, and for a visitor
+		// with no saved choice, since a cached page cannot know the signal: the banner script decides in the browser.
+		$sale_share  = DigiConsent::sale_share_categories( $settings );
+		$gpc_blocked = DigiConsent::gpc_enabled( $settings ) && ( DigiConsent::gpc_header() || null === $user_consent ) ? $sale_share : array();
+
 		$categories = $settings['cookie_categories'];
 
 		foreach ( $categories as $category_key => $category_data ) {
@@ -148,7 +153,9 @@ class DigiConsent_Scripts {
 			}
 
 			// Determine if scripts should be blocked based on consent behavior and user's saved consent.
-			$should_block = $this->should_block_script( $category_key, $consent_behavior, $user_consent );
+			// A visitor who refused the sale or sharing of their data is honored in every mode, notice only included.
+			$refused      = in_array( $category_key, $sale_share, true ) && isset( $user_consent['categories'][ $category_key ] ) && false === $user_consent['categories'][ $category_key ];
+			$should_block = $refused || in_array( $category_key, $gpc_blocked, true ) || $this->should_block_script( $category_key, $consent_behavior, $user_consent );
 
 			if ( $should_block ) {
 				$all_scripts = $this->block_scripts( $all_scripts, $category_key );
@@ -298,148 +305,143 @@ class DigiConsent_Scripts {
 			$scripts
 		);
 
-		return $scripts;
+		// The address waits in data-digiconsent-src: optimizers that merge script files would otherwise run it before consent.
+		return preg_replace( '/(<script\b[^>]*?\s)src=/i', '$1data-digiconsent-src=', $scripts );
 	}
 
 	/**
 	 * Inject Google Consent Mode v2 script.
 	 */
 	private function inject_google_consent_mode() {
-		$settings = DigiConsent::get_cached_settings();
+		$settings      = DigiConsent::get_cached_settings();
+		$gcm_enabled   = ! empty( $settings['enable_gcm'] );
+		$default_state = isset( $settings['gcm_default_state'] ) && 'granted' === $settings['gcm_default_state'] ? 'granted' : 'denied';
 
-		// Check if GCM is enabled globally
-		$gcm_enabled       = isset( $settings['enable_gcm'] ) && $settings['enable_gcm'];
-		$gcm_default_state = isset( $settings['gcm_default_state'] ) ? $settings['gcm_default_state'] : 'denied';
-
-		// Check if we have location rules (Pro plugin)
-		$has_location_rules = isset( $settings['enable_geolocation'] ) && $settings['enable_geolocation'] && 'custom_rules' === $settings['geolocation_type'] && isset( $settings['location_rules'] ) && ! empty( $settings['location_rules'] );
+		// Location rules of DigiConsent Pro give one default per region.
+		$has_location_rules = ! empty( $settings['enable_geolocation'] ) && isset( $settings['geolocation_type'] ) && 'custom_rules' === $settings['geolocation_type'] && ! empty( $settings['location_rules'] ) && is_array( $settings['location_rules'] );
 
 		if ( $has_location_rules ) {
-			// Output regional GCM defaults
-			$this->inject_gcm_with_location_rules( $settings, $gcm_enabled, $gcm_default_state );
+			$defaults = $this->get_regional_defaults( $settings['location_rules'], $gcm_enabled, $default_state );
 		} else {
-			// Output simple global GCM default
-			$this->inject_gcm_simple( $gcm_enabled, $gcm_default_state );
+			$defaults = $gcm_enabled ? array( array( 'state' => $default_state ) ) : array();
+		}
+
+		if ( $defaults ) {
+			$this->print_consent_mode( $settings, $defaults );
 		}
 	}
 
 	/**
-	 * Inject simple Google Consent Mode without location rules.
+	 * The consent defaults of the location rules: one per rule that sends consent to Google, then the general one.
 	 *
-	 * @param bool   $gcm_enabled       Whether GCM is enabled.
-	 * @param string $gcm_default_state Default consent state.
+	 * @param array  $location_rules       Location rules of DigiConsent Pro.
+	 * @param bool   $global_gcm_enabled   Whether Consent Mode is on in General.
+	 * @param string $global_default_state Default state set in General.
+	 * @return array<int, array{state: string, regions?: string[]}>
 	 */
-	private function inject_gcm_simple( $gcm_enabled, $gcm_default_state ) {
-		if ( ! $gcm_enabled ) {
-			return;
-		}
+	private function get_regional_defaults( $location_rules, $global_gcm_enabled, $global_default_state ) {
+		$defaults       = array();
+		$fallback_state = null;
 
-		?>
-<!-- Google Consent Mode v2 (DigiConsent) -->
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag() { dataLayer.push(arguments); }
-gtag('consent', 'default', {
-	'ad_storage': '<?php echo esc_js( $gcm_default_state ); ?>',
-	'ad_user_data': '<?php echo esc_js( $gcm_default_state ); ?>',
-	'ad_personalization': '<?php echo esc_js( $gcm_default_state ); ?>',
-	'analytics_storage': '<?php echo esc_js( $gcm_default_state ); ?>'
-});
-</script>
-<!-- End Google Consent Mode v2 -->
-		<?php
-	}
-
-	/**
-	 * Inject Google Consent Mode with location-based regional defaults.
-	 *
-	 * @param array  $settings          Plugin settings.
-	 * @param bool   $global_gcm_enabled Whether GCM is enabled globally.
-	 * @param string $global_default_state Global default consent state.
-	 */
-	private function inject_gcm_with_location_rules( $settings, $global_gcm_enabled, $global_default_state ) {
-		$location_rules     = $settings['location_rules'];
-		$output_rules       = array();
-		$fallback_gcm_state = null;
-
-		// Process each location rule to build regional GCM defaults
 		foreach ( $location_rules as $rule ) {
-			$rule_gcm_enabled = isset( $rule['gcm_enabled'] ) ? $rule['gcm_enabled'] : '';
-			$target_type      = isset( $rule['target_type'] ) ? $rule['target_type'] : 'EU';
+			$rule_gcm_enabled = isset( $rule['gcm_enabled'] ) ? (string) $rule['gcm_enabled'] : '';
 
-			// Determine if GCM should be output for this rule
-			if ( '0' === $rule_gcm_enabled ) {
-				// Rule explicitly disables GCM - skip
-				continue;
-			} elseif ( '1' === $rule_gcm_enabled ) {
-				// Rule explicitly enables GCM
-				$use_gcm       = true;
-				$default_state = isset( $rule['gcm_default_state'] ) ? $rule['gcm_default_state'] : 'denied';
-			} elseif ( '' === $rule_gcm_enabled || ! isset( $rule['gcm_enabled'] ) ) {
-				// Rule uses global setting
-				if ( ! $global_gcm_enabled ) {
-					continue;
-				}
-				$use_gcm       = true;
-				$default_state = $global_default_state;
+			// "1" turns Consent Mode on for the rule, "" follows General, anything else turns it off.
+			if ( '1' === $rule_gcm_enabled ) {
+				$state = isset( $rule['gcm_default_state'] ) && 'granted' === $rule['gcm_default_state'] ? 'granted' : 'denied';
+			} elseif ( '' === $rule_gcm_enabled && $global_gcm_enabled ) {
+				$state = $global_default_state;
 			} else {
 				continue;
 			}
 
-			if ( ! $use_gcm ) {
+			if ( isset( $rule['target_type'] ) && 'fallback' === $rule['target_type'] ) {
+				$fallback_state = $state;
 				continue;
 			}
 
-			// Check if this is a fallback rule
-			if ( 'fallback' === $target_type ) {
-				// Store fallback rule's GCM state to use as global fallback
-				$fallback_gcm_state = $default_state;
-				continue;
-			}
-
-			// Get regions for this rule
 			$regions = $this->get_rule_regions( $rule );
-
-			if ( ! empty( $regions ) ) {
-				$output_rules[] = array(
+			if ( $regions ) {
+				$defaults[] = array(
+					'state'   => $state,
 					'regions' => $regions,
-					'state'   => $default_state,
 				);
 			}
 		}
 
-		// If no rules output GCM and no fallback rule, check if global GCM should be output
-		if ( empty( $output_rules ) && ! $global_gcm_enabled && null === $fallback_gcm_state ) {
-			return;
+		// The general default covers every visitor no region matched.
+		if ( null !== $fallback_state || $global_gcm_enabled ) {
+			$defaults[] = array( 'state' => null !== $fallback_state ? $fallback_state : $global_default_state );
 		}
 
+		return $defaults;
+	}
+
+	/**
+	 * Print the consent defaults before any Google tag, with the Global Privacy Control signal and the ads options.
+	 *
+	 * A browser that sends Global Privacy Control starts with the storage of the categories that sell or share
+	 * denied: everywhere, or in the US states of the settings when the signal counts there only.
+	 *
+	 * @param array $settings Stored settings.
+	 * @param array $defaults Consent defaults, each with its state and its regions when it has some.
+	 */
+	private function print_consent_mode( $settings, $defaults ) {
+		$sale_share = DigiConsent::gpc_enabled( $settings ) ? DigiConsent::sale_share_categories( $settings ) : array();
+		$ads        = in_array( 'marketing', $sale_share, true );
+		$analytics  = in_array( 'analytics', $sale_share, true );
+		$by_state   = $sale_share && isset( $settings['gpc_scope'] ) && 'us_states' === $settings['gpc_scope'] && ! empty( $settings['enable_geolocation'] );
+		$regional   = array();
+
+		if ( $by_state ) {
+			if ( $ads ) {
+				$regional = array_fill_keys( array( 'ad_storage', 'ad_user_data', 'ad_personalization' ), 'denied' );
+			}
+			if ( $analytics ) {
+				$regional['analytics_storage'] = 'denied';
+			}
+			$regional = $regional ? $regional + array(
+				'region' => array_map(
+					static function ( $code ) {
+						return 'US-' . $code;
+					},
+					DigiConsent::gpc_us_states( $settings )
+				),
+			) : array();
+		}
 		?>
 <!-- Google Consent Mode v2 (DigiConsent) -->
-<script>
+<script id="digiconsent-consent-mode" <?php echo DigiConsent_Optimizers::SCRIPT_ATTRIBUTES; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Constant attributes. ?>>
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
-		<?php foreach ( $output_rules as $gcm_rule ) : ?>
-gtag('consent', 'default', {
-	'ad_storage': '<?php echo esc_js( $gcm_rule['state'] ); ?>',
-	'ad_user_data': '<?php echo esc_js( $gcm_rule['state'] ); ?>',
-	'ad_personalization': '<?php echo esc_js( $gcm_rule['state'] ); ?>',
-	'analytics_storage': '<?php echo esc_js( $gcm_rule['state'] ); ?>',
-	'region': <?php echo wp_json_encode( $gcm_rule['regions'] ); ?>
-});
+(function () {
+	var gpc = navigator.globalPrivacyControl === true, ads = gpc && <?php echo $ads && ! $by_state ? 'true' : 'false'; ?>, analytics = gpc && <?php echo $analytics && ! $by_state ? 'true' : 'false'; ?>;
+	function setDefault(state, region) {
+		var ad = ads ? 'denied' : state, consent = { ad_storage: ad, ad_user_data: ad, ad_personalization: ad, analytics_storage: analytics ? 'denied' : state };
+		if (region) { consent.region = region; }
+		gtag('consent', 'default', consent);
+	}
+		<?php if ( $regional ) : ?>
+	if (gpc) { gtag('consent', 'default', <?php echo wp_json_encode( $regional ); ?>); }
+		<?php endif; ?>
+		<?php foreach ( $defaults as $default ) : ?>
+	setDefault('<?php echo esc_js( $default['state'] ); ?>'<?php echo isset( $default['regions'] ) ? ', ' . wp_json_encode( array_values( $default['regions'] ) ) : ''; ?>);
 		<?php endforeach; ?>
-		<?php
-		// Determine which state to use for global fallback: fallback rule's state or global default
-		$final_fallback_state = ( null !== $fallback_gcm_state ) ? $fallback_gcm_state : $global_default_state;
-		$fallback_enabled     = ( null !== $fallback_gcm_state ) || $global_gcm_enabled;
-		?>
-		<?php if ( $fallback_enabled ) : ?>
-gtag('consent', 'default', {
-	'ad_storage': '<?php echo esc_js( $final_fallback_state ); ?>',
-	'ad_user_data': '<?php echo esc_js( $final_fallback_state ); ?>',
-	'ad_personalization': '<?php echo esc_js( $final_fallback_state ); ?>',
-	'analytics_storage': '<?php echo esc_js( $final_fallback_state ); ?>'
-});
-<?php endif; ?>
+		<?php if ( ! empty( $settings['gcm_url_passthrough'] ) ) : ?>
+	gtag('set', 'url_passthrough', true);
+		<?php endif; ?>
+		<?php if ( ! empty( $settings['gcm_ads_data_redaction'] ) ) : ?>
+	gtag('set', 'ads_data_redaction', true);
+		<?php endif; ?>
+	// A saved choice reaches Google before any tag, on cached pages too; the banner script refines it later.
+	try {
+		var saved = document.cookie.match(/(?:^|;\s*)digiconsent_consent=([^;]*)/), choice = saved && JSON.parse(saved[1].charAt(0) === '%' ? decodeURIComponent(saved[1]) : saved[1]);
+		if (choice && choice.categories && choice.version === <?php echo wp_json_encode( isset( $settings['policy_version'] ) ? (string) $settings['policy_version'] : '1.0' ); ?>) {
+			var ad = choice.categories.marketing === true && !(gpc && <?php echo $ads ? 'true' : 'false'; ?>) ? 'granted' : 'denied';
+			gtag('consent', 'update', { ad_storage: ad, ad_user_data: ad, ad_personalization: ad, analytics_storage: choice.categories.analytics === true && !(gpc && <?php echo $analytics ? 'true' : 'false'; ?>) ? 'granted' : 'denied' });
+		}
+	} catch (e) {}
+})();
 </script>
 <!-- End Google Consent Mode v2 -->
 		<?php

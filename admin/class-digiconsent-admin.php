@@ -430,6 +430,7 @@ class DigiConsent_Admin {
 		$clean = array(
 			'enabled'          => 'necessary' === $category || ( ! empty( $data['enabled'] ) && 'false' !== $data['enabled'] ),
 			'default_state'    => 'necessary' === $category || ( ! empty( $data['default_state'] ) && 'false' !== $data['default_state'] ),
+			'sale_share'       => 'necessary' !== $category && ( isset( $data['sale_share'] ) ? ! empty( $data['sale_share'] ) && 'false' !== $data['sale_share'] : 'marketing' === $category ),
 			'name'             => isset( $data['name'] ) ? sanitize_text_field( $data['name'] ) : '',
 			'description'      => isset( $data['description'] ) ? wp_kses_post( $data['description'] ) : '',
 			'optional_cookies' => isset( $data['optional_cookies'] ) && is_array( $data['optional_cookies'] ) ? array_values( array_filter( array_map( 'sanitize_key', $data['optional_cookies'] ) ) ) : array(),

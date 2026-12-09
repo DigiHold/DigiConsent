@@ -188,6 +188,12 @@ $ui::toggle(
 	)
 );
 
+$gcm_shown = array(
+	'when'    => 'enable_gcm',
+	'value'   => '1',
+	'visible' => ! empty( $settings['enable_gcm'] ),
+);
+
 $ui::choice(
 	array(
 		'key'         => 'gcm_default_state',
@@ -198,15 +204,107 @@ $ui::choice(
 			'denied'  => __( 'Denied', 'digiconsent' ),
 			'granted' => __( 'Granted', 'digiconsent' ),
 		),
-		'show'        => array(
-			'when'    => 'enable_gcm',
-			'value'   => '1',
-			'visible' => ! empty( $settings['enable_gcm'] ),
-		),
+		'show'        => $gcm_shown,
+	)
+);
+
+$ui::toggle(
+	array(
+		'key'         => 'gcm_url_passthrough',
+		'label'       => __( 'Pass ad clicks in page addresses', 'digiconsent' ),
+		'description' => __( 'When a visitor refuses advertising cookies, the click id of the ad follows them from page to page in the address instead of a cookie, so Google can still count some of the conversions.', 'digiconsent' ),
+		'checked'     => ! empty( $settings['gcm_url_passthrough'] ),
+		'show'        => $gcm_shown,
+	)
+);
+
+$ui::toggle(
+	array(
+		'key'         => 'gcm_ads_data_redaction',
+		'label'       => __( 'Remove ad click ids', 'digiconsent' ),
+		'description' => __( 'When a visitor refuses advertising cookies, Google Ads and Floodlight tags drop the ad click ids from the requests they send.', 'digiconsent' ),
+		'checked'     => ! empty( $settings['gcm_ads_data_redaction'] ),
+		'show'        => $gcm_shown,
 	)
 );
 
 $ui::section_close();
+
+$ui::section_open( __( 'Do Not Sell or Share', 'digiconsent' ), __( 'US privacy laws let visitors refuse the sale or sharing of their personal data, by a link on your site or by a setting of their browser.', 'digiconsent' ) );
+
+$ui::toggle(
+	array(
+		'key'         => 'gpc_enabled',
+		'label'       => __( 'Honor Global Privacy Control', 'digiconsent' ),
+		'description' => __( 'When the browser of a visitor sends this signal, the categories that sell or share personal data stay off without a question, and the cookie settings panel says the signal was honored.', 'digiconsent' ),
+		'checked'     => ! empty( $settings['gpc_enabled'] ),
+	)
+);
+
+$ui::toggle_text(
+	array(
+		'key'         => 'dns_footer_link',
+		'label'       => __( 'Link at the bottom of every page', 'digiconsent' ),
+		'description' => __( 'The link opens the cookie settings panel with the categories that sell or share personal data turned off.', 'digiconsent' ),
+		'checked'     => ! empty( $settings['dns_footer_link'] ),
+		'text_key'    => 'dns_link_text',
+		'text'        => $settings['dns_link_text'],
+	)
+);
+
+$ui::copy(
+	array(
+		'id'          => 'digiconsent_shortcode_dns',
+		'label'       => __( 'Link anywhere else', 'digiconsent' ),
+		'description' => __( 'Paste this shortcode, or add the Do Not Sell or Share block, in a menu, a footer or your privacy page.', 'digiconsent' ),
+		'value'       => '[digiconsent_do_not_sell]',
+	)
+);
+
+$ui::section_close();
+
+if ( DigiConsent_Admin::pro_is_active() ) {
+	$ui::section_open(
+		__( 'Global Privacy Control by state', 'digiconsent' ),
+		__( 'Limit the signal to the US states whose law requires it, with the visitor location of the Advanced tab. Without that location, the signal counts everywhere.', 'digiconsent' ),
+		array(
+			'when'  => 'gpc_enabled',
+			'value' => '1',
+		)
+	);
+
+	$ui::choice(
+		array(
+			'key'     => 'gpc_scope',
+			'label'   => __( 'Where the signal counts', 'digiconsent' ),
+			'value'   => $settings['gpc_scope'],
+			'options' => array(
+				'everywhere' => __( 'Everywhere', 'digiconsent' ),
+				'us_states'  => __( 'US states', 'digiconsent' ),
+			),
+		)
+	);
+
+	$ui::text(
+		array(
+			'key'         => 'gpc_us_states',
+			'label'       => __( 'States', 'digiconsent' ),
+			'description' => __( 'Two letter codes, separated by commas. Filled with the states whose law requires the signal in December 2026.', 'digiconsent' ),
+			'value'       => '' !== $settings['gpc_us_states'] ? $settings['gpc_us_states'] : DigiConsent::GPC_US_STATES,
+			'attributes'  => array(
+				'autocomplete' => 'off',
+				'spellcheck'   => 'false',
+			),
+			'show'        => array(
+				'when'    => 'gpc_scope',
+				'value'   => 'us_states',
+				'visible' => 'us_states' === $settings['gpc_scope'],
+			),
+		)
+	);
+
+	$ui::section_close();
+}
 
 $ui::section_open( __( 'Proof and statistics', 'digiconsent' ), __( 'What DigiConsent keeps about the answers of your visitors.', 'digiconsent' ) );
 

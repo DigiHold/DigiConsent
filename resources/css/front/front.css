@@ -423,6 +423,25 @@
     }
 }
 
+/* Global Privacy Control notice and Do Not Sell or Share link */
+.digiconsent-gpc-notice {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid #10b981;
+    background: #f9fafb;
+    font-size: 0.875rem;
+}
+
+.digiconsent-gpc-notice[hidden] {
+    display: none;
+}
+
+.digiconsent-dns-footer {
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+}
+
 /* Cookie Categories */
 .digiconsent-settings-modal
     .digiconsent-banner-content

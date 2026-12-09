@@ -76,6 +76,16 @@ if ( $is_necessary ) {
 			'checked'     => ! empty( $category_data['default_state'] ),
 		)
 	);
+
+	$ui::toggle(
+		array(
+			'name'        => $prefix . '[sale_share]',
+			'id'          => $id_base . 'sale_share',
+			'label'       => __( 'Sells or shares personal data', 'digiconsent' ),
+			'description' => __( 'As US privacy laws define it, such as ads that follow visitors from site to site. Global Privacy Control and the Do Not Sell or Share link turn this category off.', 'digiconsent' ),
+			'checked'     => isset( $category_data['sale_share'] ) ? ! empty( $category_data['sale_share'] ) : 'marketing' === $category,
+		)
+	);
 }
 
 $ui::text(

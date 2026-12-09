@@ -64,6 +64,17 @@ class DigiConsent_Settings_Schema {
 					'options' => array( 'denied', 'granted' ),
 					'default' => 'denied',
 				),
+				'gcm_url_passthrough'         => array( 'type' => 'bool' ),
+				'gcm_ads_data_redaction'      => array( 'type' => 'bool' ),
+				'gpc_enabled'                 => array( 'type' => 'bool' ),
+				'gpc_scope'                   => array(
+					'type'    => 'choice',
+					'options' => array( 'everywhere', 'us_states' ),
+					'default' => 'everywhere',
+				),
+				'gpc_us_states'               => array( 'type' => 'codes' ),
+				'dns_footer_link'             => array( 'type' => 'bool' ),
+				'dns_link_text'               => array( 'type' => 'text' ),
 				'log_consent'                 => array( 'type' => 'bool' ),
 				'anonymize_ip'                => array( 'type' => 'bool' ),
 				'log_retention_days'          => array(

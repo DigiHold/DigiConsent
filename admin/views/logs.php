@@ -76,7 +76,12 @@ $format         = get_option( 'date_format' ) . ' ' . get_option( 'time_format' 
 								?>
 								<tr>
 									<td><?php echo esc_html( mysql2date( $format, $log->created_at ) ); ?></td>
-									<td><span class="digiconsent-choice <?php echo esc_attr( $choice[1] ); ?>"><?php echo esc_html( $choice[0] ); ?></span></td>
+									<td>
+										<span class="digiconsent-choice <?php echo esc_attr( $choice[1] ); ?>"><?php echo esc_html( $choice[0] ); ?></span>
+										<?php if ( ! empty( $log_data['gpc'] ) ) : ?>
+											<span class="digiconsent-gpc-mark" title="<?php esc_attr_e( 'The browser sent Global Privacy Control: what sells or shares personal information stayed off.', 'digiconsent' ); ?>">GPC</span>
+										<?php endif; ?>
+									</td>
 									<td><?php echo esc_html( $labels ? implode( ', ', $labels ) : '' ); ?></td>
 									<td><?php echo esc_html( $log_user ? $log_user->display_name : __( 'Visitor', 'digiconsent' ) ); ?></td>
 									<td class="digiconsent-mono"><?php echo esc_html( $log->ip_address ); ?></td>

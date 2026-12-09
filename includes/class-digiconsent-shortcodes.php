@@ -40,6 +40,52 @@ class DigiConsent_Shortcodes {
 	 */
 	private function __construct() {
 		add_shortcode( 'digiconsent_cookie_list', array( $this, 'render_cookie_list' ) );
+		add_shortcode( 'digiconsent_do_not_sell', array( $this, 'render_do_not_sell' ) );
+		$this->register_do_not_sell_block();
+	}
+
+	/**
+	 * The Do Not Sell or Share link: [digiconsent_do_not_sell text="..."].
+	 *
+	 * @param array|string $atts Shortcode attributes.
+	 * @return string
+	 */
+	public function render_do_not_sell( $atts ) {
+		$atts = shortcode_atts( array( 'text' => '' ), $atts, 'digiconsent_do_not_sell' );
+
+		return DigiConsent::dns_link( sanitize_text_field( $atts['text'] ) );
+	}
+
+	/**
+	 * The Do Not Sell or Share block, rendered by PHP so it always opens the panel of the current settings.
+	 */
+	private function register_do_not_sell_block() {
+		wp_register_script(
+			'digiconsent-block-do-not-sell',
+			DIGICONSENT_PLUGIN_URL . 'assets/js/block-do-not-sell.js',
+			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-i18n' ),
+			DIGICONSENT_VERSION,
+			true
+		);
+		wp_set_script_translations( 'digiconsent-block-do-not-sell', 'digiconsent', DIGICONSENT_PLUGIN_DIR . 'languages' );
+
+		// The editor shows the link text of the settings until the block gets its own.
+		add_action(
+			'enqueue_block_editor_assets',
+			static function () {
+				wp_add_inline_script( 'digiconsent-block-do-not-sell', 'window.digiconsentBlock = ' . wp_json_encode( array( 'text' => DigiConsent::dns_link_text() ) ) . ';', 'before' );
+			}
+		);
+
+		register_block_type(
+			DIGICONSENT_PLUGIN_DIR . 'blocks/do-not-sell',
+			array(
+				'render_callback' => static function ( $attributes ) {
+					$text = isset( $attributes['text'] ) ? wp_strip_all_tags( $attributes['text'] ) : '';
+					return '<p ' . get_block_wrapper_attributes() . '>' . DigiConsent::dns_link( $text ) . '</p>';
+				},
+			)
+		);
 	}
 
 	/**

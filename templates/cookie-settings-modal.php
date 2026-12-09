@@ -37,6 +37,7 @@ $cookie_settings_description = isset( $settings['cookie_settings_description'] )
 				<p>
 					<?php echo esc_html( $cookie_settings_description ); ?>
 				</p>
+				<p class="digiconsent-gpc-notice" hidden><?php esc_html_e( 'We honored the opt out preference signal of your browser (Global Privacy Control), so the categories that sell or share personal data stay off.', 'digiconsent' ); ?></p>
 			</div>
 
 			<div class="digiconsent-categories">
