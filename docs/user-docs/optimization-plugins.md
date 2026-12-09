@@ -4,7 +4,7 @@ New section for the existing page `caching-plugin-conflicts`, at the top, before
 
 ## Which optimization plugins does DigiConsent handle?
 
-From version 1.2.0, DigiConsent tells WP Rocket, LiteSpeed Cache, Autoptimize, SiteGround Speed Optimizer, W3 Total Cache, Perfmatters and FlyingPress to leave the banner alone, through the filters each of them documents. You have nothing to paste in their exclusion fields.
+From version 1.2.0, DigiConsent tells WP Rocket, LiteSpeed Cache, Autoptimize, SiteGround Speed Optimizer, W3 Total Cache, Perfmatters and FlyingPress to leave the banner alone, through the filters each of them documents. You have nothing to paste in their exclusion fields. The sections further down this page describe the manual exclusions older versions needed. From 1.2.0 DigiConsent sets them itself, and the advice on page caching in those sections still applies.
 
 Three things stay as they are, whatever the plugin does to the rest of the page:
 

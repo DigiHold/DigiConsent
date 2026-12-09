@@ -2,9 +2,9 @@
 
 Read `docs/DESIGN.md` for the look shared with DigiCommerce.
 
-## Built, not released: free 1.2.0 (2026-12-09)
+## Released: free 1.2.0 (2026-12-09)
 
-Committed on `main`, not pushed, not on WordPress.org. Pro is unchanged (1.1.1) and needs no release: the state choice of GPC is in the free plugin and shows when Pro is active.
+On WordPress.org since 2026-12-09 (SVN trunk r3854938, tag r3854940); the zip WordPress.org serves is identical to the `npm run pack` zip. `main` pushed to GitHub. Pro is unchanged (1.1.1) and needs no release: the state choice of GPC is in the free plugin and shows when Pro is active. digihold.me and the demo sites still ran 1.1.1 at the release; the nightly maintenance (`plugin update --all`, 04:30) installs 1.2.0.
 
 - Global Privacy Control and Do Not Sell or Share link (footer option, `[digiconsent_do_not_sell]`, block `digiconsent/do-not-sell`); switch "Sells or shares personal data" per category, Marketing on by default; log answers marked GPC or `do_not_sell`; signal limited to the US states of a list with the location of Pro.
 - `DigiConsent_Optimizers`: exclusions for WP Rocket, LiteSpeed Cache, Autoptimize, SiteGround Speed Optimizer, W3 Total Cache, Perfmatters, FlyingPress; blocked scripts keep their address in `data-digiconsent-src`; they start in page order.
@@ -14,10 +14,11 @@ Committed on `main`, not pushed, not on WordPress.org. Pro is unchanged (1.1.1) 
 - Translations: 33 new strings in French and Spanish. 250 older strings of the two `.po` files were already untranslated before 1.2.0.
 - Documentation for digihold.me in `docs/user-docs/`: one new page, one section for the Consent Mode page, one for the caching page.
 
-### Next, on the owner's go only
+### Documentation on digihold.me (2026-12-09)
 
-1. Push `main`, tag and commit 1.2.0 to WordPress.org SVN (zip from `npm run pack`).
-2. Publish the three texts of `docs/user-docs/` on digihold.me/docs/digiconsent/ once 1.2.0 is out.
+- New page 4588, child of 3993: https://digihold.me/docs/digiconsent/global-privacy-control-and-do-not-sell-or-share-link/ , linked in the General list of the index.
+- New sections in page 4018 (Consent Mode, before "Testing Google Consent Mode") and page 4052 (caching, before "Why Caching Conflicts with Consent Management").
+- Contents before the change, and the files sent, in `/root/backups/2026-12-09-digiconsent-docs-120/` on the server. Sources of the texts in `docs/user-docs/`.
 
 ## Done (2026-12-07)
 
