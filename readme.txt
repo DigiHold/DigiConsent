@@ -8,348 +8,220 @@ Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Cookie consent solution for WordPress. GDPR, CCPA, LGPD & ePrivacy compliant banners with analytics and geolocation support.
+A cookie banner for GDPR and CCPA that holds trackers such as Google Analytics and the Meta Pixel until visitors accept, with a consent log.
 
 == Description ==
 
-= 🍪 COOKIE CONSENT FOR GDPR, CCPA, LGPD & EPRIVACY =
+DigiConsent is a cookie consent plugin for WordPress. It shows a banner that asks each visitor which cookies they accept, and it holds trackers such as Google Analytics and the Meta Pixel back until they've answered.
 
-DigiConsent is a powerful cookie consent plugin that helps you comply with GDPR (EU), CCPA/CPRA (California), LGPD (Brazil), POPIA (South Africa), and other privacy regulations while maintaining a great user experience. Create beautiful, customizable cookie banners with advanced features like script management, detailed analytics, and geolocation targeting.
+You paste the id of each service and DigiConsent adds its script for you, with no code to write. Every answer is kept in a consent log as proof. The plugin is built around the rules of GDPR and the ePrivacy Directive in Europe, CCPA and CPRA in California, LGPD in Brazil and POPIA in South Africa.
 
-= ✅ FREE FEATURES =
+= Everything you need for cookie consent, in the free plugin =
 
-Everything you need for cookie compliance, included in the free version:
+As soon as you activate DigiConsent, the banner is on your site with its default texts, and you get all of this:
 
-* **Beautiful Cookie Banners** - Modern, customizable designs that match your brand
-* **Multiple Banner Positions** - Bottom, top, fullscreen overlay, or custom positioning
-* **Cookie Categories** - Essential, analytics, marketing, and functional categories
-* **Granular Consent** - Let users choose exactly which cookies they accept
-* **Consent Logging** - Track and audit all consent decisions with timestamps
-* **Analytics Dashboard** - View acceptance rates, trends, and statistics
-* **Advanced Color Picker** - RGB/RGBA support with transparency control
-* **Import/Export Settings** - Easily transfer settings between sites
-* **Quick Script Setup** - Built-in templates for Google Analytics, Facebook Pixel, and more
-* **Google Consent Mode v2** - Full support for Google's consent framework
-* **Global Privacy Control**: honors the opt out signal of the browser for the categories that sell or share personal data, as twelve US states require
-* **Do Not Sell or Share Link**: at the bottom of every page, with a shortcode or with a block
-* **Works With Optimization Plugins**: WP Rocket, LiteSpeed Cache, Autoptimize, SiteGround Speed Optimizer, W3 Total Cache, Perfmatters and FlyingPress leave the banner alone
-* **Privacy Policy Links** - Direct links to your privacy policy page
-* **Responsive Design** - Perfect display on all devices and screen sizes
-* **Translation Ready** - Full support for multilingual sites
+* A cookie banner in 4 layouts, with your own texts and colors, and your logo on it.
+* A choice of consent rule between opt in, opt out and notice only.
+* Google Analytics, the Meta Pixel and 6 more services set up by pasting their id, then held back until consent.
+* A cookie settings panel where visitors pick their categories and read the list of cookies.
+* Google Consent Mode v2, plus Global Privacy Control with its Do Not Sell or Share link.
+* A consent log that keeps each answer as proof, and statistics on how visitors answer.
 
-= 🚀 PRO FEATURES =
+= A banner that looks like your site =
 
-Upgrade to [DigiConsent Pro](https://digihold.me/pricing/) for advanced targeting and behavior control:
+Pick a layout for the banner, a bar at the bottom or at the top, a box in the left or right corner, or a full screen window that darkens the page behind it. Write your own heading and message with a link to your privacy policy page, and show or hide each of its buttons.
 
-**🌍 Geolocation Targeting**
-* **Country Targeting** - Show different banners to visitors from specific countries
-* **EU/EEA Automatic** - Target all EU/EEA countries with one click
-* **US State Targeting** - Comply with state-specific laws (CPRA, VCDPA, etc.)
-* **IP Geolocation** - Automatic visitor location detection using MaxMind GeoLite2
-* **Location Rules** - Create custom rules with different settings per region
-* **Fallback Options** - Control what happens when location can't be detected
+The Design tab sets the colors of the banner and of each button, with transparency and a second color for when the pointer is over a button. You also set the corner radius and the shadow, and you choose how the banner appears, with a slide, a fade, a zoom or no animation. The two cookie characters of the default banner can make way for your own logo.
 
-**🎯 Advanced Behavior Controls**
-* **Display Delay** - Show banner after X seconds
-* **Scroll Trigger** - Display banner after user scrolls X% of page
-* **Exit Intent** - Show banner when user attempts to leave
-* **Auto-Hide** - Automatically hide banner after X seconds
-* **Page Lock** - Prevent page interaction until consent is given
-* **Blur Effect** - Blur page content until user makes a choice
-* **ESC Key Close** - Allow users to close banner with ESC key
+While you change a setting, the General and Design tabs show a live preview of the banner, drawn from the same template and the same styles as on your site.
 
-**🎨 Enhanced Design Options**
-* **Hero Media** - Add images or videos to your banner
-* **Video Backgrounds** - Autoplay, loop, and mute controls
-* **Multiple Layouts** - Additional banner layout options
-* **Per-Location Customization** - Different designs for different countries
+= You decide what happens before the visitor answers =
 
-**⚙️ Regional Compliance**
-* **Regional Consent Modes** - Different opt-in/opt-out behavior per location
-* **Regional Google Consent Mode** - Location-specific GCM settings
-* **Global Privacy Control by State**: honor the signal only in the US states whose law requires it
-* **Consent Expiry Per Region** - Different cookie lifetimes by location
-* **Regional Button Visibility** - Show/hide buttons based on location
+DigiConsent has 3 [consent rules](https://digihold.me/docs/digiconsent/consent-modes-explained-opt-in-opt-out-and-notice-only/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) to choose from. Opt in keeps every optional cookie off until the visitor says yes, and it's the rule to pick for visitors in Europe. Opt out loads cookies until the visitor refuses, the approach of the CCPA in California. Notice only informs visitors while cookies load right away.
 
-**📜 Custom Script Management**
-* **Head Scripts** - Add custom JavaScript/tracking codes to the document head
-* **Body Scripts** - Inject scripts right after the opening body tag
-* **Footer Scripts** - Add scripts before the closing body tag
-* **Per-Category Scripts** - Assign custom scripts to specific cookie categories
-* **Consent-Based Loading** - Scripts only execute after user consent
+The answer is remembered for 365 days unless you set another duration, from 1 day to 10 years. When a visitor refuses a category, DigiConsent also deletes the cookies it knows for that category from their browser.
 
-[Learn more about DigiConsent Pro →](https://digihold.me/pricing/)
+= Your trackers set up without code =
 
-= 🎨 Extensive Customization =
+Each cookie category has fields for the services most sites use. Paste an id and DigiConsent adds the script of that service. The script follows your consent rule, which means that with opt in it waits until the visitor accepts its category.
 
-Every aspect of the cookie banner can be customized:
+The Analytics category takes Google Tag Manager, Google Analytics 4 and Hotjar. Marketing takes the Meta Pixel (Facebook Pixel), the TikTok Pixel and the LinkedIn Insight Tag, and Functional takes the Intercom and Zendesk chats. Google Maps and reCAPTCHA v3 sit in the Necessary category, for sites that can't work without them, and they always load.
 
-* **Colors & Transparency** - Advanced color picker with RGBA support
-* **Typography** - Customize fonts, sizes, and styles
-* **Button Styling** - Full control over button appearance
-* **Animations** - Choose from slide, fade, zoom, or no animation
-* **Custom Content** - Write your own banner text and privacy policy links
-* **Logo Integration** - Add your brand logo to the banner
+= A cookie settings panel visitors can reopen =
 
-= 📊 Analytics & Reporting =
+The Let Me Choose button opens a panel with your 4 categories. Necessary is always on, and Analytics, Marketing and Functional each have a switch, with a name and a description you can rewrite. Under each category, visitors read the list of its cookies, each with its name, who sets it, what it's for and how long it lasts. DigiConsent fills in that list for the services you set up.
 
-Track consent performance with detailed analytics:
+The shortcode `[digiconsent_cookie_list]` shows the same list on your privacy policy page. Any link to `#digiconsent-settings`, in your footer for example, reopens the panel, where visitors can change or withdraw their consent at any time.
 
-* **Consent Statistics** - View total accepts, rejects, and acceptance rates
-* **Trend Charts** - Visualize consent data over time
-* **Category Analytics** - See which cookie categories users accept most
-* **Geographic Distribution** - View consents by country (requires Pro)
-* **Device Analytics** - Track consents by device type
-* **Consent Logs** - Detailed audit trail of all consent decisions
-* **Export Data** - Download consent logs for compliance reporting
+= Google Consent Mode v2 =
 
-= 🔧 Developer-Friendly =
+Turn on [Google Consent Mode v2](https://digihold.me/docs/digiconsent/google-consent-mode-setup-complete-gcm-v2-integration-guide/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) and DigiConsent tells Google Analytics and Google Ads what each visitor chose, through the signals `ad_storage`, `ad_user_data`, `ad_personalization` and `analytics_storage`. You choose the state Google gets before the visitor answers, denied or granted, and Google tags learn the choice before they run. Two more options, `url_passthrough` and `ads_data_redaction`, cover visitors who refuse advertising cookies.
 
-Built with developers in mind:
+= Global Privacy Control and Do Not Sell or Share =
 
-* **Clean Code** - Well-structured, documented codebase
-* **Hooks & Filters** - Extensive customization options
-* **REST API Ready** - Modern WordPress development practices
-* **No jQuery** - Vanilla JavaScript for better performance
-* **Template Override** - Override templates in your theme
+[Global Privacy Control](https://digihold.me/docs/digiconsent/global-privacy-control-and-do-not-sell-or-share-link/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) is a browser setting that tells websites not to sell or share personal data, and California and other US states require sites to honor it. When a browser sends the signal, DigiConsent keeps off the categories you marked as selling or sharing personal data, and Marketing is marked from the start. The settings panel tells the visitor the signal was honored, and the consent log marks the answer GPC.
 
-= 🚀 Performance Optimized =
+A Do Not Sell or Share link can sit at the bottom of every page, or anywhere you place it with the shortcode `[digiconsent_do_not_sell]` or with its block. It opens the settings panel with those categories already off.
 
-DigiConsent is built for speed:
+= Proof of consent, and statistics =
 
-* **Lightweight** - Minimal footprint on page load
-* **Conditional Loading** - Scripts load only when needed
-* **Optimized Assets** - Minified CSS and JavaScript
-* **No External Dependencies** - Everything self-contained
-* **Cache Compatible** - Works with all major caching plugins
+Every answer goes into the consent log with its date, the choice made, the categories accepted and the version of your policy. You decide how long the log is kept, from 30 days to 10 years, and whether the IP address of each visitor is shortened before it's stored. You can also turn the log off.
 
-= 🤝 Privacy First =
+The Statistics screen shows how many visitors saw the banner and how many accepted or rejected, with 4 charts that include the answers day by day and the devices used. Pick a period from the last 7 days to the last 12 months, or your own dates, and download the figures as a CSV file.
 
-We take privacy seriously:
+= Works with cache and optimization plugins =
 
-* **No Data Collection** - DigiConsent doesn't send data to external servers
-* **Local Storage** - All consent data stored on your server
-* **Open Source** - Transparent, auditable code
-* **Regular Updates** - Stay compliant with changing regulations
-* **Privacy Law Compliant** - Built for GDPR, CCPA, LGPD, ePrivacy and other regulations
+Consent is recorded on pages served by a cache plugin or a CDN. WP Rocket, LiteSpeed Cache, Autoptimize, SiteGround Speed Optimizer, W3 Total Cache, Perfmatters and FlyingPress [leave the banner alone](https://digihold.me/docs/digiconsent/caching-plugin-conflicts/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi), along with its script and the Consent Mode defaults, and you have nothing to paste in their settings.
+
+= Fast, and nothing leaves your site =
+
+On your pages, DigiConsent loads one script of 20 KB and one stylesheet of 18 KB, with no jQuery. The plugin itself calls no outside service, and the consent log and the statistics stay in the database of your site.
+
+The texts of the banner and of the settings panel come in English, French and Spanish, and Polylang and WPML can translate the texts you write yourself. Import and export moves every setting to another site as one JSON file, and an option deletes all the data when you delete the plugin.
+
+= DigiConsent Pro, for sites with visitors from several countries =
+
+DigiConsent Pro adds the tools below to the same settings screen. It's included in [DigiBundle](https://digihold.me/pricing/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) with every other Digi Pro plugin, and it updates from your WordPress dashboard like any other plugin.
+
+= Pro: a different banner for each country or US state =
+
+Privacy laws change from one place to the next, so DigiConsent Pro reads the country of each visitor and shows the banner that fits. You can show the banner only to visitors from the European Union, from the countries you list or from the US states you list, or give each place [its own banner](https://digihold.me/docs/digiconsent/creating-and-managing-location-based-rules/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi). A shop could ask visitors from the European Union to opt in, and show visitors from California an opt out banner with a Do Not Sell button.
+
+Each rule can change the consent rule, the layout, the texts, the buttons, the privacy policy page and the Google Consent Mode state. The location is read on your own server from the GeoLite2 database, and no visitor data leaves your site. The Statistics screen gains a chart of the 10 countries your visitors answer from most, and Global Privacy Control can be limited to the US states whose law requires it.
+
+= Pro: your own scripts in each category =
+
+The free plugin sets up the services listed above from their id. With Pro you paste [any script](https://digihold.me/docs/digiconsent/script-management-guide-adding-custom-scripts-to-categories/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) in the head, the body or the footer of a category, for example Matomo or the Pinterest tag, and DigiConsent holds it back until the visitor accepts that category.
+
+You can then list the cookies those scripts set, with their name, who sets them, what they're for and how long they last. Visitors see them in the settings panel and in the cookie list of your privacy policy page.
+
+= Pro: videos and maps that wait for consent =
+
+An embedded YouTube or Vimeo video, or a Google Map, can set cookies as soon as the page loads. DigiConsent Pro [puts a placeholder in its place](https://digihold.me/docs/digiconsent/iframe-blocker-setup-blocking-third-party-embeds-until-consent/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi), with an Accept and load button, until the visitor has accepted its cookies. YouTube, Vimeo and Google Maps each have their own switch.
+
+= Pro: choose when the banner shows and how it closes =
+
+Show the banner [after a delay or once the visitor has scrolled](https://digihold.me/docs/digiconsent/display-delay-and-triggers-for-optimal-user-experience/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) a share of the page, so it doesn't cover the first thing they came to read. It can close with the Escape key or with a click outside, and go away on its own after a few seconds or when the pointer leaves the page.
+
+For a strict setup, block the page or blur it until the visitor answers. You can also hide the banner from logged in administrators while they work on the site.
+
+= Pro: a button to change the answer at any time =
+
+A [small round button](https://digihold.me/docs/digiconsent/floating-manage-button-persistent-cookie-preference-access/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) stays in the corner of the page you choose and reopens the cookie settings panel, with your own image if you want. You can also ask every visitor again after the number of months you set.
+
+= Pro: a picture or a video on the banner =
+
+[An image or a video](https://digihold.me/docs/digiconsent/hero-media-configuration-adding-images-and-videos-to-consent-banners/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) can sit on top of the banner, above your message. Videos start muted and can play in a loop, with a button that lets visitors turn the sound on.
+
+= Pro: ask again when your policy changes =
+
+Give your privacy policy a version number in DigiConsent Pro. When you change it, every visitor is asked again, and the banner can tell those who already answered what changed. The consent log keeps the version each visitor agreed to.
 
 == Installation ==
 
-= Quick Start Guide =
+1. In Plugins > Add New, search for "DigiConsent", then install and activate it. You can also upload the plugin folder to `/wp-content/plugins/digiconsent`.
+2. In DigiConsent > Settings > General, write your message and choose what happens before the visitor answers. Pick Opt in if you have visitors in Europe.
+3. Choose your privacy policy page in the same tab, and the banner links to it.
+4. In the Analytics, Marketing and Functional tabs, paste the ids of the services your site uses, and remove their old code from your theme or from other plugins.
+5. Open your site in a private window to see the banner, answer it, then look at the consent log.
 
-1. **Upload & Activate**
-   * Visit Plugins > Add New
-   * Search for "DigiConsent"
-   * Click "Install Now" and then "Activate"
-   * Or upload the plugin files manually to `/wp-content/plugins/digiconsent`
-
-2. **Configure Your Banner**
-   * Go to DigiConsent > Settings in your WordPress admin
-   * Customize the banner design and content
-   * Add your tracking scripts to cookie categories
-
-3. **Test & Launch**
-   * Preview your cookie banner on the frontend
-   * Test acceptance and rejection flows
-   * Monitor analytics in the dashboard
-
-= System Requirements =
-
-* WordPress 5.8 or higher
-* PHP 7.4 or higher
-* Modern browser (Chrome, Firefox, Safari, Edge)
-
-= Source Code =
-
-This plugin uses compiled/minified JavaScript and CSS files for optimal performance. The source code for all compiled assets is included in the plugin's `resources` directory:
-
-* **JavaScript Source Files:**
-  - `resources/js/admin/admin.js` - Compiled to `assets/js/admin.js`
-  - `resources/js/front/front.js` - Compiled to `assets/js/front.js`
-  - `resources/js/admin/review-notice.js` - Compiled to `assets/js/review-notice.js`
-  - `resources/js/vendor/chart.js` - Compiled to `assets/js/chart.min.js` (Chart.js library v4.5.1)
-  - `resources/js/vendor/coloris.js` - Compiled to `assets/js/coloris.min.js` (Coloris color picker library)
-
-* **CSS Source Files:**
-  - `resources/css/admin/admin.css` - Compiled to `assets/css/admin.css`
-  - `resources/css/front/front.css` - Compiled to `assets/css/front.css`
-  - `resources/css/admin/review-notice.css` - Compiled to `assets/css/review-notice.css`
-  - `resources/css/vendor/coloris.css` - Compiled to `assets/css/coloris.min.css` (Coloris styles)
-
-**Third-Party Libraries:**
-- Chart.js (v4.5.1) - MIT License - https://github.com/chartjs/Chart.js
-- Coloris - MIT License - https://github.com/mdbassit/Coloris
-- Inter typeface, in `assets/fonts/` for the admin screens - SIL Open Font License 1.1 - https://github.com/rsms/inter
-
-**Build Instructions:**
-The plugin uses npm for dependency management and build processes. To rebuild the assets from source:
-
-1. Install Node.js and npm
-2. Run `npm install` in the plugin directory
-3. Run `npm run build` to compile all assets
-4. Individual assets can be built with `npm run build:css-admin`, `npm run build:js-front`, etc.
-
-See `package.json` for all available build commands.
-
-== External Services ==
-
-**IMPORTANT:** DigiConsent itself does not connect to any external services. However, it provides optional integration templates that allow users to add third-party tracking and analytics scripts to their cookie categories. These scripts are only loaded when users provide the necessary IDs/keys and when visitors consent to the respective cookie category.
-
-When you configure these optional integrations, the following external services may be contacted:
-
-= Analytics Services (Optional) =
-
-**Google Analytics 4**
-* **Purpose:** Web analytics and tracking
-* **Data Sent:** User behavior, page views, events (configured by site owner)
-* **When:** Only when visitor consents to analytics cookies AND site owner has configured a GA4 Measurement ID
-* **Service URL:** https://www.googletagmanager.com/gtag/js
-* **Privacy Policy:** https://policies.google.com/privacy
-* **Terms of Service:** https://marketingplatform.google.com/about/analytics/terms/us/
-
-**Google Tag Manager**
-* **Purpose:** Tag and script management
-* **Data Sent:** Varies based on configured tags
-* **When:** Only when visitor consents to analytics cookies AND site owner has configured a GTM Container ID
-* **Service URL:** https://www.googletagmanager.com/gtm.js
-* **Privacy Policy:** https://policies.google.com/privacy
-* **Terms of Service:** https://marketingplatform.google.com/about/analytics/terms/us/
-
-**Hotjar**
-* **Purpose:** Behavior analytics and user feedback
-* **Data Sent:** User interactions, heatmaps, session recordings
-* **When:** Only when visitor consents to analytics cookies AND site owner has configured a Hotjar Site ID
-* **Service URL:** https://static.hotjar.com
-* **Privacy Policy:** https://www.hotjar.com/legal/policies/privacy/
-* **Terms of Service:** https://www.hotjar.com/legal/policies/terms-of-service/
-
-= Marketing Services (Optional) =
-
-**Facebook Pixel**
-* **Purpose:** Ad tracking and conversion measurement
-* **Data Sent:** Page views, events, user behavior
-* **When:** Only when visitor consents to marketing cookies AND site owner has configured a Facebook Pixel ID
-* **Service URL:** https://connect.facebook.net and https://www.facebook.com/tr
-* **Privacy Policy:** https://www.facebook.com/privacy/policy/
-* **Terms of Service:** https://www.facebook.com/legal/terms
-
-**LinkedIn Insight Tag**
-* **Purpose:** LinkedIn ad tracking and analytics
-* **Data Sent:** Page views, conversions, demographic data
-* **When:** Only when visitor consents to marketing cookies AND site owner has configured a LinkedIn Partner ID
-* **Service URL:** https://snap.licdn.com and https://px.ads.linkedin.com
-* **Privacy Policy:** https://www.linkedin.com/legal/privacy-policy
-* **Terms of Service:** https://www.linkedin.com/legal/user-agreement
-
-**TikTok Pixel**
-* **Purpose:** TikTok ad tracking and analytics
-* **Data Sent:** Page views, events, conversions
-* **When:** Only when visitor consents to marketing cookies AND site owner has configured a TikTok Pixel ID
-* **Service URL:** https://analytics.tiktok.com
-* **Privacy Policy:** https://www.tiktok.com/legal/privacy-policy
-* **Terms of Service:** https://www.tiktok.com/legal/terms-of-use
-
-= Functional Services (Optional) =
-
-**Google Maps**
-* **Purpose:** Interactive maps display
-* **Data Sent:** Location requests, map interactions
-* **When:** Only when visitor consents to functional cookies AND site owner has configured a Google Maps API Key
-* **Service URL:** https://maps.googleapis.com
-* **Privacy Policy:** https://policies.google.com/privacy
-* **Terms of Service:** https://cloud.google.com/maps-platform/terms
-
-**Google reCAPTCHA**
-* **Purpose:** Spam and bot prevention
-* **Data Sent:** User interaction data, browser information
-* **When:** Only when visitor consents to functional cookies AND site owner has configured a reCAPTCHA Site Key
-* **Service URL:** https://www.google.com/recaptcha/api.js
-* **Privacy Policy:** https://policies.google.com/privacy
-* **Terms of Service:** https://policies.google.com/terms
-
-**Intercom**
-* **Purpose:** Customer messaging and support
-* **Data Sent:** User information, messages, behavior data
-* **When:** Only when visitor consents to functional cookies AND site owner has configured an Intercom App ID
-* **Service URL:** https://widget.intercom.io and https://api-iam.intercom.io
-* **Privacy Policy:** https://www.intercom.com/legal/privacy
-* **Terms of Service:** https://www.intercom.com/legal/terms-and-policies
-
-**Zendesk Chat**
-* **Purpose:** Customer support chat
-* **Data Sent:** Chat messages, user information
-* **When:** Only when visitor consents to functional cookies AND site owner has configured a Zendesk Key
-* **Service URL:** https://static.zdassets.com
-* **Privacy Policy:** https://www.zendesk.com/company/agreements-and-terms/privacy-notice/
-* **Terms of Service:** https://www.zendesk.com/company/agreements-and-terms/master-subscription-agreement/
-
-**Note:** All of these integrations are completely optional. DigiConsent does not send any data to these services unless you explicitly configure the integration AND visitors provide consent. You are responsible for ensuring compliance with the terms of service and privacy policies of any third-party services you choose to integrate.
+DigiConsent needs WordPress 5.8 and PHP 7.4 or higher. The [quick start guide](https://digihold.me/docs/digiconsent/digiconsent-quick-start-guide/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) walks through each step.
 
 == Frequently Asked Questions ==
 
-= Is DigiConsent compliant with GDPR, CCPA, and other privacy laws? =
+= Is DigiConsent free? =
 
-Yes! DigiConsent follows best practices for GDPR (EU), CCPA/CPRA (California), LGPD (Brazil), ePrivacy Directive, and other privacy regulations including granular consent, consent logging, and proper cookie categorization. However, you should consult with a legal professional to ensure your complete setup meets all requirements.
+Yes, everything described above the Pro sections is in the free plugin, on as many sites as you want. [DigiConsent Pro](https://digihold.me/pricing/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) adds the Pro features and comes with DigiBundle.
 
-= What's the difference between Free and Pro? =
+= Does DigiConsent make my site GDPR compliant? =
 
-The free version includes everything you need for basic cookie compliance: cookie consent banners, quick script setup templates (Google Analytics, Facebook Pixel, etc.), consent logging, and analytics. DigiConsent Pro adds custom script management (add any JavaScript to head, body, or footer), advanced geolocation targeting, behavior controls (display delays, scroll triggers, exit intent), and regional compliance features for businesses operating in multiple countries or US states.
+DigiConsent gives you what a consent setup needs, such as consent before optional cookies, a reject button, a way to withdraw consent and a record of each answer. Compliance also depends on your privacy policy and on the scripts your site loads outside the plugin, which is why a legal professional should check your setup.
 
-= Does DigiConsent work with caching plugins? =
+= Does it block cookies before consent? =
 
-Yes, DigiConsent is compatible with all major caching plugins (WP Rocket, W3 Total Cache, WP Super Cache, etc.). The banner is rendered client-side to ensure it always displays correctly regardless of caching.
+With the opt in rule, the services you set up in DigiConsent stay off until the visitor accepts their category. A script added by your theme or by another plugin is outside its reach until you move it into DigiConsent, with the service fields or with the custom scripts of DigiConsent Pro.
 
-= Can I customize the banner appearance? =
+= Which services can I set up without code? =
 
-Absolutely! DigiConsent offers extensive customization options including colors (with transparency), animations, positioning, and custom content. You can match it perfectly to your brand. Pro version adds hero media (images/videos).
+Google Tag Manager, Google Analytics 4, Hotjar, the Meta Pixel, the TikTok Pixel, the LinkedIn Insight Tag, Intercom and Zendesk chat follow the answer of the visitor. Google Maps and reCAPTCHA v3 are in the Necessary category and always load.
 
-= Does it block tracking scripts automatically? =
+= Does DigiConsent support Google Consent Mode v2? =
 
-Yes, when you add scripts to cookie categories, DigiConsent will automatically block them until the user provides consent for that category. This works with opt-in, opt-out, and notice-only consent modes.
+Yes, turn it on in the General tab and choose the state Google gets before the visitor answers. DigiConsent then sends each choice to your Google tags before they run.
 
-= Can I use DigiConsent on multiple websites? =
+= What does Global Privacy Control do? =
 
-Yes, you can use DigiConsent (both free and Pro versions) on as many websites as you want. Use the import/export feature to easily transfer settings between sites.
+Some browsers and extensions send this signal for visitors who don't want their data sold or shared. DigiConsent honors it from the start by keeping the Marketing category off for them, and you can mark other categories the same way.
 
-= How does geolocation work? (Pro Feature) =
+= How do visitors change their choice later? =
 
-With DigiConsent Pro, you can detect visitor location using MaxMind GeoLite2 database and show different banners to visitors from specific countries or US states. This is useful for showing opt-in banners to EU visitors while showing notice-only banners to other regions. You can create location rules with completely different settings per region.
+Add a link to `#digiconsent-settings` in your footer or on your privacy policy page, and it reopens the cookie settings panel. DigiConsent Pro adds a round button that stays on the page.
 
-= Are consent records stored? =
+= Does it work with cache plugins? =
 
-Yes, DigiConsent logs all consent decisions with timestamps, IP addresses (optional), user agents, and consent choices. These logs can be viewed in the dashboard and exported for compliance audits. You can configure log retention period (minimum 30 days).
+Yes, consent is recorded on cached pages, and the 7 optimization plugins named above need no setting. The [caching guide](https://digihold.me/docs/digiconsent/caching-plugin-conflicts/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) covers other setups.
 
-= Does DigiConsent slow down my website? =
+= Where is consent stored? =
 
-No. DigiConsent is built with performance in mind. The plugin uses minimal resources, loads assets only when needed, and works seamlessly with page caching. Pro version uses intelligent caching for geolocation lookups.
+The choice of each visitor is kept in a cookie in their browser, and each answer is written to the consent log in the database of your site. Nothing is sent to DigiHold or to another service.
 
-= Can I export my settings? =
+= Can I translate the banner? =
 
-Yes, DigiConsent includes import/export functionality so you can easily transfer settings between websites or create backups of your configuration.
+The default texts come in English, French and Spanish and follow the language of the site. With Polylang or WPML you can translate the texts you write, and the privacy policy link goes to the page in the language of the visitor.
 
-= Does it support Google Consent Mode v2? =
+= Does it slow down my site? =
 
-Yes! DigiConsent fully supports Google Consent Mode v2, including regional settings (Pro feature). This ensures proper integration with Google Analytics, Google Ads, and other Google services.
+The banner needs one script of 20 KB and one stylesheet of 18 KB, with no jQuery and no request to an outside server.
 
-= Can I translate the banner to different languages? =
+= Can developers change the banner? =
 
-Yes, DigiConsent is fully translation-ready and works with WPML, Polylang, and other translation plugins. All banner text can be customized in the settings.
+A theme can override the banner and the settings panel from a `digiconsent` folder, and the plugin has filters such as `digiconsent_should_show_banner` and `digiconsent_frontend_settings`. The source code is on [GitHub](https://github.com/DigiHold/DigiConsent).
+
+== External services ==
+
+DigiConsent itself connects to no outside service. It adds the script of a service below only once you paste the id or the key of that service in its settings. From then on, the browser of your visitors loads that script from the service and sends it data.
+
+The services of the Analytics, Marketing and Functional tabs follow the consent rule you chose in the General tab. With opt in they load only after the visitor accepts their category, with opt out they load until the visitor refuses, and with notice only they load right away. Google Maps and Google reCAPTCHA are in the Necessary tab and load on every page, whatever the visitor answers.
+
+**Google Tag Manager**, which runs the tags of your Tag Manager account, loads from www.googletagmanager.com once you save a container ID in the Analytics tab. The data it sends depends on the tags of your container. See its [terms](https://marketingplatform.google.com/about/analytics/tag-manager/use-policy/) and [privacy policy](https://policies.google.com/privacy).
+
+**Google Analytics 4**, which measures visits, loads from www.googletagmanager.com once you save a measurement ID in the Analytics tab. It sends page views and events to Google, with the IP address and the browser details of the visitor. See its [terms](https://marketingplatform.google.com/about/analytics/terms/us/) and [privacy policy](https://policies.google.com/privacy).
+
+**Hotjar**, which records how visitors use your pages, loads from static.hotjar.com once you save a site ID in the Analytics tab. It sends what the visitor does on the page, such as clicks and scrolls, to Hotjar. See its [terms](https://www.hotjar.com/legal/policies/terms-of-service/) and [privacy policy](https://www.hotjar.com/legal/policies/privacy/).
+
+**Meta Pixel** (Facebook Pixel), which measures the results of your ads, loads from connect.facebook.net once you save a pixel ID in the Marketing tab. It sends page views and events to www.facebook.com. See its [terms](https://www.facebook.com/legal/terms) and [privacy policy](https://www.facebook.com/privacy/policy/).
+
+**TikTok Pixel**, which measures the results of your TikTok ads, loads from analytics.tiktok.com once you save a pixel ID in the Marketing tab. It sends page views and events to TikTok. See its [terms](https://www.tiktok.com/legal/terms-of-use) and [privacy policy](https://www.tiktok.com/legal/privacy-policy).
+
+**LinkedIn Insight Tag**, which measures the results of your LinkedIn ads, loads from snap.licdn.com once you save a partner ID in the Marketing tab. It sends page views and conversions to px.ads.linkedin.com. See its [terms](https://www.linkedin.com/legal/user-agreement) and [privacy policy](https://www.linkedin.com/legal/privacy-policy).
+
+**Intercom** loads its chat from widget.intercom.io once you save an app ID in the Functional tab. It sends the messages and the browsing data of the visitor to api-iam.intercom.io. See its [terms](https://www.intercom.com/legal/terms-and-policies) and [privacy policy](https://www.intercom.com/legal/privacy).
+
+**Zendesk** loads its chat from static.zdassets.com once you save a key in the Functional tab. It sends the messages and the details of the visitor to Zendesk. See its [terms](https://www.zendesk.com/company/agreements-and-terms/zendesk-customer-agreement/) and [privacy policy](https://www.zendesk.com/company/agreements-and-terms/privacy-notice/).
+
+**Google Maps**, which draws the maps of your pages, loads from maps.googleapis.com on every page once you save an API key in the Necessary tab. It sends the IP address and the browser details of the visitor to Google. See its [terms](https://cloud.google.com/maps-platform/terms) and [privacy policy](https://policies.google.com/privacy).
+
+**Google reCAPTCHA** (version 3), which protects your forms from bots, loads from www.google.com on every page once you save a site key in the Necessary tab. It sends what the visitor does on the page, with their browser details, to Google. See its [terms](https://policies.google.com/terms) and [privacy policy](https://policies.google.com/privacy).
+
+You're responsible for following the terms of each service you set up.
+
+== Source code ==
+
+The JavaScript and CSS files of the `assets` folder are built from the sources of the `resources` folder, which ships with the plugin and is on [GitHub](https://github.com/DigiHold/DigiConsent). `package.json` lists the command that builds each file, and `npm install` then `npm run build` builds them all.
+
+The statistics charts use Chart.js 4.5.1 (MIT License, https://github.com/chartjs/Chart.js) and the color fields use Coloris (MIT License, https://github.com/mdbassit/Coloris). The admin screens use the Inter typeface, shipped in `assets/fonts/` under the SIL Open Font License 1.1 (https://github.com/rsms/inter).
 
 == Screenshots ==
 
-1. **Dashboard** - View consent statistics and analytics at a glance
-2. **Settings** - Customize banner layout, behavior, texts and other settings
-3. **Design** - Customize design, colors, logo and animation
-4. **Necessary** - Configure essential cookies required for basic site functionality
-5. **Analytics** - Set up analytics tracking scripts like Google Analytics and Hotjar
-6. **Marketing** - Configure advertising pixels like Facebook, TikTok and LinkedIn
-7. **Functional** - Add functional scripts like live chat and interactive features
-8. **Import/Export** - Backup and transfer your settings between sites
-9. **Consent Logs** - View detailed audit trail of all visitor consent decisions
-10. **Analytics Dashboard** - Track acceptance rates, trends, and statistics over time
-11. **Script Management** - Configure custom tracking scripts for each cookie category (Pro)
-12. **Behavior Settings** - Control display delays, scroll triggers and exit intent (Pro)
-13. **Geolocation Settings** - Target specific countries or regions (Pro)
+1. The cookie banner on a shop, with its 3 buttons.
+2. The cookie settings panel, where each category lists its cookies.
+3. The General tab, with a live preview of the banner above the settings.
+4. The Design tab, with the colors of the banner and of each button.
+5. A cookie category, where pasting an id sets up Google Analytics or Hotjar.
+6. Statistics on how visitors answer the banner, day by day.
+7. The consent log, with each answer kept as proof.
+8. DigiConsent Pro, the Behavior tab that sets when the banner shows and how it closes.
+9. DigiConsent Pro, the Advanced tab with one banner per place.
 
 == Changelog ==
 
@@ -425,17 +297,3 @@ Yes, DigiConsent is fully translation-ready and works with WPML, Polylang, and o
 
 = 1.0.0 =
 First release
-
-== Upgrade to Pro ==
-
-Get DigiConsent Pro for advanced features:
-
-* 📜 Custom script management (head, body, footer injection)
-* 🌍 Geolocation targeting (countries, EU, US states)
-* 🎯 Advanced behavior controls (delays, scroll triggers, exit intent)
-* 📍 Location-based rules with regional settings
-* 🎨 Hero media support (images and videos)
-* ⚙️ Regional compliance features
-* 🔄 Priority support and updates
-
-[Upgrade to DigiConsent Pro →](https://digihold.me/pricing/)

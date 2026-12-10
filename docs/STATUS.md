@@ -2,6 +2,16 @@
 
 Read `docs/DESIGN.md` for the look shared with DigiCommerce.
 
+## WordPress.org listing redone (2026-12-10)
+
+Published on his yes, with no new version: SVN r3860196 sends the rewritten `readme.txt` to `trunk` and `tags/1.2.0`, and 9 screenshots of the new design to `/assets` (the 13 old ones, from 2026-01-02 and 850 px wide, are deleted). A copy with `preview.html` is in `~/Downloads/digiconsent-wporg/`.
+
+- Readme: claims the code doesn't back are gone (custom positioning, typography settings, REST API, export of the consent log, "Exit intent shows the banner", extra Pro layouts, EU/EEA, banner drawn in the browser). External services now says Google Maps and reCAPTCHA sit in Necessary and always load (it said they waited for functional consent). One section per Pro function, with the 4 that were missing: button that stays on the page, embedded videos and maps, policy versions, declared cookies. "Twelve US states" became "California and other US states", because sources give 10 or 12.
+- Screenshots: 9 files of 1920 x 1200 on the demo shop Lumen Prints (7 free, 2 Pro). Scripts and steps to redo them: `docs/tools/wporg-listing/`.
+- WordPress.org cuts the description after 2,500 words, extra sections included. It holds 2,398.
+- Waiting for his decision: the "Accept and load" button of a video or map placeholder (Pro) saves an accept of every category, not only the one of that content (`unblockIframe` in `resources/js/front/front.js`). The French and Spanish files translate what visitors read, and 247 admin strings are still in English.
+- DigiConsent Pro, in its repository and in no release yet: the text under "Wait for consent before loading them" said functional cookies for everything, while videos wait for marketing cookies.
+
 ## Released: free 1.2.0 (2026-12-09)
 
 On WordPress.org since 2026-12-09 (SVN trunk r3854938, tag r3854940); the zip WordPress.org serves is identical to the `npm run pack` zip. `main` pushed to GitHub. Pro is unchanged (1.1.1) and needs no release: the state choice of GPC is in the free plugin and shows when Pro is active. digihold.me and the demo sites still ran 1.1.1 at the release; the nightly maintenance (`plugin update --all`, 04:30) installs 1.2.0.
