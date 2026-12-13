@@ -64,6 +64,21 @@ $ui::select(
 	)
 );
 
+if ( ! defined( 'DIGICONSENT_PRO_VERSION' ) ) :
+	?>
+	<div class="digiconsent-form-row digiconsent-locked">
+		<div class="digiconsent-row-label">
+			<span class="digiconsent-row-title"><?php esc_html_e( 'Banner by country', 'digiconsent' ); ?> <span class="digiconsent-pro-tag">Pro</span></span>
+			<p class="description"><?php esc_html_e( 'Show a different banner to visitors from each country or US state.', 'digiconsent' ); ?></p>
+		</div>
+		<div class="digiconsent-field-wrap">
+			<label class="digiconsent-toggle-switch"><input type="checkbox" disabled aria-label="<?php esc_attr_e( 'Banner by country', 'digiconsent' ); ?>"><span class="digiconsent-toggle-slider"></span></label>
+			<p class="description"><a href="https://digihold.me/pricing/?utm_source=digiconsent&amp;utm_medium=locked-setting" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Available in DigiBundle', 'digiconsent' ); ?></a></p>
+		</div>
+	</div>
+	<?php
+endif;
+
 $ui::text(
 	array(
 		'key'        => 'pre_heading_text',

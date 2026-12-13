@@ -48,16 +48,14 @@ $is_category = in_array( $active_tab, DigiConsent_Admin::CATEGORIES, true );
 				</ul>
 			<?php endforeach; ?>
 
-			<?php if ( ! defined( 'DIGICONSENT_PRO_VERSION' ) ) : ?>
-				<p class="digiconsent-settings-pro">
-					<?php
-					printf(
-						/* translators: %s: link to DigiConsent Pro */
-						esc_html__( '%s adds your own scripts per category, rules by country and state, display triggers and the consent button that stays on the page.', 'digiconsent' ),
-						'<a href="https://digihold.me/pricing/" target="_blank" rel="noopener noreferrer">DigiConsent Pro</a>'
-					);
-					?>
-				</p>
+			<?php if ( ! defined( 'DIGICONSENT_PRO_VERSION' ) && ! get_user_meta( get_current_user_id(), 'digiconsent_hide_upgrade', true ) ) : ?>
+				<aside class="digiconsent-upgrade" aria-label="<?php esc_attr_e( 'DigiConsent Pro', 'digiconsent' ); ?>">
+					<p class="digiconsent-upgrade-title"><?php esc_html_e( 'DigiConsent Pro', 'digiconsent' ); ?></p>
+					<p><?php esc_html_e( 'For sites with visitors from several countries.', 'digiconsent' ); ?></p>
+					<p class="digiconsent-upgrade-price"><?php esc_html_e( 'In DigiBundle with 8 other Pro plugins, from $129 a year, with a full refund within 30 days.', 'digiconsent' ); ?></p>
+					<a class="digiconsent-button" href="https://digihold.me/pricing/?utm_source=digiconsent&amp;utm_medium=settings" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See DigiBundle', 'digiconsent' ); ?></a>
+					<a class="digiconsent-upgrade-hide" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=digiconsent_hide_upgrade' ), 'digiconsent_hide_upgrade' ) ); ?>"><?php esc_html_e( 'Hide this box', 'digiconsent' ); ?></a>
+				</aside>
 			<?php endif; ?>
 		</nav>
 

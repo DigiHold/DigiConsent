@@ -58,6 +58,7 @@ class DigiConsent_Admin {
 		add_action( 'wp_ajax_digiconsent_import_settings', array( $this, 'ajax_import_settings' ) );
 		add_action( 'admin_post_digiconsent_save_category_settings', array( $this, 'save_category_settings' ) );
 		add_action( 'admin_post_digiconsent_banner_preview', array( $this, 'banner_preview' ) );
+		add_action( 'admin_post_digiconsent_hide_upgrade', array( $this, 'hide_upgrade' ) );
 		add_filter( 'admin_footer_text', array( $this, 'footer_text' ) );
 	}
 
@@ -494,6 +495,19 @@ class DigiConsent_Admin {
 	 * Page of the banner preview: the stored settings, or the values of the form before a save,
 	 * cleaned as a save would clean them. Nothing is stored.
 	 */
+	/**
+	 * Hides the DigiConsent Pro box of the settings screen for this user, for good.
+	 */
+	public function hide_upgrade() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to change these settings.', 'digiconsent' ), 403 );
+		}
+		check_admin_referer( 'digiconsent_hide_upgrade' );
+		update_user_meta( get_current_user_id(), 'digiconsent_hide_upgrade', 1 );
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=digiconsent-settings' ) );
+		exit;
+	}
+
 	public function banner_preview() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You are not allowed to see this page.', 'digiconsent' ), '', array( 'response' => 403 ) );
