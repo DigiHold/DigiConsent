@@ -1022,6 +1022,111 @@
     margin: 0 0 16px;
 }
 
+/* Email offer: the full card after the first save, a small one after a first "No thanks". */
+
+.digiconsent-optin {
+    padding: 24px var(--da-pad);
+
+    h2 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 650;
+    }
+
+    > .description {
+        max-width: 700px;
+    }
+
+    .digiconsent-optin-status:not(:empty) {
+        margin: 14px 0 0;
+        padding: 10px 14px;
+        background: var(--da-accent-soft);
+        border: 1px solid var(--da-accent-line);
+        border-radius: var(--da-radius);
+        color: var(--da-ink);
+        font-size: 13.5px;
+
+        &.is-error {
+            background: var(--da-alert-soft);
+            border-color: var(--da-alert-line);
+        }
+    }
+
+    .digiconsent-optin-status {
+        margin: 0;
+    }
+
+    .digiconsent-optin-privacy {
+        margin: 16px 0 0;
+        color: var(--da-muted);
+        font-size: 12.5px;
+        line-height: 1.5;
+
+        a {
+            color: var(--da-muted);
+            text-underline-offset: 3px;
+        }
+    }
+}
+
+.digiconsent-optin-form {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    margin: 18px 0 0;
+}
+
+.digiconsent-admin-wrap .digiconsent-optin-form input[type="email"] {
+    max-width: 340px;
+}
+
+.digiconsent-optin-consent {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--da-ink);
+    font-size: 13.5px;
+
+    input[type="checkbox"] {
+        margin: 0;
+    }
+}
+
+.digiconsent-optin-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.digiconsent-optin.is-small {
+    padding: 16px 20px;
+
+    h2 {
+        font-size: 14px;
+    }
+
+    > .description {
+        font-size: 12.5px;
+    }
+
+    .digiconsent-optin-form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+        margin-top: 12px;
+    }
+
+    .digiconsent-optin-privacy {
+        margin-top: 10px;
+        font-size: 12px;
+    }
+}
+
+.digiconsent-admin-wrap .digiconsent-optin.is-small input[type="email"] {
+    flex: 0 1 260px;
+}
+
 /* Preview of the banner, redrawn as the fields change. */
 
 .digiconsent-preview {
@@ -1496,8 +1601,13 @@
         gap: 12px;
     }
 
-    .digiconsent-sheet-body {
+    .digiconsent-sheet-body,
+    .digiconsent-optin {
         padding: 22px 18px;
+    }
+
+    .digiconsent-admin-wrap .digiconsent-optin.is-small input[type="email"] {
+        flex-basis: 100%;
     }
 
     .digiconsent-admin-wrap {

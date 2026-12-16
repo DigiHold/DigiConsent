@@ -19,6 +19,7 @@
             this.initScriptTabs();
             this.initCodeEditors();
             this.initAnalytics();
+            this.initOptin();
         },
 
         // Narrow screens: the list of tabs is a select that opens the chosen tab.
@@ -250,6 +251,63 @@
             Object.keys(data).forEach(key => formData.append(key, data[key]));
 
             return fetch(window.digiconsentAdmin.ajaxUrl, { method: 'POST', body: formData }).then(response => response.json());
+        },
+
+        // Email offer: the button waits for the box, the answer shows in place.
+        initOptin: function() {
+            const card = document.querySelector('[data-optin]');
+            if (!card) {
+                return;
+            }
+
+            const form = card.querySelector('[data-optin-form]');
+            const consent = form.querySelector('[data-optin-consent]');
+            const send = form.querySelector('[data-optin-send]');
+            const status = card.querySelector('[data-optin-status]');
+            const say = (text, isError) => {
+                status.textContent = text;
+                status.classList.toggle('is-error', isError);
+            };
+
+            let busy = false;
+
+            consent.addEventListener('change', () => {
+                send.disabled = busy || !consent.checked;
+            });
+
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+                if (busy || !consent.checked) {
+                    return;
+                }
+
+                const fail = text => {
+                    busy = false;
+                    send.disabled = !consent.checked;
+                    say(text || i18n.optinFailed, true);
+                };
+
+                busy = true;
+                send.disabled = true;
+                say('', false);
+
+                this.post('digiconsent_optin', { email: form.elements.email.value })
+                    .then(data => {
+                        const message = data && data.data && data.data.message;
+                        if (!data || !data.success) {
+                            fail(message);
+                            return;
+                        }
+                        form.hidden = true;
+                        say(message, false);
+                    })
+                    .catch(() => fail());
+            });
+
+            form.querySelector('[data-optin-decline]').addEventListener('click', () => {
+                card.remove();
+                this.post('digiconsent_optin', { decline: 1 }).catch(() => {});
+            });
         },
 
         exportSettings: function() {

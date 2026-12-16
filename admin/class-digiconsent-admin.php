@@ -35,6 +35,13 @@ class DigiConsent_Admin {
 	const CATEGORIES = array( 'necessary', 'analytics', 'marketing', 'functional' );
 
 	/**
+	 * Option that holds where the email offer stands: first, second or done.
+	 *
+	 * @var string
+	 */
+	const OPTIN_OPTION = 'digiconsent_optin';
+
+	/**
 	 * Get singleton instance of the DigiConsent_Admin class.
 	 *
 	 * @return DigiConsent_Admin Singleton instance.
@@ -59,6 +66,8 @@ class DigiConsent_Admin {
 		add_action( 'admin_post_digiconsent_save_category_settings', array( $this, 'save_category_settings' ) );
 		add_action( 'admin_post_digiconsent_banner_preview', array( $this, 'banner_preview' ) );
 		add_action( 'admin_post_digiconsent_hide_upgrade', array( $this, 'hide_upgrade' ) );
+		add_action( 'update_option_digiconsent_settings', array( $this, 'optin_after_publish' ) );
+		add_action( 'wp_ajax_digiconsent_optin', array( $this, 'ajax_optin' ) );
 		add_filter( 'admin_footer_text', array( $this, 'footer_text' ) );
 	}
 
@@ -256,6 +265,7 @@ class DigiConsent_Admin {
 					'views'        => __( 'Views', 'digiconsent' ),
 					'accepted'     => __( 'Accepted', 'digiconsent' ),
 					'rejected'     => __( 'Rejected', 'digiconsent' ),
+					'optinFailed'  => __( 'The email couldn\'t be sent, so please try again in a minute.', 'digiconsent' ),
 				),
 			)
 		);
@@ -492,10 +502,6 @@ class DigiConsent_Admin {
 	}
 
 	/**
-	 * Page of the banner preview: the stored settings, or the values of the form before a save,
-	 * cleaned as a save would clean them. Nothing is stored.
-	 */
-	/**
 	 * Hides the DigiConsent Pro box of the settings screen for this user, for good.
 	 */
 	public function hide_upgrade() {
@@ -508,6 +514,89 @@ class DigiConsent_Admin {
 		exit;
 	}
 
+	/**
+	 * Opens the email offer the first time an owner saves the settings, which publishes their banner.
+	 * Activation stores the defaults with add_option(), so the offer never comes from it.
+	 */
+	public function optin_after_publish() {
+		if ( current_user_can( 'manage_options' ) && ! get_option( self::OPTIN_OPTION ) ) {
+			update_option( self::OPTIN_OPTION, 'first', false );
+		}
+	}
+
+	/**
+	 * Card of the email offer this user sees on the settings screen: first, second, or none.
+	 * Never while DigiConsent Pro runs, which defines DIGICONSENT_PRO_VERSION.
+	 *
+	 * @return string first, second, or an empty string.
+	 */
+	public static function optin_step() {
+		if ( defined( 'DIGICONSENT_PRO_VERSION' ) || ! current_user_can( 'manage_options' ) ) {
+			return '';
+		}
+
+		$step = get_option( self::OPTIN_OPTION );
+
+		return in_array( $step, array( 'first', 'second' ), true ) ? $step : '';
+	}
+
+	/**
+	 * Answer to the email offer: "No thanks", or the address that digihold.me adds to the cookie law alerts.
+	 */
+	public function ajax_optin() {
+		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
+
+		$step = self::optin_step();
+
+		if ( ! $step ) {
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'digiconsent' ) ), 403 );
+		}
+
+		if ( ! empty( $_POST['decline'] ) ) {
+			update_option( self::OPTIN_OPTION, 'first' === $step ? 'second' : 'done', false );
+			wp_send_json_success();
+		}
+
+		$email = isset( $_POST['email'] ) ? sanitize_text_field( wp_unslash( $_POST['email'] ) ) : '';
+
+		if ( ! is_email( $email ) ) {
+			wp_send_json_error( array( 'message' => __( 'Please check the email address and try again.', 'digiconsent' ) ) );
+		}
+
+		// The default user agent of WordPress holds the address of the site, so it is replaced.
+		$response = wp_remote_post(
+			'https://digihold.me/wp-json/digihold/v1/guide',
+			array(
+				'timeout'    => 10,
+				'user-agent' => 'DigiConsent/' . DIGICONSENT_VERSION,
+				'headers'    => array( 'Content-Type' => 'application/json' ),
+				'body'       => wp_json_encode(
+					array(
+						'email'  => $email,
+						'guide'  => 'cookie-law-alerts',
+						'source' => 'digiconsent',
+					)
+				),
+			)
+		);
+		$body     = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( 200 === (int) wp_remote_retrieve_response_code( $response ) && ! empty( $body['ok'] ) ) {
+			update_option( self::OPTIN_OPTION, 'done', false );
+			wp_send_json_success( array( 'message' => __( 'Done, a short email confirms it, so check your inbox in a few minutes.', 'digiconsent' ) ) );
+		}
+
+		wp_send_json_error(
+			array(
+				'message' => ! empty( $body['message'] ) && is_string( $body['message'] ) ? sanitize_text_field( $body['message'] ) : __( 'The email couldn\'t be sent, so please try again in a minute.', 'digiconsent' ),
+			)
+		);
+	}
+
+	/**
+	 * Page of the banner preview: the stored settings, or the values of the form before a save,
+	 * cleaned as a save would clean them. Nothing is stored.
+	 */
 	public function banner_preview() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You are not allowed to see this page.', 'digiconsent' ), '', array( 'response' => 403 ) );

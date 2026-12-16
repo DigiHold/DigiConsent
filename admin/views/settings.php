@@ -25,6 +25,8 @@ $is_category = in_array( $active_tab, DigiConsent_Admin::CATEGORIES, true );
 
 	<?php settings_errors( 'digiconsent_settings' ); ?>
 
+	<?php require DIGICONSENT_PLUGIN_DIR . 'admin/views/partials/optin.php'; ?>
+
 	<div class="digiconsent-sheet digiconsent-settings">
 		<div class="digiconsent-settings-select">
 			<select aria-label="<?php esc_attr_e( 'Settings tab', 'digiconsent' ); ?>" data-tab-select>

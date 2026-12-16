@@ -2,6 +2,12 @@
 
 Read `docs/DESIGN.md` for the look shared with DigiCommerce.
 
+## Next release (not released)
+
+- Changelog line: "Added: an optional email offer on the settings screen, for an alert when a privacy law the plugin is built around changes. Nothing is sent unless you tick its box and click its button."
+- Email offer of the spec `DigiHold/docs/emails/plugin-optins.md` (guide `cookie-law-alerts`, source `digiconsent`), committed on 2026-12-16 and tested on the Local site Testing with every request to digihold.me answered by a fake. The full card shows on the settings screen after the first save of the settings, which publishes the banner of the owner; a first "No thanks" leaves a small card there, and a signup or a second "No thanks" ends it. Never with Pro (`DIGICONSENT_PRO_VERSION`) or for a user without `manage_options`. State in the option `digiconsent_optin` (first, second, done), deleted on uninstall with the other data.
+- Readme: new DigiHold entry in External services, and the three sentences that said nothing goes out now name the alerts as the exception, or speak of the consent answers alone. Description plus External services and Source code: 2,479 words of the 2,500.
+
 ## WordPress.org listing redone (2026-12-10)
 
 Published on his yes, with no new version: SVN r3860196 sends the rewritten `readme.txt` to `trunk` and `tags/1.2.0`, and 9 screenshots of the new design to `/assets` (the 13 old ones, from 2026-01-02 and 850 px wide, are deleted). A copy with `preview.html` is in `~/Downloads/digiconsent-wporg/`.

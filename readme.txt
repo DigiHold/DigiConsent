@@ -75,7 +75,7 @@ Consent is recorded on pages served by a cache plugin or a CDN. WP Rocket, LiteS
 
 = Fast, and nothing leaves your site =
 
-On your pages, DigiConsent loads one script of 20 KB and one stylesheet of 18 KB, with no jQuery. The plugin itself calls no outside service, and the consent log and the statistics stay in the database of your site.
+On your pages, DigiConsent loads one script of 20 KB and one stylesheet of 18 KB, with no jQuery. The plugin itself calls no outside service unless you ask for the cookie law alerts, and the consent log and the statistics stay in the database of your site.
 
 The texts of the banner and of the settings panel come in English, French and Spanish, and Polylang and WPML can translate the texts you write yourself. Import and export moves every setting to another site as one JSON file, and an option deletes all the data when you delete the plugin.
 
@@ -163,7 +163,7 @@ Yes, consent is recorded on cached pages, and the 7 optimization plugins named a
 
 = Where is consent stored? =
 
-The choice of each visitor is kept in a cookie in their browser, and each answer is written to the consent log in the database of your site. Nothing is sent to DigiHold or to another service.
+The choice of each visitor is kept in a cookie in their browser, and each answer is written to the consent log in the database of your site. No answer is sent to DigiHold or to another service.
 
 = Can I translate the banner? =
 
@@ -179,7 +179,7 @@ A theme can override the banner and the settings panel from a `digiconsent` fold
 
 == External services ==
 
-DigiConsent itself connects to no outside service. It adds the script of a service below only once you paste the id or the key of that service in its settings. From then on, the browser of your visitors loads that script from the service and sends it data.
+DigiConsent itself connects to no outside service unless you ask for the cookie law alerts (see DigiHold below). It adds the script of a service below only once you paste the id or the key of that service in its settings. From then on, the browser of your visitors loads that script from the service and sends it data.
 
 The services of the Analytics, Marketing and Functional tabs follow the consent rule you chose in the General tab. With opt in they load only after the visitor accepts their category, with opt out they load until the visitor refuses, and with notice only they load right away. Google Maps and Google reCAPTCHA are in the Necessary tab and load on every page, whatever the visitor answers.
 
@@ -204,6 +204,10 @@ The services of the Analytics, Marketing and Functional tabs follow the consent 
 **Google reCAPTCHA** (version 3), which protects your forms from bots, loads from www.google.com on every page once you save a site key in the Necessary tab. It sends what the visitor does on the page, with their browser details, to Google. See its [terms](https://policies.google.com/terms) and [privacy policy](https://policies.google.com/privacy).
 
 You're responsible for following the terms of each service you set up.
+
+= DigiHold =
+
+Only when you tick the box of the email offer and click its button, the plugin sends your email address and the name of this plugin to digihold.me, the site of its author, to send you the cookie law alerts you asked for. Nothing about your site is sent, and every email has a link to stop it. [Terms](https://digihold.me/terms-conditions/) and [privacy policy](https://digihold.me/privacy-policy/).
 
 == Source code ==
 
