@@ -51,3 +51,31 @@ function digiconsent_init() {
 }
 
 digiconsent_init();
+
+/**
+ * Where Support leads: the WordPress.org forum, or the support space of the digihold.me account while a licence
+ * covers DigiConsent Pro on this site.
+ *
+ * @return string
+ */
+function digiconsent_support_url() {
+	if ( function_exists( 'digihold_license' ) && did_action( 'plugins_loaded' ) && digihold_license()->can_update( 'digiconsent-pro' ) ) {
+		return 'https://digihold.me/my-account/?section=support';
+	}
+	return 'https://wordpress.org/support/plugin/digiconsent/';
+}
+
+/**
+ * The Support link under the description of the plugin row.
+ *
+ * @param array  $links Links of the row.
+ * @param string $file  Plugin file of the row.
+ * @return array
+ */
+function digiconsent_row_meta( $links, $file ) {
+	if ( DIGICONSENT_PLUGIN_BASENAME === $file ) {
+		$links[] = '<a href="' . esc_url( digiconsent_support_url() ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support', 'digiconsent' ) . '</a>';
+	}
+	return $links;
+}
+add_filter( 'plugin_row_meta', 'digiconsent_row_meta', 10, 2 );

@@ -35,7 +35,7 @@ if ( defined( 'DIGICONSENT_PRO_VERSION' ) ) {
 	</nav>
 	<div class="digiconsent-header-help">
 		<a href="https://digihold.me/docs/digiconsent/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'digiconsent' ); ?></a>
-		<a href="https://digihold.me/contact/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support', 'digiconsent' ); ?></a>
+		<a href="<?php echo esc_url( digiconsent_support_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support', 'digiconsent' ); ?></a>
 	</div>
 </header>
 <hr class="wp-header-end" />
