@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, cookie banner, privacy
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,8 @@ A cookie banner for GDPR and CCPA that holds trackers such as Google Analytics a
 DigiConsent is a cookie consent plugin for WordPress. It shows a banner that asks each visitor which cookies they accept, and it holds trackers such as Google Analytics and the Meta Pixel back until they've answered.
 
 You paste the id of each service and DigiConsent adds its script for you, with no code to write. Every answer is kept in a consent log as proof. The plugin is built around the rules of GDPR and the ePrivacy Directive in Europe, CCPA and CPRA in California, LGPD in Brazil and POPIA in South Africa.
+
+The [DigiConsent page](https://digihold.me/wordpress-cookie-consent-plugin/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) shows the plugin in pictures and compares the free version with Pro in a table.
 
 = Everything you need for cookie consent, in the free plugin =
 
@@ -116,6 +118,8 @@ A [small round button](https://digihold.me/docs/digiconsent/floating-manage-butt
 = Pro: ask again when your policy changes =
 
 Give your privacy policy a version number in DigiConsent Pro. When you change it, every visitor is asked again, and the banner can tell those who already answered what changed. The consent log keeps the version each visitor agreed to.
+
+DigiConsent Pro comes with [DigiBundle](https://digihold.me/pricing/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi), one license for the Pro version of all 14 Digi products, 12 plugins and 2 themes. You can compare the free version with Pro on the [DigiConsent page](https://digihold.me/wordpress-cookie-consent-plugin/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi).
 
 == Installation ==
 
@@ -228,6 +232,17 @@ The statistics charts use Chart.js 4.5.1 (MIT License, https://github.com/chartj
 9. DigiConsent Pro, the Advanced tab with one banner per place.
 
 == Changelog ==
+
+= 1.3.0 =
+* Added: German and Italian translations, and complete French and Spanish ones, for the admin and for the banner.
+* Added: DigiCache keeps every style of the banner when it removes the unused CSS of a page.
+* Added: The settings can offer a free PDF guide with 4 tests to check that your banner does its job. Your address goes to digihold.me only when you tick the box and ask.
+* Added: Without DigiConsent Pro, the settings show a box about DigiBundle that each admin can hide, and Banner by country appears locked with a link to it.
+* Updated: The default texts of the banner show in the language of the site, and each visitor reads them in their own language on a translated site.
+* Updated: The charts, dates, devices and countries of the statistics follow the language of the site.
+* Updated: Support opens the WordPress.org forum, or the support page of your digihold.me account while a license covers this site. The same link is in the row of the plugin.
+* Fixed: A page the browser prepares ahead counts no banner view and starts no timer until the visitor opens it.
+* Removed: The notice that asked for a review on WordPress.org.
 
 = 1.2.0 =
 * Added: Global Privacy Control. When the browser of a visitor sends the signal, the categories that sell or share personal data stay off, the cookie settings panel says the signal was honored and the consent log marks the answer GPC. It's on by default, in General.

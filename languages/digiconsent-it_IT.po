@@ -1,7 +1,7 @@
 # DigiConsent 1.2.0, it_IT
 msgid ""
 msgstr ""
-"Project-Id-Version: DigiConsent 1.2.0\n"
+"Project-Id-Version: DigiConsent 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiconsent\n"
 "POT-Creation-Date: 2026-12-25T16:18:24+00:00\n"
 "PO-Revision-Date: 2026-12-25T16:38:36+00:00\n"
