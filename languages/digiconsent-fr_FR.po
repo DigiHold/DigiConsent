@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DigiConsent 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiconsent\n"
-"POT-Creation-Date: 2026-12-25T13:25:55+00:00\n"
-"PO-Revision-Date: 2026-12-25T13:28:17+00:00\n"
+"POT-Creation-Date: 2026-12-25T14:59:36+00:00\n"
+"PO-Revision-Date: 2026-12-25T14:59:37+00:00\n"
 "Last-Translator: DigiHold\n"
 "Language-Team: fr_FR\n"
 "Language: fr_FR\n"
@@ -186,6 +186,10 @@ msgstr "Réponses"
 #: admin/class-digiconsent-admin.php:274
 msgid "Desktop"
 msgstr "Ordinateur"
+
+#: admin/class-digiconsent-admin.php:275
+msgid "Mobile"
+msgstr "Mobile"
 
 #: admin/class-digiconsent-admin.php:276
 msgid "Tablet"
@@ -1124,6 +1128,10 @@ msgstr "Télécharge tous les réglages de ce site dans un seul fichier JSON."
 #: admin/views/settings-tabs/import-export.php:23
 msgid "Download the file"
 msgstr "Télécharger le fichier"
+
+#: admin/views/settings-tabs/import-export.php:27
+msgid "Import"
+msgstr "Importer"
 
 #: admin/views/settings-tabs/import-export.php:28
 msgid "Replaces the settings of this site by those of the file. Export first to keep a copy."
