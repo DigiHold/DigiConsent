@@ -108,7 +108,7 @@ class DigiConsent_Analytics {
 		$sum_rejects = 0;
 
 		foreach ( $raw_data as $row ) {
-			$labels[]        = date_i18n( 'j M', strtotime( $row->date ) );
+			$labels[]        = date_i18n( __( 'j M', 'digiconsent' ), strtotime( $row->date ) );
 			$total_views[]   = intval( $row->total_views );
 			$total_accepts[] = intval( $row->total_accepts );
 			$total_rejects[] = intval( $row->total_rejects );
