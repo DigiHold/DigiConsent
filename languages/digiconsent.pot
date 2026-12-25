@@ -2,42 +2,42 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T07:45:31+00:00\n"
-"Project-Id-Version: DigiConsent 1.2.0 1.2.0\n"
+"Project-Id-Version: DigiConsent 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiconsent\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-25T12:17:18+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: digiconsent\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: digiconsent.php:3
-#: admin/class-digiconsent-admin.php:69
-#: admin/class-digiconsent-admin.php:70
+#: digiconsent.php
+#: admin/class-digiconsent-admin.php:79
+#: admin/class-digiconsent-admin.php:80
 msgid "DigiConsent"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: digiconsent.php:4
+#: digiconsent.php
 msgid "https://digihold.me/wordpress-cookie-consent-plugin/"
 msgstr ""
 
 #. Description of the plugin
-#: digiconsent.php:5
+#: digiconsent.php
 msgid "A powerful and beautiful consent management solution for WordPress with advanced features, analytics, and full customization."
 msgstr ""
 
 #. Author of the plugin
-#: digiconsent.php:7
+#: digiconsent.php
 msgid "DigiHold"
 msgstr ""
 
 #. Author URI of the plugin
-#: digiconsent.php:8
+#: digiconsent.php
 msgid "https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiconsent"
 msgstr ""
 
@@ -46,7 +46,7 @@ msgid "No page"
 msgstr ""
 
 #: admin/class-digiconsent-admin-ui.php:390
-#: admin/class-digiconsent-admin.php:249
+#: admin/class-digiconsent-admin.php:259
 msgid "Choose an image"
 msgstr ""
 
@@ -55,187 +55,203 @@ msgid "Use the default image"
 msgstr ""
 
 #: admin/class-digiconsent-admin-ui.php:409
-#: admin/class-digiconsent-admin.php:245
+#: admin/class-digiconsent-admin.php:255
 msgid "Copy"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:79
+#: admin/class-digiconsent-admin.php:89
 #: admin/views/partials/header.php:16
 msgid "Dashboard"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:80
+#: admin/class-digiconsent-admin.php:90
 #: admin/views/partials/header.php:17
 msgid "Settings"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:81
+#: admin/class-digiconsent-admin.php:91
 #: admin/views/partials/header.php:18
 msgid "Consent logs"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:82
+#: admin/class-digiconsent-admin.php:92
 #: admin/views/analytics.php:37
 #: admin/views/partials/header.php:19
 msgid "Statistics"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:106
+#: admin/class-digiconsent-admin.php:116
 msgid "General"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:107
+#: admin/class-digiconsent-admin.php:117
 msgid "Design"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:111
+#: admin/class-digiconsent-admin.php:121
 msgid "Behavior"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:112
+#: admin/class-digiconsent-admin.php:122
 #: admin/views/analytics.php:88
 msgid "Advanced"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:117
+#: admin/class-digiconsent-admin.php:127
 #: admin/views/settings-tabs/general.php:18
 msgid "Banner"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:121
+#: admin/class-digiconsent-admin.php:131
 msgid "Cookie categories"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:123
+#: admin/class-digiconsent-admin.php:133
 #: admin/views/logs.php:24
 msgid "Necessary"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:124
+#: admin/class-digiconsent-admin.php:134
 #: admin/views/logs.php:25
 #: includes/class-digiconsent-analytics.php:181
 msgid "Analytics"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:125
+#: admin/class-digiconsent-admin.php:135
 #: admin/views/logs.php:26
 #: includes/class-digiconsent-analytics.php:182
 msgid "Marketing"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:126
+#: admin/class-digiconsent-admin.php:136
 #: admin/views/logs.php:27
 #: includes/class-digiconsent-analytics.php:183
 msgid "Functional"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:130
+#: admin/class-digiconsent-admin.php:140
 msgid "Tools"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:132
+#: admin/class-digiconsent-admin.php:142
 msgid "Import and export"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:243
+#: admin/class-digiconsent-admin.php:253
 msgid "You have changes to save"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:244
+#: admin/class-digiconsent-admin.php:254
 #: admin/views/settings.php:80
 msgid "All changes are saved"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:246
+#: admin/class-digiconsent-admin.php:256
 msgid "Copied"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:247
+#: admin/class-digiconsent-admin.php:257
 #: admin/views/analytics.php:52
 msgid "Show"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:248
+#: admin/class-digiconsent-admin.php:258
 msgid "Hide"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:250
+#: admin/class-digiconsent-admin.php:260
 msgid "Use this image"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:251
+#: admin/class-digiconsent-admin.php:261
 msgid "The settings file is downloaded."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:252
+#: admin/class-digiconsent-admin.php:262
 msgid "The settings could not be exported."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:253
+#: admin/class-digiconsent-admin.php:263
 msgid "The settings could not be imported."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:254
-#: admin/class-digiconsent-admin.php:581
+#: admin/class-digiconsent-admin.php:264
+#: admin/class-digiconsent-admin.php:684
 msgid "This file is not a DigiConsent settings file."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:255
+#: admin/class-digiconsent-admin.php:265
 #: includes/class-digiconsent-analytics.php:178
 msgid "Views"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:256
+#: admin/class-digiconsent-admin.php:266
 #: admin/views/analytics.php:18
 #: admin/views/dashboard.php:64
-#: admin/views/logs.php:17
 msgid "Accepted"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:257
+#: admin/class-digiconsent-admin.php:267
 #: admin/views/analytics.php:19
 #: admin/views/dashboard.php:65
-#: admin/views/logs.php:19
 msgid "Rejected"
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:499
-msgid "You are not allowed to see this page."
+#: admin/class-digiconsent-admin.php:268
+#: admin/class-digiconsent-admin.php:591
+msgid "The email couldn't be sent, so please try again in a minute."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:556
-#: admin/class-digiconsent-admin.php:575
-#: admin/class-digiconsent-admin.php:610
+#: admin/class-digiconsent-admin.php:509
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: admin/class-digiconsent-admin.php:552
+#: admin/class-digiconsent-admin.php:659
+#: admin/class-digiconsent-admin.php:678
+#: admin/class-digiconsent-admin.php:713
 #: includes/class-digiconsent-analytics.php:48
 #: includes/class-digiconsent-analytics.php:71
 msgid "You are not allowed to do this."
 msgstr ""
 
+#: admin/class-digiconsent-admin.php:563
+msgid "Please check the email address and try again."
+msgstr ""
+
 #: admin/class-digiconsent-admin.php:586
+msgid "Done, a short email confirms it, so check your inbox in a few minutes."
+msgstr ""
+
+#: admin/class-digiconsent-admin.php:602
+msgid "You are not allowed to see this page."
+msgstr ""
+
+#: admin/class-digiconsent-admin.php:689
 msgid "The settings are imported."
 msgstr ""
 
 #. translators: 1: version that exported the file, 2: version installed
-#: admin/class-digiconsent-admin.php:592
+#: admin/class-digiconsent-admin.php:695
 #, php-format
 msgid "They come from version %1$s and this site runs %2$s, so check each tab once."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:606
+#: admin/class-digiconsent-admin.php:709
 msgid "This form has expired. Go back, reload the page and save again."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:616
+#: admin/class-digiconsent-admin.php:719
 msgid "This cookie category does not exist."
 msgstr ""
 
 #. translators: %s: link to the reviews of DigiConsent on WordPress.org
-#: admin/class-digiconsent-admin.php:667
+#: admin/class-digiconsent-admin.php:770
 #, php-format
 msgid "If DigiConsent helps you, %s helps other people find it."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:668
+#: admin/class-digiconsent-admin.php:771
 msgid "a review on WordPress.org"
 msgstr ""
 
@@ -388,8 +404,18 @@ msgstr ""
 msgid "Everything is set up. The statistics show how visitors answer."
 msgstr ""
 
+#: admin/views/logs.php:17
+msgctxt "choice of one visitor"
+msgid "Accepted"
+msgstr ""
+
 #: admin/views/logs.php:18
 msgid "Accepted by browsing"
+msgstr ""
+
+#: admin/views/logs.php:19
+msgctxt "choice of one visitor"
+msgid "Rejected"
 msgstr ""
 
 #: admin/views/logs.php:20
@@ -452,7 +478,7 @@ msgstr ""
 
 #: admin/views/partials/banner-preview.php:25
 #: admin/views/partials/banner-preview.php:32
-#: includes/class-digiconsent.php:713
+#: includes/class-digiconsent.php:739
 msgid "Preview of your banner"
 msgstr ""
 
@@ -477,7 +503,40 @@ msgid "Documentation"
 msgstr ""
 
 #: admin/views/partials/header.php:38
+#: digiconsent.php:77
 msgid "Support"
+msgstr ""
+
+#: admin/views/partials/optin.php:22
+msgid "Want to hear when a cookie law changes?"
+msgstr ""
+
+#: admin/views/partials/optin.php:23
+msgid "Get an email when a privacy law that DigiConsent is built around changes, such as GDPR in Europe or the CCPA in California, saying what changed and whether a setting needs a look. That's a few emails a year at most."
+msgstr ""
+
+#: admin/views/partials/optin.php:26
+msgid "Email address"
+msgstr ""
+
+#: admin/views/partials/optin.php:30
+msgid "Yes, send these alerts to this address"
+msgstr ""
+
+#: admin/views/partials/optin.php:33
+msgid "Send me the alerts"
+msgstr ""
+
+#: admin/views/partials/optin.php:34
+msgid "No thanks"
+msgstr ""
+
+#: admin/views/partials/optin.php:40
+msgid "Only this address and the name of this plugin go to digihold.me, nothing about your site, and every email has a link to stop it."
+msgstr ""
+
+#: admin/views/partials/optin.php:41
+msgid "Privacy policy"
 msgstr ""
 
 #: admin/views/partials/optional-cookies.php:26
@@ -639,12 +698,12 @@ msgid "Background"
 msgstr ""
 
 #: admin/views/settings-tabs/design.php:23
-#: admin/views/settings-tabs/general.php:70
+#: admin/views/settings-tabs/general.php:85
 msgid "Line above the heading"
 msgstr ""
 
 #: admin/views/settings-tabs/design.php:24
-#: admin/views/settings-tabs/general.php:79
+#: admin/views/settings-tabs/general.php:94
 msgid "Heading"
 msgstr ""
 
@@ -654,7 +713,7 @@ msgid "Text"
 msgstr ""
 
 #: admin/views/settings-tabs/design.php:42
-#: admin/views/settings-tabs/general.php:134
+#: admin/views/settings-tabs/general.php:149
 msgid "Buttons"
 msgstr ""
 
@@ -663,17 +722,17 @@ msgid "Each button has a fill and a text color, and a second pair for when the p
 msgstr ""
 
 #: admin/views/settings-tabs/design.php:45
-#: admin/views/settings-tabs/general.php:137
+#: admin/views/settings-tabs/general.php:152
 msgid "Reject"
 msgstr ""
 
 #: admin/views/settings-tabs/design.php:46
-#: admin/views/settings-tabs/general.php:138
+#: admin/views/settings-tabs/general.php:153
 msgid "Choose"
 msgstr ""
 
 #: admin/views/settings-tabs/design.php:47
-#: admin/views/settings-tabs/general.php:139
+#: admin/views/settings-tabs/general.php:154
 msgid "Accept"
 msgstr ""
 
@@ -803,7 +862,7 @@ msgid "Right"
 msgstr ""
 
 #: admin/views/settings-tabs/general.php:56
-#: admin/views/settings-tabs/general.php:200
+#: admin/views/settings-tabs/general.php:215
 msgid "Before the visitor answers"
 msgstr ""
 
@@ -823,246 +882,259 @@ msgstr ""
 msgid "Opt out, cookies load until a no"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:88
+#: admin/views/settings-tabs/general.php:71
+#: admin/views/settings-tabs/general.php:75
+msgid "Banner by country"
+msgstr ""
+
+#: admin/views/settings-tabs/general.php:72
+msgid "Show a different banner to visitors from each country or US state."
+msgstr ""
+
+#: admin/views/settings-tabs/general.php:76
+msgid "Available in DigiBundle"
+msgstr ""
+
+#: admin/views/settings-tabs/general.php:103
 msgid "Message"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:89
+#: admin/views/settings-tabs/general.php:104
 msgid "Two short sentences read better than a legal paragraph."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:98
+#: admin/views/settings-tabs/general.php:113
 msgid "Privacy policy page"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:99
+#: admin/views/settings-tabs/general.php:114
 msgid "The banner links to it after the message."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:101
+#: admin/views/settings-tabs/general.php:116
 msgid "No link"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:109
+#: admin/views/settings-tabs/general.php:124
 msgid "Text of that link"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:123
+#: admin/views/settings-tabs/general.php:138
 msgid "Ask again after"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:124
+#: admin/views/settings-tabs/general.php:139
 msgid "How long an answer stays valid before the banner comes back."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:128
-#: admin/views/settings-tabs/general.php:334
+#: admin/views/settings-tabs/general.php:143
+#: admin/views/settings-tabs/general.php:349
 msgid "days"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:134
+#: admin/views/settings-tabs/general.php:149
 msgid "The choices a visitor gets on the banner, in the order they appear, each with its own text."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:137
+#: admin/views/settings-tabs/general.php:152
 msgid "Keeps only the necessary cookies."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:138
+#: admin/views/settings-tabs/general.php:153
 msgid "Opens the panel where a visitor picks categories one by one."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:139
+#: admin/views/settings-tabs/general.php:154
 msgid "Turns every cookie category on."
 msgstr ""
 
 #. translators: %s: name of a banner button, such as Reject
-#: admin/views/settings-tabs/general.php:149
+#: admin/views/settings-tabs/general.php:164
 #, php-format
 msgid "Show the %s button"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:160
+#: admin/views/settings-tabs/general.php:175
 msgid "Cookie settings panel"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:160
+#: admin/views/settings-tabs/general.php:175
 msgid "The panel that opens from the Choose button, with one switch per category."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:165
+#: admin/views/settings-tabs/general.php:180
 msgid "Title"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:173
+#: admin/views/settings-tabs/general.php:188
 msgid "Introduction"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:180
+#: admin/views/settings-tabs/general.php:195
 msgid "Google Consent Mode"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:180
+#: admin/views/settings-tabs/general.php:195
 msgid "For sites that load Google Analytics or Google Ads through Google Tag Manager or gtag."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:185
+#: admin/views/settings-tabs/general.php:200
 msgid "Send consent to Google"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:186
+#: admin/views/settings-tabs/general.php:201
 msgid "Google tags then follow the choice of each visitor, with Consent Mode v2."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:201
+#: admin/views/settings-tabs/general.php:216
 msgid "Denied keeps Google tags from setting cookies until the visitor accepts."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:204
+#: admin/views/settings-tabs/general.php:219
 msgid "Denied"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:205
+#: admin/views/settings-tabs/general.php:220
 msgid "Granted"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:214
+#: admin/views/settings-tabs/general.php:229
 msgid "Pass ad clicks in page addresses"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:215
+#: admin/views/settings-tabs/general.php:230
 msgid "When a visitor refuses advertising cookies, the click id of the ad follows them from page to page in the address instead of a cookie, so Google can still count some of the conversions."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:224
+#: admin/views/settings-tabs/general.php:239
 msgid "Remove ad click ids"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:225
+#: admin/views/settings-tabs/general.php:240
 msgid "When a visitor refuses advertising cookies, Google Ads and Floodlight tags drop the ad click ids from the requests they send."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:233
+#: admin/views/settings-tabs/general.php:248
 msgid "Do Not Sell or Share"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:233
+#: admin/views/settings-tabs/general.php:248
 msgid "US privacy laws let visitors refuse the sale or sharing of their personal data, by a link on your site or by a setting of their browser."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:238
+#: admin/views/settings-tabs/general.php:253
 msgid "Honor Global Privacy Control"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:239
+#: admin/views/settings-tabs/general.php:254
 msgid "When the browser of a visitor sends this signal, the categories that sell or share personal data stay off without a question, and the cookie settings panel says the signal was honored."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:247
+#: admin/views/settings-tabs/general.php:262
 msgid "Link at the bottom of every page"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:248
+#: admin/views/settings-tabs/general.php:263
 msgid "A click turns off the categories that sell or share personal data, logs it, and opens the cookie settings panel to show the result."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:258
+#: admin/views/settings-tabs/general.php:273
 msgid "Link anywhere else"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:259
+#: admin/views/settings-tabs/general.php:274
 msgid "Paste this shortcode, or add the Do Not Sell or Share block, in a menu, a footer or your privacy page."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:268
+#: admin/views/settings-tabs/general.php:283
 msgid "Global Privacy Control by state"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:269
+#: admin/views/settings-tabs/general.php:284
 msgid "Limit the signal to the US states whose law requires it, with the visitor location of the Advanced tab. Without that location, the signal counts everywhere."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:279
+#: admin/views/settings-tabs/general.php:294
 msgid "Where the signal counts"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:282
+#: admin/views/settings-tabs/general.php:297
 msgid "Everywhere"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:283
+#: admin/views/settings-tabs/general.php:298
 msgid "US states"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:291
+#: admin/views/settings-tabs/general.php:306
 msgid "States"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:292
+#: admin/views/settings-tabs/general.php:307
 msgid "Two letter codes, separated by commas. Filled with the states whose law requires the signal in December 2026."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:309
+#: admin/views/settings-tabs/general.php:324
 msgid "Proof and statistics"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:309
+#: admin/views/settings-tabs/general.php:324
 msgid "What DigiConsent keeps about the answers of your visitors."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:314
+#: admin/views/settings-tabs/general.php:329
 msgid "Keep a log of each answer"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:315
+#: admin/views/settings-tabs/general.php:330
 msgid "Listed in Consent logs, with what the visitor chose and when."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:329
+#: admin/views/settings-tabs/general.php:344
 msgid "Keep answers for"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:330
+#: admin/views/settings-tabs/general.php:345
 msgid "Older answers are deleted once a day, after 30 days at the least."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:342
+#: admin/views/settings-tabs/general.php:357
 msgid "Shorten visitor addresses"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:343
+#: admin/views/settings-tabs/general.php:358
 msgid "The end of each address is replaced by zeros before it is stored."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:352
+#: admin/views/settings-tabs/general.php:367
 msgid "Count views and answers"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:353
+#: admin/views/settings-tabs/general.php:368
 msgid "Feeds the Statistics screen with one count per day, with no address stored."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:360
+#: admin/views/settings-tabs/general.php:375
 msgid "Shortcodes"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:360
+#: admin/views/settings-tabs/general.php:375
 msgid "Paste these in your privacy or cookie policy page to list the cookies of your site."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:365
+#: admin/views/settings-tabs/general.php:380
 msgid "Every cookie"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:366
+#: admin/views/settings-tabs/general.php:381
 msgid "All cookies, grouped by category."
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:374
+#: admin/views/settings-tabs/general.php:389
 msgid "One category"
 msgstr ""
 
-#: admin/views/settings-tabs/general.php:375
+#: admin/views/settings-tabs/general.php:390
 msgid "Replace analytics by necessary, marketing or functional."
 msgstr ""
 
@@ -1114,22 +1186,41 @@ msgstr ""
 msgid "The settings of this tab are saved."
 msgstr ""
 
-#: admin/views/settings.php:30
+#: admin/views/settings.php:32
 msgid "Settings tab"
 msgstr ""
 
-#: admin/views/settings.php:41
+#: admin/views/settings.php:43
 msgid "Settings tabs"
 msgstr ""
 
-#. translators: %s: link to DigiConsent Pro
+#: admin/views/settings.php:54
+#: admin/views/settings.php:55
+msgid "DigiConsent Pro"
+msgstr ""
+
 #: admin/views/settings.php:56
-#, php-format
-msgid "%s adds your own scripts per category, rules by country and state, display triggers and the consent button that stays on the page."
+msgid "For sites with visitors from several countries."
+msgstr ""
+
+#: admin/views/settings.php:57
+msgid "In DigiBundle with 8 other Pro plugins, from $129 a year, with a full refund within 30 days."
+msgstr ""
+
+#: admin/views/settings.php:58
+msgid "See DigiBundle"
+msgstr ""
+
+#: admin/views/settings.php:59
+msgid "Hide this box"
 msgstr ""
 
 #: admin/views/settings.php:81
 msgid "Save settings"
+msgstr ""
+
+#: includes/class-digiconsent-analytics.php:111
+msgid "j M"
 msgstr ""
 
 #: includes/class-digiconsent-analytics.php:170
@@ -1430,117 +1521,118 @@ msgid "Expiry"
 msgstr ""
 
 #: includes/class-digiconsent.php:135
-#: includes/class-digiconsent.php:265
+#: includes/class-digiconsent.php:290
 #: templates/cookie-banner.php:17
 msgid "Hi there!"
 msgstr ""
 
 #: includes/class-digiconsent.php:136
-#: includes/class-digiconsent.php:266
+#: includes/class-digiconsent.php:291
 #: templates/cookie-banner.php:18
 msgid "We're the cookies!"
 msgstr ""
 
 #: includes/class-digiconsent.php:137
-#: includes/class-digiconsent.php:267
+#: includes/class-digiconsent.php:292
 #: templates/cookie-banner.php:19
 msgid "We need to know if we can keep you company during this visit. We are useful for making this site work."
 msgstr ""
 
 #: includes/class-digiconsent.php:138
-#: includes/class-digiconsent.php:268
+#: includes/class-digiconsent.php:293
 #: templates/cookie-banner.php:143
 #: templates/cookie-banner.php:144
 msgid "Ok For Me"
 msgstr ""
 
 #: includes/class-digiconsent.php:139
-#: includes/class-digiconsent.php:269
+#: includes/class-digiconsent.php:294
 #: templates/cookie-banner.php:131
 #: templates/cookie-banner.php:132
 msgid "No Thanks"
 msgstr ""
 
 #: includes/class-digiconsent.php:140
-#: includes/class-digiconsent.php:270
+#: includes/class-digiconsent.php:295
 #: templates/cookie-banner.php:137
 #: templates/cookie-banner.php:138
 msgid "Let Me Choose"
 msgstr ""
 
 #: includes/class-digiconsent.php:141
-#: includes/class-digiconsent.php:271
+#: includes/class-digiconsent.php:296
 #: templates/cookie-settings-modal.php:29
 msgid "Close"
 msgstr ""
 
 #: includes/class-digiconsent.php:159
-#: includes/class-digiconsent.php:272
+#: includes/class-digiconsent.php:297
 #: templates/cookie-banner.php:26
 msgid "Privacy Policy"
 msgstr ""
 
 #: includes/class-digiconsent.php:169
-#: includes/class-digiconsent.php:273
+#: includes/class-digiconsent.php:298
 #: assets/js/block-do-not-sell.js:17
+#: resources/js/blocks/do-not-sell.js:17
 msgid "Do Not Sell or Share My Personal Information"
 msgstr ""
 
 #: includes/class-digiconsent.php:175
-#: includes/class-digiconsent.php:285
+#: includes/class-digiconsent.php:311
 msgid "Necessary Cookies"
 msgstr ""
 
 #: includes/class-digiconsent.php:176
-#: includes/class-digiconsent.php:286
+#: includes/class-digiconsent.php:312
 msgid "Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas. The website cannot function properly without these cookies."
 msgstr ""
 
 #: includes/class-digiconsent.php:182
-#: includes/class-digiconsent.php:289
+#: includes/class-digiconsent.php:315
 msgid "Analytics Cookies"
 msgstr ""
 
 #: includes/class-digiconsent.php:183
-#: includes/class-digiconsent.php:290
+#: includes/class-digiconsent.php:316
 msgid "Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website."
 msgstr ""
 
 #: includes/class-digiconsent.php:189
-#: includes/class-digiconsent.php:293
+#: includes/class-digiconsent.php:319
 msgid "Marketing Cookies"
 msgstr ""
 
 #: includes/class-digiconsent.php:190
-#: includes/class-digiconsent.php:294
+#: includes/class-digiconsent.php:320
 msgid "Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user."
 msgstr ""
 
 #: includes/class-digiconsent.php:196
-#: includes/class-digiconsent.php:297
+#: includes/class-digiconsent.php:323
 msgid "Functional Cookies"
 msgstr ""
 
 #: includes/class-digiconsent.php:197
-#: includes/class-digiconsent.php:298
+#: includes/class-digiconsent.php:324
 msgid "Functional cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third party providers."
 msgstr ""
 
-#: includes/class-digiconsent.php:274
+#: includes/class-digiconsent.php:299
 #: templates/cookie-settings-modal.php:21
 msgid "Cookie Settings"
 msgstr ""
 
-#: includes/class-digiconsent.php:275
+#: includes/class-digiconsent.php:300
 #: templates/cookie-settings-modal.php:22
 msgid "We use cookies to enhance your browsing experience. You can choose which cookies you want to accept."
 msgstr ""
 
-#: includes/class-digiconsent.php:393
+#: includes/class-digiconsent.php:419
 msgid "Cookie Preferences"
 msgstr ""
 
-#: includes/class-digiconsent.php:394
+#: includes/class-digiconsent.php:420
 msgid "DigiConsent: Failed to save consent to server"
 msgstr ""
 
