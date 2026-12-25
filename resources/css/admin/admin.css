@@ -1022,7 +1022,7 @@
     margin: 0 0 16px;
 }
 
-/* Email offer: the full card after the first save, a small one after a first "No thanks". */
+/* Email offer, at the end of the dashboard. */
 
 .digiconsent-optin {
     padding: 24px var(--da-pad);
@@ -1096,35 +1096,6 @@
     display: flex;
     align-items: center;
     gap: 18px;
-}
-
-.digiconsent-optin.is-small {
-    padding: 16px 20px;
-
-    h2 {
-        font-size: 14px;
-    }
-
-    > .description {
-        font-size: 12.5px;
-    }
-
-    .digiconsent-optin-form {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px 18px;
-        margin-top: 12px;
-    }
-
-    .digiconsent-optin-privacy {
-        margin-top: 10px;
-        font-size: 12px;
-    }
-}
-
-.digiconsent-admin-wrap .digiconsent-optin.is-small input[type="email"] {
-    flex: 0 1 260px;
 }
 
 /* Preview of the banner, redrawn as the fields change. */
@@ -1604,10 +1575,6 @@
     .digiconsent-sheet-body,
     .digiconsent-optin {
         padding: 22px 18px;
-    }
-
-    .digiconsent-admin-wrap .digiconsent-optin.is-small input[type="email"] {
-        flex-basis: 100%;
     }
 
     .digiconsent-admin-wrap {

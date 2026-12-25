@@ -69,6 +69,7 @@ class DigiConsent {
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-review-notice.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-cookie-database.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'includes/class-digiconsent-shortcodes.php';
+		require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-offer.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-admin.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-admin-ui.php';
 

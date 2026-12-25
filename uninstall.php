@@ -20,9 +20,12 @@ global $wpdb;
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}digiconsent_consent_log" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Removes the plugin table on request.
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}digiconsent_analytics" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Removes the plugin table on request.
 
-foreach ( array( 'digiconsent_settings', 'digiconsent_activation_timestamp', 'digiconsent_review_notice_dismissed', 'digiconsent_optin' ) as $digiconsent_option ) {
+foreach ( array( 'digiconsent_settings', 'digiconsent_activation_timestamp', 'digiconsent_review_notice_dismissed' ) as $digiconsent_option ) {
 	delete_option( $digiconsent_option );
 }
+
+require_once __DIR__ . '/admin/class-digiconsent-offer.php';
+DigiConsent_Offer::forget();
 
 delete_transient( 'digiconsent_review_notice_dismissed_temporarily' );
 wp_clear_scheduled_hook( 'digiconsent_daily_cleanup' );

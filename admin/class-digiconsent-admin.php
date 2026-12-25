@@ -35,13 +35,6 @@ class DigiConsent_Admin {
 	const CATEGORIES = array( 'necessary', 'analytics', 'marketing', 'functional' );
 
 	/**
-	 * Option that holds where the email offer stands: first, second or done.
-	 *
-	 * @var string
-	 */
-	const OPTIN_OPTION = 'digiconsent_optin';
-
-	/**
 	 * Get singleton instance of the DigiConsent_Admin class.
 	 *
 	 * @return DigiConsent_Admin Singleton instance.
@@ -66,7 +59,6 @@ class DigiConsent_Admin {
 		add_action( 'admin_post_digiconsent_save_category_settings', array( $this, 'save_category_settings' ) );
 		add_action( 'admin_post_digiconsent_banner_preview', array( $this, 'banner_preview' ) );
 		add_action( 'admin_post_digiconsent_hide_upgrade', array( $this, 'hide_upgrade' ) );
-		add_action( 'update_option_digiconsent_settings', array( $this, 'optin_after_publish' ) );
 		add_action( 'wp_ajax_digiconsent_optin', array( $this, 'ajax_optin' ) );
 		add_filter( 'admin_footer_text', array( $this, 'footer_text' ) );
 	}
@@ -212,18 +204,12 @@ class DigiConsent_Admin {
 
 		wp_enqueue_style( 'digiconsent-admin', DIGICONSENT_PLUGIN_URL . 'assets/css/admin.css', array(), DIGICONSENT_VERSION );
 
-		if ( ! in_array( $screen, array( 'digiconsent-settings', 'digiconsent-analytics' ), true ) ) {
-			// Registered only, for DigiConsent Pro 1.0 that lists it as a dependency on every screen.
-			wp_register_script( 'digiconsent-admin', DIGICONSENT_PLUGIN_URL . 'assets/js/admin.js', array(), DIGICONSENT_VERSION, true );
-			return;
-		}
-
 		$deps = array();
 
 		if ( 'digiconsent-analytics' === $screen ) {
 			wp_enqueue_script( 'digiconsent-chart', DIGICONSENT_PLUGIN_URL . 'assets/js/chart.min.js', array(), DIGICONSENT_VERSION, true );
 			$deps[] = 'digiconsent-chart';
-		} else {
+		} elseif ( 'digiconsent-settings' === $screen ) {
 			$tab = $this->get_active_tab();
 
 			if ( 'design' === $tab ) {
@@ -241,7 +227,11 @@ class DigiConsent_Admin {
 			}
 		}
 
-		wp_enqueue_script( 'digiconsent-admin', DIGICONSENT_PLUGIN_URL . 'assets/js/admin.js', $deps, DIGICONSENT_VERSION, true );
+		// Registered on every screen: the email offer of the dashboard asks for it, and DigiConsent Pro 1.0 depends on it.
+		wp_register_script( 'digiconsent-admin', DIGICONSENT_PLUGIN_URL . 'assets/js/admin.js', $deps, DIGICONSENT_VERSION, true );
+		if ( in_array( $screen, array( 'digiconsent-settings', 'digiconsent-analytics' ), true ) ) {
+			wp_enqueue_script( 'digiconsent-admin' );
+		}
 
 		wp_localize_script(
 			'digiconsent-admin',
@@ -525,45 +515,17 @@ class DigiConsent_Admin {
 	}
 
 	/**
-	 * Opens the email offer the first time an owner saves the settings, which publishes their banner.
-	 * Activation stores the defaults with add_option(), so the offer never comes from it.
-	 */
-	public function optin_after_publish() {
-		if ( current_user_can( 'manage_options' ) && ! get_option( self::OPTIN_OPTION ) ) {
-			update_option( self::OPTIN_OPTION, 'first', false );
-		}
-	}
-
-	/**
-	 * Card of the email offer this user sees on the settings screen: first, second, or none.
-	 * Never while DigiConsent Pro runs, which defines DIGICONSENT_PRO_VERSION.
-	 *
-	 * @return string first, second, or an empty string.
-	 */
-	public static function optin_step() {
-		if ( defined( 'DIGICONSENT_PRO_VERSION' ) || ! current_user_can( 'manage_options' ) ) {
-			return '';
-		}
-
-		$step = get_option( self::OPTIN_OPTION );
-
-		return in_array( $step, array( 'first', 'second' ), true ) ? $step : '';
-	}
-
-	/**
 	 * Answer to the email offer: "No thanks", or the address that digihold.me sends the PDF guide to.
 	 */
 	public function ajax_optin() {
 		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
 
-		$step = self::optin_step();
-
-		if ( ! $step ) {
+		if ( ! DigiConsent_Offer::waits() ) {
 			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'digiconsent' ) ), 403 );
 		}
 
 		if ( ! empty( $_POST['decline'] ) ) {
-			update_option( self::OPTIN_OPTION, 'first' === $step ? 'second' : 'done', false );
+			DigiConsent_Offer::close();
 			wp_send_json_success();
 		}
 
@@ -592,7 +554,7 @@ class DigiConsent_Admin {
 		$body     = json_decode( wp_remote_retrieve_body( $response ), true );
 
 		if ( 200 === (int) wp_remote_retrieve_response_code( $response ) && ! empty( $body['ok'] ) ) {
-			update_option( self::OPTIN_OPTION, 'done', false );
+			DigiConsent_Offer::close();
 			wp_send_json_success( array( 'message' => __( 'Done, the PDF is on its way, so check your inbox in a few minutes.', 'digiconsent' ) ) );
 		}
 

@@ -103,4 +103,12 @@ $figures = array(
 			</div>
 		</div>
 	</div>
+
+	<?php
+	// Once a visitor has answered the banner.
+	if ( DigiConsent_Offer::shows( static fn() => $summary['total_accepts'] + $summary['total_rejects'] > 0 ) ) {
+		wp_enqueue_script( 'digiconsent-admin' );
+		require DIGICONSENT_PLUGIN_DIR . 'admin/views/partials/optin.php';
+	}
+	?>
 </div>

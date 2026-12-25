@@ -1,6 +1,6 @@
 <?php
 /**
- * Email offer of the settings screen: the full card after the first save, the small one after a first "No thanks".
+ * Email offer of the dashboard.
  *
  * @package DigiConsent
  */
@@ -8,17 +8,9 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a method: its variables are local.
-
-$optin_step = DigiConsent_Admin::optin_step();
-
-if ( ! $optin_step ) {
-	return;
-}
 ?>
 
-<section class="digiconsent-sheet digiconsent-optin<?php echo 'second' === $optin_step ? ' is-small' : ''; ?>" aria-labelledby="digiconsent-optin-title" data-optin>
+<section class="digiconsent-sheet digiconsent-optin" aria-labelledby="digiconsent-optin-title" data-optin>
 	<h2 id="digiconsent-optin-title"><?php esc_html_e( 'Want 4 tests to check your cookie banner?', 'digiconsent' ); ?></h2>
 	<p class="description"><?php esc_html_e( 'Get the free PDF guide "Check that your cookie banner does its job" by email. You\'ll also get the DigiHold newsletter, the new articles of the blog every Friday and one email when a Digi plugin ships a new version.', 'digiconsent' ); ?></p>
 
