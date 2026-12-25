@@ -79,7 +79,7 @@ Consent is recorded on pages served by a cache plugin or a CDN. WP Rocket, LiteS
 
 On your pages, DigiConsent loads one script of 20 KB and one stylesheet of 18 KB, with no jQuery. The plugin itself calls no outside service unless you ask for the PDF guide, and the consent log and the statistics stay in the database of your site.
 
-The texts of the banner and of the settings panel come in English, French, German, Spanish and Italian, and Polylang and WPML can translate the texts you write yourself. Import and export moves every setting to another site as one JSON file, and an option deletes all the data when you delete the plugin.
+The texts of the banner and of the settings panel come in English, French, German, Spanish and Italian, and DigiTranslate, Polylang and WPML can translate the texts you write yourself. Import and export moves every setting to another site as one JSON file, and an option deletes all the data when you delete the plugin.
 
 = DigiConsent Pro, for sites with visitors from several countries =
 
@@ -171,7 +171,7 @@ The choice of each visitor is kept in a cookie in their browser, and each answer
 
 = Can I translate the banner? =
 
-The default texts come in English, French, German, Spanish and Italian and follow the language of the site. With Polylang or WPML you can translate the texts you write, and the privacy policy link goes to the page in the language of the visitor.
+The default texts come in English, French, German, Spanish and Italian and follow the language of the site. With DigiTranslate, Polylang or WPML you can translate the texts you write, and the privacy policy link goes to the page in the language of the visitor.
 
 = Does it slow down my site? =
 
