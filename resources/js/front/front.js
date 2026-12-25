@@ -451,6 +451,11 @@
             // Google learns the choice before the tags it governs run.
             this.updateGoogleConsentMode(categories);
 
+            // A Meta pixel already running would write its cookie again at its next event.
+            if (typeof window.fbq === 'function') {
+                window.fbq('consent', categories.marketing === true ? 'grant' : 'revoke');
+            }
+
             this.enableBlockedScripts();
 
             this.saveConsentToServer(consentData);
@@ -747,7 +752,7 @@
                     // LinkedIn Ads
                     'li_sugr', 'UserMatchHistory', 'AnalyticsSyncHistory', 'lms_ads', 'bcookie', 'lidc',
                     // Google Ads & DoubleClick
-                    'IDE', 'test_cookie', '__gads', '__gac', 'DSID', 'FLC', 'AID', 'TAID', 'exchange_uid',
+                    '_gcl_', '_gac_', 'IDE', 'test_cookie', '__gads', '__gpi', 'DSID', 'FLC', 'AID', 'TAID', 'exchange_uid',
                     // Bing Ads
                     '_uetsid', '_uetvid', 'MUID', 'MUIDB',
                     // Pinterest
@@ -785,11 +790,12 @@
                             // Short names match exactly, so a cookie of the site such as trp_language is never taken for "tr".
                             const prefix = pattern.startsWith('_') || pattern.endsWith('_') || pattern.length >= 6;
                             if (prefix ? cookieName.startsWith(pattern) : cookieName === pattern) {
-                                // Delete cookie for all possible paths and domains
                                 this.deleteCookie(cookieName);
-                                // Also try deleting with domain variants
-                                document.cookie = cookieName + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + window.location.hostname;
-                                document.cookie = cookieName + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + window.location.hostname;
+                                // Trackers set theirs on the widest domain they can, so every parent domain is tried too.
+                                const labels = window.location.hostname.split('.');
+                                for (let i = 0; i < labels.length - 1; i++) {
+                                    document.cookie = cookieName + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + labels.slice(i).join('.');
+                                }
                             }
                         });
                     });
