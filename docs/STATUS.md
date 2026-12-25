@@ -2,7 +2,9 @@
 
 Read `docs/DESIGN.md` for the look shared with DigiCommerce.
 
-## Next release (not released)
+## Released on 2026-12-26: 1.3.0 and Pro 1.2.0
+
+DigiConsent 1.3.0 is on WordPress.org (SVN r3892506, tag 1.3.0), and Pro 1.2.0 is in the shop of digihold.me. What it holds:
 
 - Changelog line: "Added: an optional email offer on the dashboard of the plugin, for a PDF guide with 4 tests that check your cookie banner. Nothing is sent unless you tick its box and click its button".
 - Email offer (guide `check-your-cookie-banner`, source `digiconsent`), on the dashboard of the plugin once a visitor has answered the banner. The guide replaces the cookie law alerts since 2026-12-25, because somebody had to write each alert by hand. Since 2026-12-25 one offer serves every free Digi plugin of the site, following `DigiHold/docs/emails/plugin-optins.md`: nothing during the 3 days after the first visit of a Digi screen, one card at a time, and one answer in any of them closes it in all of them. The site option `digihold_email_offer` holds the state (`since`, `who`, `until`, `done`), and the last Digi plugin deleted from the site deletes it. Only administrators see the card, never while a Pro plugin of DigiHold is active, and nothing leaves the site before the box is ticked and the button clicked. The code of the offer lives in `admin/class-digiconsent-admin.php` and `class-digiconsent-offer.php`.
