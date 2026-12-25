@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Exclusions for WP Rocket, LiteSpeed Cache, Autoptimize, SiteGround Speed Optimizer, W3 Total Cache, Perfmatters and FlyingPress.
+ * Exclusions for WP Rocket, LiteSpeed Cache, Autoptimize, SiteGround Speed Optimizer, W3 Total Cache, Perfmatters, FlyingPress and DigiCache.
  */
 class DigiConsent_Optimizers {
 
@@ -83,6 +83,9 @@ class DigiConsent_Optimizers {
 		add_filter( 'flying_press_exclude_from_minify:js', array( $this, 'add_keyword' ) );
 		add_filter( 'flying_press_exclude_from_delay:js', array( $this, 'add_delay_keywords' ) );
 		add_filter( 'flying_press_exclude_from_defer:js', array( $this, 'add_keyword' ) );
+
+		// DigiCache: its unused CSS cut keeps every class of the banner. It already leaves the tags above in place.
+		add_filter( 'digicache_used_css_safelist', array( $this, 'add_class_prefix' ) );
 	}
 
 	/**
@@ -162,6 +165,16 @@ class DigiConsent_Optimizers {
 	 */
 	public function add_stylesheet_path( $items ) {
 		return $this->merge( $items, array( wp_make_link_relative( DIGICONSENT_PLUGIN_URL ) . 'assets/css/front.css' ) );
+	}
+
+	/**
+	 * Every class of the banner starts with "digiconsent-": a trailing "*" makes DigiCache keep them all.
+	 *
+	 * @param mixed $items Class names.
+	 * @return array
+	 */
+	public function add_class_prefix( $items ) {
+		return $this->merge( $items, array( 'digiconsent-*' ) );
 	}
 
 	/**

@@ -267,6 +267,11 @@
             const displayDelay = parseInt(this.settings.display_delay) || 0;
 
             const actuallyShow = () => {
+                // A page the browser prepares ahead is not seen yet: no view counted, no timer, until it is shown.
+                if (document.prerendering) {
+                    document.addEventListener('prerenderingchange', actuallyShow, { once: true });
+                    return;
+                }
                 this.banner.style.display = 'block';
                 document.body.style.overflow = this.isFullscreen() ? 'hidden' : '';
 
