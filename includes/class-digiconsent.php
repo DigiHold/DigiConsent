@@ -261,6 +261,31 @@ class DigiConsent {
 	 * @return array Settings with untouched default texts translated.
 	 */
 	public static function translate_default_texts( $settings ) {
+		return self::swap_default_texts( $settings, 0, 1 );
+	}
+
+	/**
+	 * Put the English default back in place of a text that still holds its translation.
+	 *
+	 * The settings screen shows the defaults in the language of the site. Stored in English, they
+	 * keep following the language of each visitor.
+	 *
+	 * @param array $settings Settings about to be stored.
+	 * @return array Settings with untouched default texts in English.
+	 */
+	public static function restore_default_texts( $settings ) {
+		return self::swap_default_texts( $settings, 1, 0 );
+	}
+
+	/**
+	 * Replace each text equal to one version of its default by the other version.
+	 *
+	 * @param array $settings Plugin settings.
+	 * @param int   $from     Version to look for: 0 for English, 1 for the language of the site.
+	 * @param int   $to       Version to write.
+	 * @return array
+	 */
+	private static function swap_default_texts( $settings, $from, $to ) {
 		$texts = array(
 			'pre_heading_text'            => array( 'Hi there!', __( 'Hi there!', 'digiconsent' ) ),
 			'heading_text'                => array( "We're the cookies!", __( 'We\'re the cookies!', 'digiconsent' ) ),
@@ -275,8 +300,9 @@ class DigiConsent {
 			'cookie_settings_description' => array( 'We use cookies to enhance your browsing experience. You can choose which cookies you want to accept.', __( 'We use cookies to enhance your browsing experience. You can choose which cookies you want to accept.', 'digiconsent' ) ),
 		);
 		foreach ( $texts as $key => $text ) {
-			if ( ! isset( $settings[ $key ] ) || '' === $settings[ $key ] || $text[0] === $settings[ $key ] ) {
-				$settings[ $key ] = $text[1];
+			$missing = ! isset( $settings[ $key ] ) || '' === $settings[ $key ];
+			if ( $missing ? 1 === $to : $text[ $from ] === $settings[ $key ] ) {
+				$settings[ $key ] = $text[ $to ];
 			}
 		}
 
@@ -303,8 +329,8 @@ class DigiConsent {
 				continue;
 			}
 			foreach ( $fields as $field => $text ) {
-				if ( isset( $settings['cookie_categories'][ $category ][ $field ] ) && $text[0] === $settings['cookie_categories'][ $category ][ $field ] ) {
-					$settings['cookie_categories'][ $category ][ $field ] = $text[1];
+				if ( isset( $settings['cookie_categories'][ $category ][ $field ] ) && $text[ $from ] === $settings['cookie_categories'][ $category ][ $field ] ) {
+					$settings['cookie_categories'][ $category ][ $field ] = $text[ $to ];
 				}
 			}
 		}

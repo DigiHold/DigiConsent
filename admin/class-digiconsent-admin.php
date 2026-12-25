@@ -377,7 +377,7 @@ class DigiConsent_Admin {
 		 * @param array $input    What was posted and no schema described.
 		 * @param array $existing Stored settings.
 		 */
-		return apply_filters( 'digiconsent_sanitize_settings', $merged, $input, $existing );
+		return DigiConsent::restore_default_texts( apply_filters( 'digiconsent_sanitize_settings', $merged, $input, $existing ) );
 	}
 
 	/**
@@ -616,7 +616,7 @@ class DigiConsent_Admin {
 	 * Render settings page.
 	 */
 	public function render_settings_page() {
-		$settings   = wp_parse_args( get_option( 'digiconsent_settings', array() ), DigiConsent::get_instance()->get_default_options() );
+		$settings   = DigiConsent::translate_default_texts( wp_parse_args( get_option( 'digiconsent_settings', array() ), DigiConsent::get_instance()->get_default_options() ) );
 		$active_tab = $this->get_active_tab();
 		$tab_groups = $this->get_settings_tabs();
 		$tab_file   = $this->get_tab_file( $active_tab );
