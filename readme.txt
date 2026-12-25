@@ -242,6 +242,7 @@ The statistics charts use Chart.js 4.5.1 (MIT License, https://github.com/chartj
 * Updated: The charts, dates, devices and countries of the statistics follow the language of the site.
 * Updated: Support opens the WordPress.org forum, or the support page of your digihold.me account while a license covers this site. The same link is in the row of the plugin.
 * Fixed: A page the browser prepares ahead counts no banner view and starts no timer until the visitor opens it.
+* Fixed: When a visitor refuses marketing cookies, the cookies of Google Ads are erased too, on the parent domain as well, and a Meta pixel already running stops writing its own.
 * Removed: The notice that asked for a review on WordPress.org.
 
 = 1.2.0 =
