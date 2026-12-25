@@ -20,6 +20,7 @@ global $wpdb;
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}digiconsent_consent_log" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Removes the plugin table on request.
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}digiconsent_analytics" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Removes the plugin table on request.
 
+// The timestamp and the dismissal come from the review notice of 1.2.0 and before.
 foreach ( array( 'digiconsent_settings', 'digiconsent_activation_timestamp', 'digiconsent_review_notice_dismissed' ) as $digiconsent_option ) {
 	delete_option( $digiconsent_option );
 }
