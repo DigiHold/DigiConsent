@@ -551,7 +551,7 @@ class DigiConsent_Admin {
 	}
 
 	/**
-	 * Answer to the email offer: "No thanks", or the address that digihold.me adds to the cookie law alerts.
+	 * Answer to the email offer: "No thanks", or the address that digihold.me sends the PDF guide to.
 	 */
 	public function ajax_optin() {
 		check_ajax_referer( 'digiconsent-nonce', 'nonce' );
@@ -583,7 +583,7 @@ class DigiConsent_Admin {
 				'body'       => wp_json_encode(
 					array(
 						'email'  => $email,
-						'guide'  => 'cookie-law-alerts',
+						'guide'  => 'check-your-cookie-banner',
 						'source' => 'digiconsent',
 					)
 				),
@@ -593,7 +593,7 @@ class DigiConsent_Admin {
 
 		if ( 200 === (int) wp_remote_retrieve_response_code( $response ) && ! empty( $body['ok'] ) ) {
 			update_option( self::OPTIN_OPTION, 'done', false );
-			wp_send_json_success( array( 'message' => __( 'Done, a short email confirms it, so check your inbox in a few minutes.', 'digiconsent' ) ) );
+			wp_send_json_success( array( 'message' => __( 'Done, the PDF is on its way, so check your inbox in a few minutes.', 'digiconsent' ) ) );
 		}
 
 		wp_send_json_error(

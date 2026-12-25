@@ -254,7 +254,7 @@ msgid "Please check the email address and try again."
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:596
-msgid "Done, a short email confirms it, so check your inbox in a few minutes."
+msgid "Done, the PDF is on its way, so check your inbox in a few minutes."
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:612
@@ -538,11 +538,11 @@ msgid "Support"
 msgstr ""
 
 #: admin/views/partials/optin.php:22
-msgid "Want to hear when a cookie law changes?"
+msgid "Want 4 tests to check your cookie banner?"
 msgstr ""
 
 #: admin/views/partials/optin.php:23
-msgid "Get an email when a privacy law that DigiConsent is built around changes, such as GDPR in Europe or the CCPA in California, saying what changed and whether a setting needs a look. That's a few emails a year at most."
+msgid "Get the free PDF guide \"Check that your cookie banner does its job\" by email. You'll also get the DigiHold newsletter, the new articles of the blog every Friday and one email when a Digi plugin ships a new version."
 msgstr ""
 
 #: admin/views/partials/optin.php:26
@@ -550,11 +550,11 @@ msgid "Email address"
 msgstr ""
 
 #: admin/views/partials/optin.php:30
-msgid "Yes, send these alerts to this address"
+msgid "Yes, send the guide to this address"
 msgstr ""
 
 #: admin/views/partials/optin.php:33
-msgid "Send me the alerts"
+msgid "Email me the PDF"
 msgstr ""
 
 #: admin/views/partials/optin.php:34

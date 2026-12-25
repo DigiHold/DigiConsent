@@ -212,8 +212,8 @@ msgid "Please check the email address and try again."
 msgstr "Bitte prüfen Sie die E-Mail-Adresse und versuchen Sie es erneut."
 
 #: admin/class-digiconsent-admin.php:596
-msgid "Done, a short email confirms it, so check your inbox in a few minutes."
-msgstr "Fertig, Sie erhalten zur Bestätigung eine kurze E-Mail. Sehen Sie in ein paar Minuten in Ihrem Posteingang nach."
+msgid "Done, the PDF is on its way, so check your inbox in a few minutes."
+msgstr "Fertig, das PDF ist unterwegs. Sehen Sie in ein paar Minuten in Ihrem Posteingang nach."
 
 #: admin/class-digiconsent-admin.php:612
 msgid "You are not allowed to see this page."
@@ -486,24 +486,24 @@ msgid "Support"
 msgstr "Support"
 
 #: admin/views/partials/optin.php:22
-msgid "Want to hear when a cookie law changes?"
-msgstr "Möchten Sie informiert werden, wenn sich ein Cookie-Gesetz ändert?"
+msgid "Want 4 tests to check your cookie banner?"
+msgstr "Möchten Sie Ihr Cookie-Banner mit 4 Tests prüfen?"
 
 #: admin/views/partials/optin.php:23
-msgid "Get an email when a privacy law that DigiConsent is built around changes, such as GDPR in Europe or the CCPA in California, saying what changed and whether a setting needs a look. That's a few emails a year at most."
-msgstr "Erhalten Sie eine E-Mail, wenn sich ein Datenschutzgesetz ändert, auf das DigiConsent ausgelegt ist, etwa die DSGVO in Europa oder der CCPA in Kalifornien. Darin steht, was sich geändert hat und ob Sie eine Einstellung prüfen sollten. Das sind höchstens ein paar E-Mails im Jahr."
+msgid "Get the free PDF guide \"Check that your cookie banner does its job\" by email. You'll also get the DigiHold newsletter, the new articles of the blog every Friday and one email when a Digi plugin ships a new version."
+msgstr "Holen Sie sich den kostenlosen PDF-Leitfaden „Prüfen Sie, ob Ihr Cookie-Banner seine Arbeit macht“ per E-Mail. Außerdem bekommen Sie den DigiHold-Newsletter, jeden Freitag die neuen Artikel des Blogs und eine E-Mail, wenn eine neue Version eines Digi-Plugins erscheint."
 
 #: admin/views/partials/optin.php:26
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
 #: admin/views/partials/optin.php:30
-msgid "Yes, send these alerts to this address"
-msgstr "Ja, diese Hinweise an diese Adresse senden"
+msgid "Yes, send the guide to this address"
+msgstr "Ja, den Leitfaden an diese Adresse senden"
 
 #: admin/views/partials/optin.php:33
-msgid "Send me the alerts"
-msgstr "Hinweise erhalten"
+msgid "Email me the PDF"
+msgstr "PDF per E-Mail erhalten"
 
 #: admin/views/partials/optin.php:34
 msgid "No thanks"
