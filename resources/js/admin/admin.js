@@ -2,6 +2,7 @@
     'use strict';
 
     const i18n = (window.digiconsentAdmin && window.digiconsentAdmin.i18n) || {};
+    const percent = new Intl.NumberFormat(document.documentElement.lang || 'en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
     const DigiConsentAdmin = {
         range: { days: 30 },
@@ -537,7 +538,7 @@
                 stats[0].textContent = summary.total_views.toLocaleString();
                 stats[1].textContent = summary.total_accepts.toLocaleString();
                 stats[2].textContent = summary.total_rejects.toLocaleString();
-                stats[3].textContent = summary.acceptance_rate.toFixed(1) + '%';
+                stats[3].textContent = percent.format(summary.acceptance_rate) + '%';
             }
         },
 
@@ -638,7 +639,7 @@
             return new Chart(canvas, {
                 type: 'doughnut',
                 data: {
-                    labels: ['Analytics', 'Marketing', 'Functional'],
+                    labels: [i18n.analytics, i18n.marketing, i18n.functional],
                     datasets: [{
                         data: [totalAnalytics, totalMarketing, totalFunctional],
                         backgroundColor: [
@@ -667,7 +668,7 @@
                                     const label = context.label || '';
                                     const value = context.parsed || 0;
                                     const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                    const percentage = total > 0 ? percent.format((value / total) * 100) : 0;
                                     return `${label}: ${value} (${percentage}%)`;
                                 }
                             }
@@ -683,9 +684,9 @@
             return new Chart(canvas, {
                 type: 'bar',
                 data: {
-                    labels: ['Acceptance Rate', 'Rejection Rate'],
+                    labels: [i18n.acceptanceRate, i18n.rejectionRate],
                     datasets: [{
-                        label: 'Rate (%)',
+                        label: '%',
                         data: [summary.acceptance_rate, summary.rejection_rate],
                         backgroundColor: [
                             'rgba(43, 130, 98, 0.85)',
@@ -708,7 +709,7 @@
                         tooltip: {
                             callbacks: {
                                 label: function(context) {
-                                    return context.parsed.y.toFixed(1) + '%';
+                                    return percent.format(context.parsed.y) + '%';
                                 }
                             }
                         }
@@ -736,8 +737,7 @@
             const acceptanceRates = [];
 
             deviceData.forEach(device => {
-                const deviceName = device.device.charAt(0).toUpperCase() + device.device.slice(1);
-                labels.push(deviceName);
+                labels.push(i18n[device.device] || device.device);
                 consents.push(parseInt(device.total_consents));
                 accepts.push(parseInt(device.accepts));
                 const rate = device.total_consents > 0 ? ((device.accepts / device.total_consents) * 100).toFixed(1) : 0;
@@ -749,13 +749,13 @@
                 data: {
                     labels: labels,
                     datasets: [{
-                        label: 'Total Consents',
+                        label: i18n.answers,
                         data: consents,
                         backgroundColor: 'rgba(31, 107, 80, 0.9)',
                         borderColor: '#1f6b50',
                         borderWidth: 2
                     }, {
-                        label: 'Accepts',
+                        label: i18n.accepted,
                         data: accepts,
                         backgroundColor: 'rgba(43, 130, 98, 0.85)',
                         borderColor: '#2b8262',
@@ -773,7 +773,7 @@
                             callbacks: {
                                 afterLabel: function(context) {
                                     const index = context.dataIndex;
-                                    return 'Acceptance Rate: ' + acceptanceRates[index] + '%';
+                                    return i18n.acceptanceRate + ': ' + percent.format(acceptanceRates[index]) + '%';
                                 }
                             }
                         }
@@ -797,40 +797,10 @@
             const accepts = [];
             const rejects = [];
 
-            const countryNames = {
-                // Major countries
-                'US': 'United States', 'GB': 'United Kingdom', 'FR': 'France', 'DE': 'Germany',
-                'IT': 'Italy', 'ES': 'Spain', 'CA': 'Canada', 'AU': 'Australia', 'JP': 'Japan',
-                'CN': 'China', 'IN': 'India', 'BR': 'Brazil', 'MX': 'Mexico', 'RU': 'Russia',
-                'KR': 'South Korea', 'ID': 'Indonesia', 'TR': 'Turkey', 'SA': 'Saudi Arabia',
-                'AR': 'Argentina', 'ZA': 'South Africa', 'EG': 'Egypt', 'TH': 'Thailand',
-                'PH': 'Philippines', 'VN': 'Vietnam', 'PK': 'Pakistan', 'BD': 'Bangladesh',
-                'NG': 'Nigeria', 'MY': 'Malaysia', 'SG': 'Singapore', 'IL': 'Israel',
-                // European Union
-                'NL': 'Netherlands', 'BE': 'Belgium', 'SE': 'Sweden', 'NO': 'Norway',
-                'DK': 'Denmark', 'FI': 'Finland', 'PL': 'Poland', 'CH': 'Switzerland',
-                'AT': 'Austria', 'IE': 'Ireland', 'PT': 'Portugal', 'GR': 'Greece',
-                'CZ': 'Czech Republic', 'RO': 'Romania', 'HU': 'Hungary', 'BG': 'Bulgaria',
-                'SK': 'Slovakia', 'HR': 'Croatia', 'LT': 'Lithuania', 'LV': 'Latvia',
-                'EE': 'Estonia', 'SI': 'Slovenia', 'CY': 'Cyprus', 'LU': 'Luxembourg',
-                'MT': 'Malta',
-                // Latin America
-                'PE': 'Peru', 'CL': 'Chile', 'CO': 'Colombia', 'VE': 'Venezuela',
-                'EC': 'Ecuador', 'BO': 'Bolivia', 'PY': 'Paraguay', 'UY': 'Uruguay',
-                'CR': 'Costa Rica', 'PA': 'Panama', 'GT': 'Guatemala', 'DO': 'Dominican Republic',
-                // Middle East & Africa
-                'AE': 'United Arab Emirates', 'QA': 'Qatar', 'KW': 'Kuwait', 'OM': 'Oman',
-                'JO': 'Jordan', 'LB': 'Lebanon', 'MA': 'Morocco', 'TN': 'Tunisia',
-                'KE': 'Kenya', 'GH': 'Ghana', 'ET': 'Ethiopia', 'UG': 'Uganda',
-                // Asia Pacific
-                'NZ': 'New Zealand', 'HK': 'Hong Kong', 'TW': 'Taiwan', 'MM': 'Myanmar',
-                'KH': 'Cambodia', 'LA': 'Laos', 'NP': 'Nepal', 'LK': 'Sri Lanka',
-                'KZ': 'Kazakhstan', 'UZ': 'Uzbekistan', 'MN': 'Mongolia'
-            };
+            const countries = new Intl.DisplayNames([document.documentElement.lang || 'en'], { type: 'region' });
 
             geoData.forEach(geo => {
-                const countryLabel = countryNames[geo.country] || geo.country;
-                labels.push(countryLabel);
+                labels.push(/^[A-Z]{2}$/.test(geo.country) ? countries.of(geo.country) : i18n.unknown);
                 consents.push(parseInt(geo.total_consents));
                 accepts.push(parseInt(geo.accepts));
                 rejects.push(parseInt(geo.rejects));
@@ -841,13 +811,13 @@
                 data: {
                     labels: labels,
                     datasets: [{
-                        label: 'Accepts',
+                        label: i18n.accepted,
                         data: accepts,
                         backgroundColor: 'rgba(43, 130, 98, 0.85)',
                         borderColor: '#2b8262',
                         borderWidth: 2
                     }, {
-                        label: 'Rejects',
+                        label: i18n.rejected,
                         data: rejects,
                         backgroundColor: 'rgba(198, 40, 40, 0.75)',
                         borderColor: '#c62828',
@@ -868,8 +838,8 @@
                                     const index = items[0].dataIndex;
                                     const total = consents[index];
                                     const acceptCount = accepts[index];
-                                    const rate = total > 0 ? ((acceptCount / total) * 100).toFixed(1) : 0;
-                                    return 'Total: ' + total + '\nAcceptance Rate: ' + rate + '%';
+                                    const rate = total > 0 ? percent.format((acceptCount / total) * 100) : 0;
+                                    return i18n.answers + ': ' + total + '\n' + i18n.acceptanceRate + ': ' + rate + '%';
                                 }
                             }
                         }
