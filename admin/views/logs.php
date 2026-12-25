@@ -14,9 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a method: its variables are local.
 
 $choices        = array(
-	'accept'          => array( __( 'Accepted', 'digiconsent' ), 'is-accept' ),
+	'accept'          => array( _x( 'Accepted', 'choice of one visitor', 'digiconsent' ), 'is-accept' ),
 	'implicit_accept' => array( __( 'Accepted by browsing', 'digiconsent' ), 'is-accept' ),
-	'reject'          => array( __( 'Rejected', 'digiconsent' ), 'is-reject' ),
+	'reject'          => array( _x( 'Rejected', 'choice of one visitor', 'digiconsent' ), 'is-reject' ),
 	'custom'          => array( __( 'Chose categories', 'digiconsent' ), '' ),
 	'do_not_sell'     => array( __( 'Refused sale or sharing', 'digiconsent' ), 'is-reject' ),
 );
