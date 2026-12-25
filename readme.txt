@@ -16,7 +16,7 @@ DigiConsent is a cookie consent plugin for WordPress. It shows a banner that ask
 
 You paste the id of each service and DigiConsent adds its script for you, with no code to write. Every answer is kept in a consent log as proof. The plugin is built around the rules of GDPR and the ePrivacy Directive in Europe, CCPA and CPRA in California, LGPD in Brazil and POPIA in South Africa.
 
-The [DigiConsent page](https://digihold.me/wordpress-cookie-consent-plugin/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) shows the plugin in pictures and compares the free version with Pro in a table.
+See the plugin in pictures on the [DigiConsent page](https://digihold.me/wordpress-cookie-consent-plugin/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi).
 
 = Everything you need for cookie consent, in the free plugin =
 
@@ -79,11 +79,11 @@ Consent is recorded on pages served by a cache plugin or a CDN. WP Rocket, LiteS
 
 On your pages, DigiConsent loads one script of 20 KB and one stylesheet of 18 KB, with no jQuery. The plugin itself calls no outside service unless you ask for the PDF guide, and the consent log and the statistics stay in the database of your site.
 
-The texts of the banner and of the settings panel come in English, French and Spanish, and Polylang and WPML can translate the texts you write yourself. Import and export moves every setting to another site as one JSON file, and an option deletes all the data when you delete the plugin.
+The texts of the banner and of the settings panel come in English, French, German, Spanish and Italian, and Polylang and WPML can translate the texts you write yourself. Import and export moves every setting to another site as one JSON file, and an option deletes all the data when you delete the plugin.
 
 = DigiConsent Pro, for sites with visitors from several countries =
 
-DigiConsent Pro adds the tools below to the same settings screen. It's included in [DigiBundle](https://digihold.me/pricing/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) with every other Digi Pro plugin, and it updates from your WordPress dashboard like any other plugin.
+DigiConsent Pro adds the tools below to the same settings screen. It updates from your WordPress dashboard like any other plugin.
 
 = Pro: a different banner for each country or US state =
 
@@ -119,7 +119,7 @@ A [small round button](https://digihold.me/docs/digiconsent/floating-manage-butt
 
 Give your privacy policy a version number in DigiConsent Pro. When you change it, every visitor is asked again, and the banner can tell those who already answered what changed. The consent log keeps the version each visitor agreed to.
 
-DigiConsent Pro comes with [DigiBundle](https://digihold.me/pricing/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi), one license for the Pro version of all 14 Digi products, 12 plugins and 2 themes. You can compare the free version with Pro on the [DigiConsent page](https://digihold.me/wordpress-cookie-consent-plugin/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi).
+DigiConsent Pro comes with [DigiBundle](https://digihold.me/pricing/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi), one license for the Pro version of all 14 Digi products. The [DigiConsent page](https://digihold.me/wordpress-cookie-consent-plugin/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) compares it with the free plugin.
 
 == Installation ==
 
@@ -171,7 +171,7 @@ The choice of each visitor is kept in a cookie in their browser, and each answer
 
 = Can I translate the banner? =
 
-The default texts come in English, French and Spanish and follow the language of the site. With Polylang or WPML you can translate the texts you write, and the privacy policy link goes to the page in the language of the visitor.
+The default texts come in English, French, German, Spanish and Italian and follow the language of the site. With Polylang or WPML you can translate the texts you write, and the privacy policy link goes to the page in the language of the visitor.
 
 = Does it slow down my site? =
 
@@ -185,7 +185,7 @@ A theme can override the banner and the settings panel from a `digiconsent` fold
 
 DigiConsent itself connects to no outside service unless you ask for the PDF guide (see DigiHold below). It adds the script of a service below only once you paste the id or the key of that service in its settings. From then on, the browser of your visitors loads that script from the service and sends it data.
 
-The services of the Analytics, Marketing and Functional tabs follow the consent rule you chose in the General tab. With opt in they load only after the visitor accepts their category, with opt out they load until the visitor refuses, and with notice only they load right away. Google Maps and Google reCAPTCHA are in the Necessary tab and load on every page, whatever the visitor answers.
+The services of the Analytics, Marketing and Functional tabs follow the consent rule of the General tab. With opt in they load once the visitor accepts their category, with opt out until the visitor refuses, and with notice only right away. Google Maps and Google reCAPTCHA are in the Necessary tab and load on every page, whatever the visitor answers.
 
 **Google Tag Manager**, which runs the tags of your Tag Manager account, loads from www.googletagmanager.com once you save a container ID in the Analytics tab. The data it sends depends on the tags of your container. See its [terms](https://marketingplatform.google.com/about/analytics/tag-manager/use-policy/) and [privacy policy](https://policies.google.com/privacy).
 
@@ -215,7 +215,7 @@ Only when you tick the box of the email offer and click its button, the plugin s
 
 == Source code ==
 
-The JavaScript and CSS files of the `assets` folder are built from the sources of the `resources` folder, which ships with the plugin and is on [GitHub](https://github.com/DigiHold/DigiConsent). `package.json` lists the command that builds each file, and `npm install` then `npm run build` builds them all.
+The JavaScript and CSS files of the `assets` folder are built from the sources of the `resources` folder, which ships with the plugin and is on [GitHub](https://github.com/DigiHold/DigiConsent). Run `npm install`, then `npm run build`, to build every file of that folder.
 
 The statistics charts use Chart.js 4.5.1 (MIT License, https://github.com/chartjs/Chart.js) and the color fields use Coloris (MIT License, https://github.com/mdbassit/Coloris). The admin screens use the Inter typeface, shipped in `assets/fonts/` under the SIL Open Font License 1.1 (https://github.com/rsms/inter).
 
