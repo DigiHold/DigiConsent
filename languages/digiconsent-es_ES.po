@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DigiConsent 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiconsent\n"
-"POT-Creation-Date: 2026-12-25T12:17:18+00:00\n"
-"PO-Revision-Date: 2026-12-25T12:54:45+00:00\n"
+"POT-Creation-Date: 2026-12-25T13:25:55+00:00\n"
+"PO-Revision-Date: 2026-12-25T13:28:17+00:00\n"
 "Last-Translator: DigiHold\n"
 "Language-Team: es_ES\n"
 "Language: es_ES\n"
@@ -38,6 +38,10 @@ msgstr "DigiHold"
 #: digiconsent.php
 msgid "https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiconsent"
 msgstr "https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiconsent"
+
+#: admin/class-digiconsent-admin-ui.php:323
+msgid "No page"
+msgstr "Ninguna página"
 
 #: admin/class-digiconsent-admin-ui.php:390 admin/class-digiconsent-admin.php:259
 msgid "Choose an image"
@@ -95,15 +99,15 @@ msgstr "Categorías de cookies"
 msgid "Necessary"
 msgstr "Necesarias"
 
-#: admin/class-digiconsent-admin.php:134 admin/views/logs.php:25 includes/class-digiconsent-analytics.php:181
+#: admin/class-digiconsent-admin.php:134 admin/class-digiconsent-admin.php:271 admin/views/logs.php:25 includes/class-digiconsent-analytics.php:181
 msgid "Analytics"
 msgstr "Analítica"
 
-#: admin/class-digiconsent-admin.php:135 admin/views/logs.php:26 includes/class-digiconsent-analytics.php:182
+#: admin/class-digiconsent-admin.php:135 admin/class-digiconsent-admin.php:272 admin/views/logs.php:26 includes/class-digiconsent-analytics.php:182
 msgid "Marketing"
 msgstr "Marketing"
 
-#: admin/class-digiconsent-admin.php:136 admin/views/logs.php:27 includes/class-digiconsent-analytics.php:183
+#: admin/class-digiconsent-admin.php:136 admin/class-digiconsent-admin.php:273 admin/views/logs.php:27 includes/class-digiconsent-analytics.php:183
 msgid "Functional"
 msgstr "Funcionales"
 
@@ -118,6 +122,10 @@ msgstr "Importar y exportar"
 #: admin/class-digiconsent-admin.php:253
 msgid "You have changes to save"
 msgstr "Tienes cambios sin guardar"
+
+#: admin/class-digiconsent-admin.php:254 admin/views/settings.php:80
+msgid "All changes are saved"
+msgstr "Todos los cambios están guardados"
 
 #: admin/class-digiconsent-admin.php:256
 msgid "Copied"
@@ -147,13 +155,13 @@ msgstr "No se han podido exportar los ajustes."
 msgid "The settings could not be imported."
 msgstr "No se han podido importar los ajustes."
 
-#: admin/class-digiconsent-admin.php:264 admin/class-digiconsent-admin.php:684
+#: admin/class-digiconsent-admin.php:264 admin/class-digiconsent-admin.php:694
 msgid "This file is not a DigiConsent settings file."
 msgstr "Este archivo no es un archivo de ajustes de DigiConsent."
 
 #: admin/class-digiconsent-admin.php:265 includes/class-digiconsent-analytics.php:178
 msgid "Views"
-msgstr "Visitas"
+msgstr "Visualizaciones"
 
 #: admin/class-digiconsent-admin.php:266 admin/views/analytics.php:18 admin/views/dashboard.php:64
 msgid "Accepted"
@@ -163,55 +171,79 @@ msgstr "Aceptado"
 msgid "Rejected"
 msgstr "Rechazado"
 
-#: admin/class-digiconsent-admin.php:268 admin/class-digiconsent-admin.php:591
+#: admin/class-digiconsent-admin.php:268 includes/class-digiconsent-analytics.php:174
+msgid "Acceptance Rate"
+msgstr "Tasa de aceptación"
+
+#: admin/class-digiconsent-admin.php:269 includes/class-digiconsent-analytics.php:175
+msgid "Rejection Rate"
+msgstr "Tasa de rechazo"
+
+#: admin/class-digiconsent-admin.php:270
+msgid "Answers"
+msgstr "Respuestas"
+
+#: admin/class-digiconsent-admin.php:274
+msgid "Desktop"
+msgstr "Escritorio"
+
+#: admin/class-digiconsent-admin.php:276
+msgid "Tablet"
+msgstr "Tableta"
+
+#: admin/class-digiconsent-admin.php:277 admin/views/logs.php:67
+msgid "Unknown"
+msgstr "Desconocido"
+
+#: admin/class-digiconsent-admin.php:278 admin/class-digiconsent-admin.php:601
 msgid "The email couldn't be sent, so please try again in a minute."
 msgstr "No se ha podido enviar el correo electrónico. Por favor, inténtalo de nuevo en un minuto."
 
-#: admin/class-digiconsent-admin.php:509
+#: admin/class-digiconsent-admin.php:519
 msgid "You are not allowed to change these settings."
 msgstr "No tienes permisos para cambiar estos ajustes."
 
-#: admin/class-digiconsent-admin.php:552 admin/class-digiconsent-admin.php:659 admin/class-digiconsent-admin.php:678 admin/class-digiconsent-admin.php:713 includes/class-digiconsent-analytics.php:48 includes/class-digiconsent-analytics.php:71
+#: admin/class-digiconsent-admin.php:562 admin/class-digiconsent-admin.php:669 admin/class-digiconsent-admin.php:688 admin/class-digiconsent-admin.php:723 includes/class-digiconsent-analytics.php:48 includes/class-digiconsent-analytics.php:71
 msgid "You are not allowed to do this."
 msgstr "No tienes permisos para hacer esto."
 
-#: admin/class-digiconsent-admin.php:563
+#: admin/class-digiconsent-admin.php:573
 msgid "Please check the email address and try again."
 msgstr "Por favor, revisa la dirección de correo electrónico e inténtalo de nuevo."
 
-#: admin/class-digiconsent-admin.php:586
+#: admin/class-digiconsent-admin.php:596
 msgid "Done, a short email confirms it, so check your inbox in a few minutes."
 msgstr "Hecho. Recibirás un breve correo electrónico de confirmación, así que revisa tu bandeja de entrada dentro de unos minutos."
 
-#: admin/class-digiconsent-admin.php:602
+#: admin/class-digiconsent-admin.php:612
 msgid "You are not allowed to see this page."
 msgstr "No tienes permisos para ver esta página."
 
-#: admin/class-digiconsent-admin.php:689
+#: admin/class-digiconsent-admin.php:699
 msgid "The settings are imported."
 msgstr "Los ajustes se han importado."
 
 #. translators: 1: version that exported the file, 2: version installed
-#: admin/class-digiconsent-admin.php:695
+#: admin/class-digiconsent-admin.php:705
 #, php-format
 msgid "They come from version %1$s and this site runs %2$s, so check each tab once."
 msgstr "Proceden de la versión %1$s y este sitio usa la %2$s, así que dales un repaso a todas las pestañas."
 
-#: admin/class-digiconsent-admin.php:709
+#: admin/class-digiconsent-admin.php:719
 msgid "This form has expired. Go back, reload the page and save again."
 msgstr "Este formulario ha caducado. Vuelve atrás, recarga la página y guarda de nuevo."
 
-#: admin/class-digiconsent-admin.php:719
+#: admin/class-digiconsent-admin.php:729
 msgid "This cookie category does not exist."
 msgstr "Esta categoría de cookies no existe."
 
 #. translators: %s: link to the reviews of DigiConsent on WordPress.org
-#: admin/class-digiconsent-admin.php:770
+#: admin/class-digiconsent-admin.php:780
 #, php-format
 msgid "If DigiConsent helps you, %s helps other people find it."
 msgstr "Si DigiConsent te resulta útil, %s ayuda a que otras personas lo encuentren."
 
-#: admin/class-digiconsent-admin.php:771
+#: admin/class-digiconsent-admin.php:781
 msgid "a review on WordPress.org"
 msgstr "una valoración en WordPress.org"
 
@@ -412,10 +444,6 @@ msgstr "Dirección"
 #: admin/views/logs.php:59
 msgid "Policy"
 msgstr "Política"
-
-#: admin/views/logs.php:67
-msgid "Unknown"
-msgstr "Desconocido"
 
 #: admin/views/logs.php:83
 msgid "The browser sent Global Privacy Control, so what sells or shares personal data stayed off."
@@ -1105,9 +1133,29 @@ msgstr "Sustituye los ajustes de este sitio por los del archivo. Exporta primero
 msgid "Choose a file"
 msgstr "Elegir un archivo"
 
+#: admin/views/settings-tabs/import-export.php:39
+msgid "Uninstall"
+msgstr "Desinstalación"
+
+#: admin/views/settings-tabs/import-export.php:44
+msgid "Delete everything when the plugin is deleted"
+msgstr "Borrar todo al borrar el plugin"
+
 #: admin/views/settings-tabs/import-export.php:45
 msgid "The settings, the consent log and the statistics are removed for good. Leave it off to keep them for a later install."
 msgstr "Los ajustes, el registro de consentimientos y las estadísticas se eliminan definitivamente. Déjalo desactivado si quieres conservarlos para una instalación posterior."
+
+#: admin/views/settings.php:23
+msgid "The settings of this tab are saved."
+msgstr "Se han guardado los ajustes de esta pestaña."
+
+#: admin/views/settings.php:32
+msgid "Settings tab"
+msgstr "Pestaña de ajustes"
+
+#: admin/views/settings.php:43
+msgid "Settings tabs"
+msgstr "Pestañas de ajustes"
 
 #: admin/views/settings.php:54 admin/views/settings.php:55
 msgid "DigiConsent Pro"
@@ -1129,6 +1177,10 @@ msgstr "Ver DigiBundle"
 msgid "Hide this box"
 msgstr "Ocultar este recuadro"
 
+#: admin/views/settings.php:81
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
 #: includes/class-digiconsent-analytics.php:111
 msgid "j M"
 msgstr "j M"
@@ -1148,14 +1200,6 @@ msgstr "Aceptaciones totales"
 #: includes/class-digiconsent-analytics.php:173
 msgid "Total Rejects"
 msgstr "Rechazos totales"
-
-#: includes/class-digiconsent-analytics.php:174
-msgid "Acceptance Rate"
-msgstr "Tasa de aceptación"
-
-#: includes/class-digiconsent-analytics.php:175
-msgid "Rejection Rate"
-msgstr "Tasa de rechazo"
 
 #: includes/class-digiconsent-analytics.php:179
 msgid "Accepts"

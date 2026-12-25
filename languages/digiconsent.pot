@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T12:17:18+00:00\n"
+"POT-Creation-Date: 2026-12-25T13:25:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: digiconsent\n"
@@ -112,18 +112,21 @@ msgid "Necessary"
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:134
+#: admin/class-digiconsent-admin.php:271
 #: admin/views/logs.php:25
 #: includes/class-digiconsent-analytics.php:181
 msgid "Analytics"
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:135
+#: admin/class-digiconsent-admin.php:272
 #: admin/views/logs.php:26
 #: includes/class-digiconsent-analytics.php:182
 msgid "Marketing"
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:136
+#: admin/class-digiconsent-admin.php:273
 #: admin/views/logs.php:27
 #: includes/class-digiconsent-analytics.php:183
 msgid "Functional"
@@ -176,7 +179,7 @@ msgid "The settings could not be imported."
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:264
-#: admin/class-digiconsent-admin.php:684
+#: admin/class-digiconsent-admin.php:694
 msgid "This file is not a DigiConsent settings file."
 msgstr ""
 
@@ -198,60 +201,91 @@ msgid "Rejected"
 msgstr ""
 
 #: admin/class-digiconsent-admin.php:268
-#: admin/class-digiconsent-admin.php:591
+#: includes/class-digiconsent-analytics.php:174
+msgid "Acceptance Rate"
+msgstr ""
+
+#: admin/class-digiconsent-admin.php:269
+#: includes/class-digiconsent-analytics.php:175
+msgid "Rejection Rate"
+msgstr ""
+
+#: admin/class-digiconsent-admin.php:270
+msgid "Answers"
+msgstr ""
+
+#: admin/class-digiconsent-admin.php:274
+msgid "Desktop"
+msgstr ""
+
+#: admin/class-digiconsent-admin.php:275
+msgid "Mobile"
+msgstr ""
+
+#: admin/class-digiconsent-admin.php:276
+msgid "Tablet"
+msgstr ""
+
+#: admin/class-digiconsent-admin.php:277
+#: admin/views/logs.php:67
+msgid "Unknown"
+msgstr ""
+
+#: admin/class-digiconsent-admin.php:278
+#: admin/class-digiconsent-admin.php:601
 msgid "The email couldn't be sent, so please try again in a minute."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:509
+#: admin/class-digiconsent-admin.php:519
 msgid "You are not allowed to change these settings."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:552
-#: admin/class-digiconsent-admin.php:659
-#: admin/class-digiconsent-admin.php:678
-#: admin/class-digiconsent-admin.php:713
+#: admin/class-digiconsent-admin.php:562
+#: admin/class-digiconsent-admin.php:669
+#: admin/class-digiconsent-admin.php:688
+#: admin/class-digiconsent-admin.php:723
 #: includes/class-digiconsent-analytics.php:48
 #: includes/class-digiconsent-analytics.php:71
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:563
+#: admin/class-digiconsent-admin.php:573
 msgid "Please check the email address and try again."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:586
+#: admin/class-digiconsent-admin.php:596
 msgid "Done, a short email confirms it, so check your inbox in a few minutes."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:602
+#: admin/class-digiconsent-admin.php:612
 msgid "You are not allowed to see this page."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:689
+#: admin/class-digiconsent-admin.php:699
 msgid "The settings are imported."
 msgstr ""
 
 #. translators: 1: version that exported the file, 2: version installed
-#: admin/class-digiconsent-admin.php:695
+#: admin/class-digiconsent-admin.php:705
 #, php-format
 msgid "They come from version %1$s and this site runs %2$s, so check each tab once."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:709
+#: admin/class-digiconsent-admin.php:719
 msgid "This form has expired. Go back, reload the page and save again."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:719
+#: admin/class-digiconsent-admin.php:729
 msgid "This cookie category does not exist."
 msgstr ""
 
 #. translators: %s: link to the reviews of DigiConsent on WordPress.org
-#: admin/class-digiconsent-admin.php:770
+#: admin/class-digiconsent-admin.php:780
 #, php-format
 msgid "If DigiConsent helps you, %s helps other people find it."
 msgstr ""
 
-#: admin/class-digiconsent-admin.php:771
+#: admin/class-digiconsent-admin.php:781
 msgid "a review on WordPress.org"
 msgstr ""
 
@@ -458,10 +492,6 @@ msgstr ""
 
 #: admin/views/logs.php:59
 msgid "Policy"
-msgstr ""
-
-#: admin/views/logs.php:67
-msgid "Unknown"
 msgstr ""
 
 #: admin/views/logs.php:83
@@ -1237,14 +1267,6 @@ msgstr ""
 
 #: includes/class-digiconsent-analytics.php:173
 msgid "Total Rejects"
-msgstr ""
-
-#: includes/class-digiconsent-analytics.php:174
-msgid "Acceptance Rate"
-msgstr ""
-
-#: includes/class-digiconsent-analytics.php:175
-msgid "Rejection Rate"
 msgstr ""
 
 #: includes/class-digiconsent-analytics.php:179
