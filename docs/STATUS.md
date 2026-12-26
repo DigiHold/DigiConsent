@@ -2,6 +2,14 @@
 
 Read `docs/DESIGN.md` for the look shared with DigiCommerce.
 
+## Released on 2026-12-26: 1.3.2
+
+DigiConsent 1.3.2 is on WordPress.org (SVN r3894133, tag 1.3.2) and on digihold.me. Pro stays at 1.2.1.
+
+- The cookie list showed `digiconsent`, a cookie that doesn't exist. `DigiConsent_Cookie_Database::get_own_cookies()` lists the 2 cookies `front.js` sets: `digiconsent_consent`, with the duration of "Ask again after", and `digiconsent_id`, only while the consent log or the banner statistics are on. Nothing is saved in the settings, so existing sites need no migration.
+- With Pro, a country rule can give its own duration to the consent cookie. The list keeps the general one.
+- Checks: `docs/tests/cookie-list.php` (9, `wp eval-file`), update from 1.3.1 with its settings unchanged, and the list compared with the cookies of a real browser on digihold.me at 1440 and 390.
+
 ## Released on 2026-12-26: 1.3.1 and Pro 1.2.1
 
 DigiConsent 1.3.1 is on WordPress.org (SVN r3892556, tag 1.3.1), and Pro 1.2.1 is in the shop of digihold.me.
