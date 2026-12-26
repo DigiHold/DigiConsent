@@ -2,6 +2,14 @@
 
 Read `docs/DESIGN.md` for the look shared with DigiCommerce.
 
+## Released on 2026-12-26: 1.3.1 and Pro 1.2.1
+
+DigiConsent 1.3.1 is on WordPress.org (SVN r3892556, tag 1.3.1), and Pro 1.2.1 is in the shop of digihold.me.
+
+- What the server prints no longer depends on the saved choice while the banner script runs (`inject_scripts_for_section()`, and `replace_iframe()` in Pro). Before, a page built for a visitor who had accepted could enter a page cache with its trackers allowed. `front.js` starts what each visitor accepted.
+- Country rules: the API of Pro uses `DigiConsent_Pro_Geolocation::should_show_banner()`, since its own copy never read the lists of countries and states. A hidden banner stays hidden (`hiddenHere` in `front.js`), and trackers run there, except the ones that Global Privacy Control stops. When the API fails (any answer but 400 and 404), the page works as opt-in. The country codes XX and T1 of Cloudflare count as unknown.
+- Checks run on 2026-12-26: `gpc-flow.cjs` 46, `consent-mode-ga4.cjs` 6, `optimizers.cjs` 80, and 9 places simulated on digihold.me. The tests need Chrome or `npx playwright install` in DigiBlocks.
+
 ## Released on 2026-12-26: 1.3.0 and Pro 1.2.0
 
 DigiConsent 1.3.0 is on WordPress.org (SVN r3892506, tag 1.3.0), and Pro 1.2.0 is in the shop of digihold.me. What it holds:
