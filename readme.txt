@@ -1,6 +1,6 @@
 === DigiConsent - Cookie Consent Banner for GDPR, CCPA & ePrivacy Compliance ===
 Contributors: digihold
-Tags: cookie consent, gdpr, ccpa, cookie banner, privacy
+Tags: cookie consent, gdpr, ccpa, cookie banner, consent mode
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
