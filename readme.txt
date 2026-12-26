@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, cookie banner, consent mode
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -232,6 +232,10 @@ The statistics charts use Chart.js 4.5.1 (MIT License, https://github.com/chartj
 9. DigiConsent Pro, the Advanced tab with one banner per place.
 
 == Changelog ==
+
+= 1.3.2 =
+* Fixed: The list of cookies now shows the real names of the cookies that DigiConsent sets, digiconsent_consent and digiconsent_id, in the settings panel and in the shortcode. It showed "digiconsent", a cookie that doesn't exist.
+* Fixed: The duration shown for the consent cookie follows your "Ask again after" setting, and digiconsent_id is listed only while the consent log or the banner statistics are on.
 
 = 1.3.1 =
 * Fixed: On a site with a page cache, a page first opened by a visitor who had accepted the cookies could be stored with its trackers already allowed, and shown that way to everybody. The page now stays the same for all, and the banner starts the trackers that each visitor accepts.

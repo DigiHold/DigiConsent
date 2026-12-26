@@ -171,67 +171,98 @@ class DigiConsent_Cookie_Database {
 	}
 
 	/**
-	 * Get necessary cookies definitions.
+	 * Get the cookies the banner itself sets, as front.js names them.
 	 *
-	 * Only includes cookies that are actually set on every page load.
+	 * @return array Array of cookie definitions.
+	 */
+	private static function get_own_cookies() {
+		$settings = digiconsent_get_settings();
+		$days     = empty( $settings['consent_expiry'] ) ? 365 : (int) $settings['consent_expiry'];
+		$cookies  = array(
+			array(
+				'name'     => 'digiconsent_consent',
+				'provider' => __( 'This website', 'digiconsent' ),
+				'purpose'  => __( 'Stores your cookie consent preferences.', 'digiconsent' ),
+				'expiry'   => 365 === $days
+					? __( '1 year', 'digiconsent' )
+					/* translators: %s: number of days. */
+					: sprintf( _n( '%s day', '%s days', $days, 'digiconsent' ), number_format_i18n( $days ) ),
+				'service'  => 'core',
+			),
+		);
+
+		// The banner script creates the visitor id only for the consent log and the banner analytics, both on by default.
+		$logs   = ! isset( $settings['log_consent'] ) || ! empty( $settings['log_consent'] );
+		$counts = ! isset( $settings['enable_analytics'] ) || ! empty( $settings['enable_analytics'] );
+
+		if ( $logs || $counts ) {
+			$cookies[] = array(
+				'name'     => 'digiconsent_id',
+				'provider' => __( 'This website', 'digiconsent' ),
+				'purpose'  => __( 'Holds a random ID used to record your cookie choices and to count the answers to the banner.', 'digiconsent' ),
+				'expiry'   => __( '1 year', 'digiconsent' ),
+				'service'  => 'core',
+			);
+		}
+
+		return $cookies;
+	}
+
+	/**
+	 * Get necessary cookies definitions.
 	 *
 	 * @return array Array of necessary cookie definitions.
 	 */
 	private static function get_necessary_cookies() {
-		return array(
-			// DigiConsent - always set.
+		return array_merge(
+			self::get_own_cookies(),
 			array(
-				'name'     => 'digiconsent',
-				'provider' => __( 'This website', 'digiconsent' ),
-				'purpose'  => __( 'Stores your cookie consent preferences.', 'digiconsent' ),
-				'expiry'   => __( '1 year', 'digiconsent' ),
-				'service'  => 'core',
-			),
-			// WordPress core cookies.
-			array(
-				'name'     => 'wordpress_logged_in_*',
-				'provider' => 'WordPress',
-				'purpose'  => __( 'Identifies logged-in users and their authentication details.', 'digiconsent' ),
-				'expiry'   => __( '14 days / Session', 'digiconsent' ),
-				'service'  => 'wordpress',
-			),
-			array(
-				'name'     => 'wordpress_sec_*',
-				'provider' => 'WordPress',
-				'purpose'  => __( 'Stores authentication details for secure areas.', 'digiconsent' ),
-				'expiry'   => __( '14 days / Session', 'digiconsent' ),
-				'service'  => 'wordpress',
-			),
-			array(
-				'name'     => 'wp-settings-*',
-				'provider' => 'WordPress',
-				'purpose'  => __( 'Stores user interface customization preferences.', 'digiconsent' ),
-				'expiry'   => __( '1 year', 'digiconsent' ),
-				'service'  => 'wordpress',
-			),
-			array(
-				'name'     => 'wp-settings-time-*',
-				'provider' => 'WordPress',
-				'purpose'  => __( 'Stores the time when wp-settings cookie was set.', 'digiconsent' ),
-				'expiry'   => __( '1 year', 'digiconsent' ),
-				'service'  => 'wordpress',
-			),
-			// Google Maps.
-			array(
-				'name'     => 'NID',
-				'provider' => 'Google',
-				'purpose'  => __( 'Stores preferences and information for Google Maps.', 'digiconsent' ),
-				'expiry'   => __( '6 months', 'digiconsent' ),
-				'service'  => 'google_maps',
-			),
-			// reCAPTCHA.
-			array(
-				'name'     => '_GRECAPTCHA',
-				'provider' => 'Google',
-				'purpose'  => __( 'Used by reCAPTCHA to provide spam and bot protection.', 'digiconsent' ),
-				'expiry'   => __( '6 months', 'digiconsent' ),
-				'service'  => 'recaptcha',
-			),
+				// WordPress core cookies.
+				array(
+					'name'     => 'wordpress_logged_in_*',
+					'provider' => 'WordPress',
+					'purpose'  => __( 'Identifies logged-in users and their authentication details.', 'digiconsent' ),
+					'expiry'   => __( '14 days / Session', 'digiconsent' ),
+					'service'  => 'wordpress',
+				),
+				array(
+					'name'     => 'wordpress_sec_*',
+					'provider' => 'WordPress',
+					'purpose'  => __( 'Stores authentication details for secure areas.', 'digiconsent' ),
+					'expiry'   => __( '14 days / Session', 'digiconsent' ),
+					'service'  => 'wordpress',
+				),
+				array(
+					'name'     => 'wp-settings-*',
+					'provider' => 'WordPress',
+					'purpose'  => __( 'Stores user interface customization preferences.', 'digiconsent' ),
+					'expiry'   => __( '1 year', 'digiconsent' ),
+					'service'  => 'wordpress',
+				),
+				array(
+					'name'     => 'wp-settings-time-*',
+					'provider' => 'WordPress',
+					'purpose'  => __( 'Stores the time when wp-settings cookie was set.', 'digiconsent' ),
+					'expiry'   => __( '1 year', 'digiconsent' ),
+					'service'  => 'wordpress',
+				),
+				// Google Maps.
+				array(
+					'name'     => 'NID',
+					'provider' => 'Google',
+					'purpose'  => __( 'Stores preferences and information for Google Maps.', 'digiconsent' ),
+					'expiry'   => __( '6 months', 'digiconsent' ),
+					'service'  => 'google_maps',
+				),
+				// reCAPTCHA.
+				array(
+					'name'     => '_GRECAPTCHA',
+					'provider' => 'Google',
+					'purpose'  => __( 'Used by reCAPTCHA to provide spam and bot protection.', 'digiconsent' ),
+					'expiry'   => __( '6 months', 'digiconsent' ),
+					'service'  => 'recaptcha',
+				),
+			)
 		);
 	}
 

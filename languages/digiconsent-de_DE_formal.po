@@ -1,10 +1,10 @@
-# DigiConsent 1.2.0, de_DE_formal
+# DigiConsent 1.3.2, de_DE_formal
 msgid ""
 msgstr ""
-"Project-Id-Version: DigiConsent 1.3.0\n"
+"Project-Id-Version: DigiConsent 1.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiconsent\n"
-"POT-Creation-Date: 2026-12-25T16:18:24+00:00\n"
-"PO-Revision-Date: 2026-12-25T16:38:36+00:00\n"
+"POT-Creation-Date: 2026-12-26T19:40:04+00:00\n"
+"PO-Revision-Date: 2026-12-26T19:40:05+00:00\n"
 "Last-Translator: DigiHold\n"
 "Language-Team: de_DE_formal\n"
 "Language: de_DE_formal\n"
@@ -1233,195 +1233,207 @@ msgstr "Einwilligung erfolgreich widerrufen"
 msgid "Banner analytics are disabled"
 msgstr "Die Banner-Statistiken sind deaktiviert"
 
-#: includes/class-digiconsent-cookie-database.php:185
+#: includes/class-digiconsent-cookie-database.php:184 includes/class-digiconsent-cookie-database.php:201
 msgid "This website"
 msgstr "Diese Website"
 
-#: includes/class-digiconsent-cookie-database.php:186
+#: includes/class-digiconsent-cookie-database.php:185
 msgid "Stores your cookie consent preferences."
 msgstr "Speichert Ihre Einstellungen zur Cookie-Einwilligung."
 
-#: includes/class-digiconsent-cookie-database.php:187 includes/class-digiconsent-cookie-database.php:209 includes/class-digiconsent-cookie-database.php:216 includes/class-digiconsent-cookie-database.php:297 includes/class-digiconsent-cookie-database.php:411
+#: includes/class-digiconsent-cookie-database.php:187 includes/class-digiconsent-cookie-database.php:203 includes/class-digiconsent-cookie-database.php:239 includes/class-digiconsent-cookie-database.php:246 includes/class-digiconsent-cookie-database.php:328 includes/class-digiconsent-cookie-database.php:442
 msgid "1 year"
 msgstr "1 Jahr"
 
-#: includes/class-digiconsent-cookie-database.php:194
+#. translators: %s: number of days.
+#: includes/class-digiconsent-cookie-database.php:189
+#, php-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s Tag"
+msgstr[1] "%s Tage"
+
+#: includes/class-digiconsent-cookie-database.php:202
+msgid "Holds a random ID used to record your cookie choices and to count the answers to the banner."
+msgstr "Enthält eine zufällige ID, mit der Ihre Cookie-Auswahl gespeichert und die Antworten auf das Banner gezählt werden."
+
+#: includes/class-digiconsent-cookie-database.php:224
 msgid "Identifies logged-in users and their authentication details."
 msgstr "Identifiziert angemeldete Benutzer und ihre Authentifizierungsdaten."
 
-#: includes/class-digiconsent-cookie-database.php:195 includes/class-digiconsent-cookie-database.php:202
+#: includes/class-digiconsent-cookie-database.php:225 includes/class-digiconsent-cookie-database.php:232
 msgid "14 days / Session"
 msgstr "14 Tage / Sitzung"
 
-#: includes/class-digiconsent-cookie-database.php:201
+#: includes/class-digiconsent-cookie-database.php:231
 msgid "Stores authentication details for secure areas."
 msgstr "Speichert Authentifizierungsdaten für geschützte Bereiche."
 
-#: includes/class-digiconsent-cookie-database.php:208
+#: includes/class-digiconsent-cookie-database.php:238
 msgid "Stores user interface customization preferences."
 msgstr "Speichert Einstellungen zur Anpassung der Benutzeroberfläche."
 
-#: includes/class-digiconsent-cookie-database.php:215
+#: includes/class-digiconsent-cookie-database.php:245
 msgid "Stores the time when wp-settings cookie was set."
 msgstr "Speichert den Zeitpunkt, zu dem das Cookie wp-settings gesetzt wurde."
 
-#: includes/class-digiconsent-cookie-database.php:223
+#: includes/class-digiconsent-cookie-database.php:253
 msgid "Stores preferences and information for Google Maps."
 msgstr "Speichert Einstellungen und Informationen für Google Maps."
 
-#: includes/class-digiconsent-cookie-database.php:224 includes/class-digiconsent-cookie-database.php:232 includes/class-digiconsent-cookie-database.php:351
+#: includes/class-digiconsent-cookie-database.php:254 includes/class-digiconsent-cookie-database.php:262 includes/class-digiconsent-cookie-database.php:382
 msgid "6 months"
 msgstr "6 Monate"
 
-#: includes/class-digiconsent-cookie-database.php:231
+#: includes/class-digiconsent-cookie-database.php:261
 msgid "Used by reCAPTCHA to provide spam and bot protection."
 msgstr "Wird von reCAPTCHA zum Schutz vor Spam und Bots verwendet."
 
-#: includes/class-digiconsent-cookie-database.php:251
+#: includes/class-digiconsent-cookie-database.php:282
 msgid "Registers a unique ID to generate statistical data on website usage."
 msgstr "Registriert eine eindeutige ID, um statistische Daten zur Nutzung der Website zu erzeugen."
 
-#: includes/class-digiconsent-cookie-database.php:252 includes/class-digiconsent-cookie-database.php:259 includes/class-digiconsent-cookie-database.php:332
+#: includes/class-digiconsent-cookie-database.php:283 includes/class-digiconsent-cookie-database.php:290 includes/class-digiconsent-cookie-database.php:363
 msgid "2 years"
 msgstr "2 Jahre"
 
-#: includes/class-digiconsent-cookie-database.php:258
+#: includes/class-digiconsent-cookie-database.php:289
 msgid "Used by Google Analytics to store and count pageviews."
 msgstr "Wird von Google Analytics verwendet, um Seitenaufrufe zu speichern und zu zählen."
 
-#: includes/class-digiconsent-cookie-database.php:266
+#: includes/class-digiconsent-cookie-database.php:297
 msgid "Registers a unique ID for 24-hour visitor tracking."
 msgstr "Registriert eine eindeutige ID für das Besucher-Tracking über 24 Stunden."
 
-#: includes/class-digiconsent-cookie-database.php:267
+#: includes/class-digiconsent-cookie-database.php:298
 msgid "24 hours"
 msgstr "24 Stunden"
 
-#: includes/class-digiconsent-cookie-database.php:270
+#: includes/class-digiconsent-cookie-database.php:301
 msgid "Daily visitor tracking (_gid)"
 msgstr "Tägliches Besucher-Tracking (_gid)"
 
-#: includes/class-digiconsent-cookie-database.php:271
+#: includes/class-digiconsent-cookie-database.php:302
 msgid "Enable if you use enhanced analytics features."
 msgstr "Aktivieren Sie dies, wenn Sie erweiterte Statistikfunktionen nutzen."
 
-#: includes/class-digiconsent-cookie-database.php:277
+#: includes/class-digiconsent-cookie-database.php:308
 msgid "Used by Google AdSense for experimenting with advertisement efficiency."
 msgstr "Wird von Google AdSense verwendet, um die Wirksamkeit von Werbung zu testen."
 
-#: includes/class-digiconsent-cookie-database.php:278 includes/class-digiconsent-cookie-database.php:324
+#: includes/class-digiconsent-cookie-database.php:309 includes/class-digiconsent-cookie-database.php:355
 msgid "3 months"
 msgstr "3 Monate"
 
-#: includes/class-digiconsent-cookie-database.php:285
+#: includes/class-digiconsent-cookie-database.php:316
 msgid "Contains campaign related information for Google Ads."
 msgstr "Enthält Informationen zu Kampagnen für Google Ads."
 
-#: includes/class-digiconsent-cookie-database.php:286
+#: includes/class-digiconsent-cookie-database.php:317
 msgid "90 days"
 msgstr "90 Tage"
 
-#: includes/class-digiconsent-cookie-database.php:289
+#: includes/class-digiconsent-cookie-database.php:320
 msgid "Google Ads campaigns (_gac_*)"
 msgstr "Google-Ads-Kampagnen (_gac_*)"
 
-#: includes/class-digiconsent-cookie-database.php:290
+#: includes/class-digiconsent-cookie-database.php:321
 msgid "Enable if you run Google Ads campaigns."
 msgstr "Aktivieren Sie dies, wenn Sie Google-Ads-Kampagnen schalten."
 
-#: includes/class-digiconsent-cookie-database.php:296
+#: includes/class-digiconsent-cookie-database.php:327
 msgid "Persists the Hotjar User ID across sessions."
 msgstr "Behält die Hotjar-Benutzer-ID über Sitzungen hinweg bei."
 
-#: includes/class-digiconsent-cookie-database.php:303
+#: includes/class-digiconsent-cookie-database.php:334
 msgid "Holds current session data for analytics."
 msgstr "Enthält Daten der aktuellen Sitzung für Statistiken."
 
-#: includes/class-digiconsent-cookie-database.php:304
+#: includes/class-digiconsent-cookie-database.php:335
 msgid "30 minutes"
 msgstr "30 Minuten"
 
-#: includes/class-digiconsent-cookie-database.php:323
+#: includes/class-digiconsent-cookie-database.php:354
 msgid "Used by Facebook to deliver advertisement products such as real-time bidding."
 msgstr "Wird von Facebook verwendet, um Werbeprodukte wie Echtzeitgebote auszuliefern."
 
-#: includes/class-digiconsent-cookie-database.php:331
+#: includes/class-digiconsent-cookie-database.php:362
 msgid "Stores last visit timestamp and Facebook click identifier from ads."
 msgstr "Speichert den Zeitstempel des letzten Besuchs und die Facebook-Klick-ID aus Werbeanzeigen."
 
-#: includes/class-digiconsent-cookie-database.php:335
+#: includes/class-digiconsent-cookie-database.php:366
 msgid "Facebook Ads click tracking (_fbc)"
 msgstr "Klick-Tracking für Facebook Ads (_fbc)"
 
-#: includes/class-digiconsent-cookie-database.php:336
+#: includes/class-digiconsent-cookie-database.php:367
 msgid "Enable if you run Facebook Ads and need click attribution."
 msgstr "Aktivieren Sie dies, wenn Sie Facebook Ads schalten und Klicks zuordnen müssen."
 
-#: includes/class-digiconsent-cookie-database.php:342
+#: includes/class-digiconsent-cookie-database.php:373
 msgid "Used by TikTok to track visitors and measure ad conversions."
 msgstr "Wird von TikTok verwendet, um Besucher zu verfolgen und Anzeigen-Conversions zu messen."
 
-#: includes/class-digiconsent-cookie-database.php:343
+#: includes/class-digiconsent-cookie-database.php:374
 msgid "13 months"
 msgstr "13 Monate"
 
-#: includes/class-digiconsent-cookie-database.php:350
+#: includes/class-digiconsent-cookie-database.php:381
 msgid "Used by LinkedIn for tracking and analytics."
 msgstr "Wird von LinkedIn für Tracking und Statistiken verwendet."
 
-#: includes/class-digiconsent-cookie-database.php:358
+#: includes/class-digiconsent-cookie-database.php:389
 msgid "Used to store information about the time a sync took place for LinkedIn analytics."
 msgstr "Speichert, wann eine Synchronisierung für die LinkedIn-Statistiken stattgefunden hat."
 
-#: includes/class-digiconsent-cookie-database.php:359 includes/class-digiconsent-cookie-database.php:369
+#: includes/class-digiconsent-cookie-database.php:390 includes/class-digiconsent-cookie-database.php:400
 msgid "30 days"
 msgstr "30 Tage"
 
-#: includes/class-digiconsent-cookie-database.php:362
+#: includes/class-digiconsent-cookie-database.php:393
 msgid "LinkedIn Analytics sync"
 msgstr "Synchronisierung von LinkedIn Analytics"
 
-#: includes/class-digiconsent-cookie-database.php:363
+#: includes/class-digiconsent-cookie-database.php:394
 msgid "Enable if you use LinkedIn conversion tracking."
 msgstr "Aktivieren Sie dies, wenn Sie das Conversion-Tracking von LinkedIn nutzen."
 
-#: includes/class-digiconsent-cookie-database.php:368
+#: includes/class-digiconsent-cookie-database.php:399
 msgid "Used for LinkedIn Ads ID syncing."
 msgstr "Wird zur ID-Synchronisierung von LinkedIn Ads verwendet."
 
-#: includes/class-digiconsent-cookie-database.php:372
+#: includes/class-digiconsent-cookie-database.php:403
 msgid "LinkedIn Ads matching"
 msgstr "Abgleich für LinkedIn Ads"
 
-#: includes/class-digiconsent-cookie-database.php:373
+#: includes/class-digiconsent-cookie-database.php:404
 msgid "Enable if you run LinkedIn Ads campaigns."
 msgstr "Aktivieren Sie dies, wenn Sie Kampagnen mit LinkedIn Ads schalten."
 
-#: includes/class-digiconsent-cookie-database.php:391
+#: includes/class-digiconsent-cookie-database.php:422
 msgid "Visitor identifier for Intercom Messenger."
 msgstr "Besucherkennung für den Intercom Messenger."
 
-#: includes/class-digiconsent-cookie-database.php:392
+#: includes/class-digiconsent-cookie-database.php:423
 msgid "9 months"
 msgstr "9 Monate"
 
-#: includes/class-digiconsent-cookie-database.php:399
+#: includes/class-digiconsent-cookie-database.php:430
 msgid "Session identifier for current Intercom session."
 msgstr "Sitzungskennung für die aktuelle Intercom-Sitzung."
 
-#: includes/class-digiconsent-cookie-database.php:400
+#: includes/class-digiconsent-cookie-database.php:431
 msgid "1 week"
 msgstr "1 Woche"
 
-#: includes/class-digiconsent-cookie-database.php:403
+#: includes/class-digiconsent-cookie-database.php:434
 msgid "Intercom session tracking"
 msgstr "Sitzungs-Tracking von Intercom"
 
-#: includes/class-digiconsent-cookie-database.php:404
+#: includes/class-digiconsent-cookie-database.php:435
 msgid "Enable for persistent chat sessions."
 msgstr "Aktivieren Sie dies für dauerhafte Chat-Sitzungen."
 
-#: includes/class-digiconsent-cookie-database.php:410
+#: includes/class-digiconsent-cookie-database.php:441
 msgid "Used to identify a device across visits for the Zendesk Chat widget."
 msgstr "Wird verwendet, um ein Gerät für das Chat-Widget von Zendesk bei späteren Besuchen wiederzuerkennen."
 
