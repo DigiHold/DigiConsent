@@ -114,8 +114,10 @@ class DigiConsent_Scripts {
 			$consent_behavior = isset( $settings['consent_behavior'] ) ? $settings['consent_behavior'] : 'notice-only';
 		}
 
-		// Check if user has saved consent preferences.
-		$user_consent = $this->get_user_consent();
+		// The banner script starts what the visitor accepted. A page cache can store a page built for one visitor and show it
+		// to everybody, so while that script runs, the page never depends on a saved choice.
+		$browser_decides = DigiConsent::get_instance()->should_show_banner();
+		$user_consent    = $browser_decides ? null : $this->get_user_consent();
 
 		// Categories that sell or share stay blocked for a browser sending Global Privacy Control, and for a visitor
 		// with no saved choice, since a cached page cannot know the signal: the banner script decides in the browser.
@@ -155,7 +157,8 @@ class DigiConsent_Scripts {
 			// Determine if scripts should be blocked based on consent behavior and user's saved consent.
 			// A visitor who refused the sale or sharing of their data is honored in every mode, notice only included.
 			$refused      = in_array( $category_key, $sale_share, true ) && isset( $user_consent['categories'][ $category_key ] ) && false === $user_consent['categories'][ $category_key ];
-			$should_block = $refused || in_array( $category_key, $gpc_blocked, true ) || $this->should_block_script( $category_key, $consent_behavior, $user_consent );
+			$waits        = $browser_decides && 'necessary' !== $category_key && ( 'notice-only' !== $consent_behavior || in_array( $category_key, $sale_share, true ) );
+			$should_block = $waits || $refused || in_array( $category_key, $gpc_blocked, true ) || $this->should_block_script( $category_key, $consent_behavior, $user_consent );
 
 			if ( $should_block ) {
 				$all_scripts = $this->block_scripts( $all_scripts, $category_key );

@@ -799,7 +799,7 @@ class DigiConsent {
 	 *
 	 * @return bool True if banner should be shown, false otherwise.
 	 */
-	private function should_show_banner() {
+	public function should_show_banner() {
 		// Let Pro geolocation filter this first (it may return false based on location).
 		$should_show = apply_filters( 'digiconsent_should_show_banner', true );
 
