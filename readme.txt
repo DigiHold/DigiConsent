@@ -235,6 +235,7 @@ The statistics charts use Chart.js 4.5.1 (MIT License, https://github.com/chartj
 
 = 1.3.1 =
 * Fixed: On a site with a page cache, a page first opened by a visitor who had accepted the cookies could be stored with its trackers already allowed, and shown that way to everybody. The page now stays the same for all, and the banner starts the trackers that each visitor accepts.
+* Fixed: With the country rules of DigiConsent Pro, the banner stays hidden in the places where you chose to hide it, and when the location of a visitor can't be checked, no tracker starts before they make a choice.
 
 = 1.3.0 =
 * Added: German and Italian translations, and complete French and Spanish ones, for the admin and for the banner.

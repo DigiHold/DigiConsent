@@ -9,6 +9,7 @@
             this.i18n = window.digiconsentData?.i18n || {};
             this.geolocation = window.digiconsentData?.geolocation || {};
             this.locationConfig = null;
+            this.hiddenHere = false;
             this.banner = null;
             this.modal = null;
             this.consent = this.getConsent();
@@ -256,7 +257,7 @@
         }
 
         showBanner() {
-            if (!this.banner) return;
+            if (!this.banner || this.hiddenHere) return;
 
             // Mark that banner has been shown
             this.bannerShown = true;
@@ -913,12 +914,12 @@
             }
 
             // Lock page until consent - only if user hasn't given consent yet
-            if (this.settings.lock_page_until_consent && !this.hasValidConsent()) {
+            if (this.settings.lock_page_until_consent && !this.hiddenHere && !this.hasValidConsent()) {
                 document.body.classList.add('digiconsent-page-locked');
             }
 
             // Blur page content - only if user hasn't given consent yet
-            if (this.settings.blur_page_content && !this.hasValidConsent()) {
+            if (this.settings.blur_page_content && !this.hiddenHere && !this.hasValidConsent()) {
                 document.body.classList.add('digiconsent-page-blurred');
             }
 
@@ -1140,6 +1141,8 @@
                 });
 
                 if (!response.ok) {
+                    // 400 and 404: the country rules are off, or DigiConsent Pro is gone, so the settings of the site apply.
+                    if (response.status !== 400 && response.status !== 404) this.settings.consent_behavior = 'opt-in';
                     console.warn('DigiConsent: Failed to fetch location config, using defaults');
                     return;
                 }
@@ -1147,9 +1150,10 @@
                 const data = await response.json();
                 this.locationConfig = data;
 
-                // If banner shouldn't be shown for this location, hide it
-                if (!data.should_show && this.banner) {
-                    this.banner.style.display = 'none';
+                // No banner in this place: nothing is asked there, so nothing waits. An unknown place keeps the settings of the site.
+                if (!data.should_show) {
+                    this.hiddenHere = true;
+                    if (data.detected?.country && data.detected.country !== 'UNKNOWN') this.settings.consent_behavior = 'notice-only';
                     return;
                 }
 
@@ -1159,8 +1163,9 @@
                 }
 
             } catch (error) {
+                // Without an answer the visitor may be in a country that asks first: nothing starts before a choice.
+                this.settings.consent_behavior = 'opt-in';
                 console.warn('DigiConsent: Error fetching location config', error);
-                // Continue with default config on error
             }
         }
 

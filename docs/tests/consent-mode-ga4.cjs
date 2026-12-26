@@ -72,7 +72,8 @@ async function session(browser, options) {
 		setSettings({ consent_behavior: 'opt-in', enable_geolocation: '', enable_gcm: true, gcm_default_state: 'denied' });
 		const context = await browser.newContext();
 		const value = JSON.stringify({ categories: { necessary: true, analytics: true, marketing: false, functional: false }, version: '1.0', timestamp: new Date().toISOString(), action: 'custom', policy_version: '1.0' });
-		await context.addCookies([{ name: 'digiconsent_consent', value: encodeURIComponent(value), url: base }]);
+		// The banner script writes plain JSON, never an encoded value.
+		await context.addCookies([{ name: 'digiconsent_consent', value, url: base }]);
 		const page = await context.newPage();
 		const hits = [];
 		await page.route(/google-analytics\.com|analytics\.google\.com/, (route) => {
