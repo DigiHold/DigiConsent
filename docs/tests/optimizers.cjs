@@ -41,6 +41,8 @@ const plugins = {
 			for (const [name, value] of [['minify.enabled', 'true'], ['minify.auto', 'true'], ['minify.js.enable', 'true'], ['minify.js.combine.header', 'true'], ['minify.js.combine.body', 'true'], ['minify.js.combine.footer', 'true'], ['minify.css.enable', 'true'], ['pgcache.enabled', 'true']]) {
 				wp('w3-total-cache', 'option', 'set', name, value, '--type=boolean');
 			}
+			// Pages stored on disk and sent by PHP: Apache in the test container sends the .html_gzip files as downloads.
+			wp('w3-total-cache', 'option', 'set', 'pgcache.engine', 'file', '--type=string');
 			wp('eval', 'w3tc_flush_all();');
 		},
 		flush: () => wp('eval', "w3tc_flush_all(); require_once ABSPATH . 'wp-admin/includes/file.php'; WP_Filesystem(); global $wp_filesystem; $wp_filesystem->rmdir(WP_CONTENT_DIR . '/cache/page_enhanced', true);"),
