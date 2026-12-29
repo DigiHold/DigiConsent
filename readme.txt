@@ -183,7 +183,7 @@ A theme can override the banner and the settings panel from a `digiconsent` fold
 
 == External services ==
 
-DigiConsent itself connects to no outside service unless you ask for the PDF guide (see DigiHold below). It adds the script of a service below only once you paste the id or the key of that service in its settings. From then on, the browser of your visitors loads that script from the service and sends it data.
+DigiConsent itself connects only to digihold.me, for the list of its latest articles and for the PDF guide if you ask for it (see DigiHold below). It adds the script of a service below only once you paste the id or the key of that service in its settings. From then on, the browser of your visitors loads that script from the service and sends it data.
 
 The services of the Analytics, Marketing and Functional tabs follow the consent rule of the General tab. With opt in they load once the visitor accepts their category, with opt out until the visitor refuses, and with notice only right away. Google Maps and Google reCAPTCHA are in the Necessary tab and load on every page, whatever the visitor answers.
 
@@ -210,6 +210,8 @@ The services of the Analytics, Marketing and Functional tabs follow the consent 
 You're responsible for following the terms of each service you set up.
 
 = DigiHold =
+
+The WordPress Events and News box of the dashboard shows the 3 latest articles of digihold.me, the site of the author of this plugin. When somebody opens the dashboard, your server reads the public feed of that site, at most once every 12 hours, or an hour later when the feed didn't answer. The request holds neither the address of your site nor anything about its users, but digihold.me sees the IP address of your server, as every website does. If you untick the box in the Screen Options of the dashboard, your visits no longer send that request.
 
 Only when you tick the box of the email offer and click its button, the plugin sends your email address and the name of this plugin to digihold.me, the site of its author, to send you the PDF guide you asked for and the DigiHold newsletter. Nothing about your site is sent, and every email has a link to stop it. [Terms](https://digihold.me/terms-conditions/) and [privacy policy](https://digihold.me/privacy-policy/).
 

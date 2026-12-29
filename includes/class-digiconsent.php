@@ -71,6 +71,10 @@ class DigiConsent {
 		require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-offer.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-admin.php';
 		require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-admin-ui.php';
+		if ( is_admin() ) {
+			require_once DIGICONSENT_PLUGIN_DIR . 'admin/class-digiconsent-news.php';
+			DigiConsent_News::register();
+		}
 
 		register_activation_hook( DIGICONSENT_PLUGIN_FILE, array( $this, 'plugin_activation' ) );
 		register_deactivation_hook( DIGICONSENT_PLUGIN_FILE, array( $this, 'plugin_deactivation' ) );
