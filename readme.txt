@@ -119,7 +119,7 @@ A [small round button](https://digihold.me/docs/digiconsent/floating-manage-butt
 
 Give your privacy policy a version number in DigiConsent Pro. When you change it, every visitor is asked again, and the banner can tell those who already answered what changed. The consent log keeps the version each visitor agreed to.
 
-DigiConsent Pro comes with [DigiBundle](https://digihold.me/pricing/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi), one license for the Pro version of all 17 Digi products. The [DigiConsent page](https://digihold.me/wordpress-cookie-consent-plugin/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) compares it with the free plugin.
+DigiConsent Pro comes with [DigiBundle](https://digihold.me/pricing/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi), one license for the Pro version of all 18 Digi products. The [DigiConsent page](https://digihold.me/wordpress-cookie-consent-plugin/?utm_source=wordpress.org&amp;utm_medium=free%20plugin%20listing&amp;utm_campaign=digi) compares it with the free plugin.
 
 == Installation ==
 
