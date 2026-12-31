@@ -1174,8 +1174,8 @@ msgid "For sites with visitors from several countries."
 msgstr "Per i siti con visitatori di più paesi."
 
 #: admin/views/settings.php:55
-msgid "In DigiBundle with 17 other Pro products, from $129 a year, with a full refund within 30 days."
-msgstr "In DigiBundle con altri 17 prodotti Pro, a partire da 129 $ all'anno, con rimborso completo entro 30 giorni."
+msgid "In DigiBundle with 17 other Pro products, from $129 a year, with a full refund within 90 days."
+msgstr "In DigiBundle con altri 17 prodotti Pro, a partire da 129 $ all'anno, con rimborso completo entro 90 giorni."
 
 #: admin/views/settings.php:56
 msgid "See DigiBundle"
