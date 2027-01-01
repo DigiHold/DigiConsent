@@ -1,10 +1,10 @@
-# DigiConsent 1.3.2, it_IT
+# DigiConsent 1.3.3, it_IT
 msgid ""
 msgstr ""
-"Project-Id-Version: DigiConsent 1.3.2\n"
+"Project-Id-Version: DigiConsent 1.3.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiconsent\n"
-"POT-Creation-Date: 2026-12-26T19:40:04+00:00\n"
-"PO-Revision-Date: 2026-12-26T19:40:05+00:00\n"
+"POT-Creation-Date: 2027-01-01T07:53:22+00:00\n"
+"PO-Revision-Date: 2027-01-01T07:53:23+00:00\n"
 "Last-Translator: DigiHold\n"
 "Language-Team: it_IT\n"
 "Language: it_IT\n"
@@ -461,7 +461,7 @@ msgstr "Pagine del registro"
 msgid "No answer yet. Each choice a visitor makes on the banner shows here."
 msgstr "Ancora nessuna risposta. Qui compare ogni scelta che un visitatore fa nel banner."
 
-#: admin/views/partials/banner-preview.php:25 admin/views/partials/banner-preview.php:32 includes/class-digiconsent.php:738
+#: admin/views/partials/banner-preview.php:25 admin/views/partials/banner-preview.php:32 includes/class-digiconsent.php:772
 msgid "Preview of your banner"
 msgstr "Anteprima del tuo banner"
 
@@ -1453,87 +1453,87 @@ msgstr "Scopo"
 msgid "Expiry"
 msgstr "Scadenza"
 
-#: includes/class-digiconsent.php:135 includes/class-digiconsent.php:290 templates/cookie-banner.php:17
+#: includes/class-digiconsent.php:153 includes/class-digiconsent.php:311 templates/cookie-banner.php:17
 msgid "Hi there!"
 msgstr "Ciao!"
 
-#: includes/class-digiconsent.php:136 includes/class-digiconsent.php:291 templates/cookie-banner.php:18
+#: includes/class-digiconsent.php:154 includes/class-digiconsent.php:312 templates/cookie-banner.php:18
 msgid "We're the cookies!"
 msgstr "Siamo i cookie!"
 
-#: includes/class-digiconsent.php:137 includes/class-digiconsent.php:292 templates/cookie-banner.php:19
+#: includes/class-digiconsent.php:155 includes/class-digiconsent.php:313 templates/cookie-banner.php:19
 msgid "We need to know if we can keep you company during this visit. We are useful for making this site work."
 msgstr "Dobbiamo sapere se possiamo farti compagnia durante questa visita. Serviamo a far funzionare questo sito."
 
-#: includes/class-digiconsent.php:138 includes/class-digiconsent.php:293 templates/cookie-banner.php:143 templates/cookie-banner.php:144
+#: includes/class-digiconsent.php:156 includes/class-digiconsent.php:314 templates/cookie-banner.php:143 templates/cookie-banner.php:144
 msgid "Ok For Me"
 msgstr "Per me va bene"
 
-#: includes/class-digiconsent.php:139 includes/class-digiconsent.php:294 templates/cookie-banner.php:131 templates/cookie-banner.php:132
+#: includes/class-digiconsent.php:157 includes/class-digiconsent.php:315 templates/cookie-banner.php:131 templates/cookie-banner.php:132
 msgid "No Thanks"
 msgstr "No, grazie"
 
-#: includes/class-digiconsent.php:140 includes/class-digiconsent.php:295 templates/cookie-banner.php:137 templates/cookie-banner.php:138
+#: includes/class-digiconsent.php:158 includes/class-digiconsent.php:316 templates/cookie-banner.php:137 templates/cookie-banner.php:138
 msgid "Let Me Choose"
 msgstr "Fammi scegliere"
 
-#: includes/class-digiconsent.php:141 includes/class-digiconsent.php:296 templates/cookie-settings-modal.php:29
+#: includes/class-digiconsent.php:159 includes/class-digiconsent.php:317 templates/cookie-settings-modal.php:29
 msgid "Close"
 msgstr "Chiudi"
 
-#: includes/class-digiconsent.php:159 includes/class-digiconsent.php:297 templates/cookie-banner.php:26
+#: includes/class-digiconsent.php:177 includes/class-digiconsent.php:318 templates/cookie-banner.php:26
 msgid "Privacy Policy"
 msgstr "Privacy policy"
 
-#: includes/class-digiconsent.php:169 includes/class-digiconsent.php:298 assets/js/block-do-not-sell.js:17 resources/js/blocks/do-not-sell.js:17
+#: includes/class-digiconsent.php:187 includes/class-digiconsent.php:319 assets/js/block-do-not-sell.js:17 resources/js/blocks/do-not-sell.js:17
 msgid "Do Not Sell or Share My Personal Information"
 msgstr "Non vendere o condividere i miei dati personali"
 
-#: includes/class-digiconsent.php:175 includes/class-digiconsent.php:311
+#: includes/class-digiconsent.php:193 includes/class-digiconsent.php:332
 msgid "Necessary Cookies"
 msgstr "Cookie necessari"
 
-#: includes/class-digiconsent.php:176 includes/class-digiconsent.php:312
+#: includes/class-digiconsent.php:194 includes/class-digiconsent.php:333
 msgid "Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas. The website cannot function properly without these cookies."
 msgstr "I cookie necessari aiutano a rendere utilizzabile un sito web, abilitando funzioni di base come la navigazione tra le pagine e l'accesso alle aree protette. Senza questi cookie il sito web non può funzionare correttamente."
 
-#: includes/class-digiconsent.php:182 includes/class-digiconsent.php:315
+#: includes/class-digiconsent.php:200 includes/class-digiconsent.php:336
 msgid "Analytics Cookies"
 msgstr "Cookie statistici"
 
-#: includes/class-digiconsent.php:183 includes/class-digiconsent.php:316
-msgid "Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website."
-msgstr "I cookie statistici ci aiutano a capire come i visitatori interagiscono con il nostro sito web, raccogliendo e comunicando informazioni in forma anonima. Questo ci aiuta a migliorare il sito."
+#: includes/class-digiconsent.php:201 includes/class-digiconsent.php:339
+msgid "Analytics cookies help us understand how visitors interact with our website by collecting and reporting information about their visits. This helps us improve our website."
+msgstr "I cookie statistici ci aiutano a capire come i visitatori interagiscono con il nostro sito web, raccogliendo e comunicando informazioni sulle loro visite. Questo ci aiuta a migliorare il sito."
 
-#: includes/class-digiconsent.php:189 includes/class-digiconsent.php:319
+#: includes/class-digiconsent.php:207 includes/class-digiconsent.php:344
 msgid "Marketing Cookies"
 msgstr "Cookie di marketing"
 
-#: includes/class-digiconsent.php:190 includes/class-digiconsent.php:320
+#: includes/class-digiconsent.php:208 includes/class-digiconsent.php:345
 msgid "Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user."
 msgstr "I cookie di marketing vengono usati per seguire i visitatori da un sito web all'altro. Lo scopo è mostrare annunci pertinenti e interessanti per il singolo utente."
 
-#: includes/class-digiconsent.php:196 includes/class-digiconsent.php:323
+#: includes/class-digiconsent.php:214 includes/class-digiconsent.php:348
 msgid "Functional Cookies"
 msgstr "Cookie funzionali"
 
-#: includes/class-digiconsent.php:197 includes/class-digiconsent.php:324
+#: includes/class-digiconsent.php:215 includes/class-digiconsent.php:349
 msgid "Functional cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third party providers."
 msgstr "I cookie funzionali permettono al sito web di offrire funzionalità avanzate e personalizzazione. Possono essere impostati da noi o da fornitori terzi."
 
-#: includes/class-digiconsent.php:299 templates/cookie-settings-modal.php:21
+#: includes/class-digiconsent.php:320 templates/cookie-settings-modal.php:21
 msgid "Cookie Settings"
 msgstr "Impostazioni dei cookie"
 
-#: includes/class-digiconsent.php:300 templates/cookie-settings-modal.php:22
+#: includes/class-digiconsent.php:321 templates/cookie-settings-modal.php:22
 msgid "We use cookies to enhance your browsing experience. You can choose which cookies you want to accept."
 msgstr "Usiamo i cookie per migliorare la tua esperienza di navigazione. Puoi scegliere quali cookie accettare."
 
-#: includes/class-digiconsent.php:418
+#: includes/class-digiconsent.php:452
 msgid "Cookie Preferences"
 msgstr "Preferenze sui cookie"
 
-#: includes/class-digiconsent.php:419
+#: includes/class-digiconsent.php:453
 msgid "DigiConsent: Failed to save consent to server"
 msgstr "DigiConsent: impossibile salvare il consenso sul server"
 

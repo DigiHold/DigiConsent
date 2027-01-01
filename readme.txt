@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, ccpa, cookie banner, consent mode
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -234,6 +234,10 @@ The statistics charts use Chart.js 4.5.1 (MIT License, https://github.com/chartj
 9. DigiConsent Pro, the Advanced tab with one banner per place.
 
 == Changelog ==
+
+= 1.3.3 =
+* Updated: The default description of the Analytics category no longer calls the collected information anonymous, since a cookie like _ga keeps a unique ID for up to 2 years. If you never changed this text, your site shows the new one in your language after the update, and a text you wrote yourself stays as it is.
+* Fixed: On a site that uses a language pack of WordPress.org, a text newer than the pack shows in your language, where it would have shown in English until the pack was updated.
 
 = 1.3.2 =
 * Fixed: The list of cookies now shows the real names of the cookies that DigiConsent sets, digiconsent_consent and digiconsent_id, in the settings panel and in the shortcode. It showed "digiconsent", a cookie that doesn't exist.

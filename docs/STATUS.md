@@ -2,6 +2,16 @@
 
 Read `docs/DESIGN.md` for the look shared with DigiCommerce.
 
+## Prepared on 2027-01-01: 1.3.3, waiting for the owner's yes
+
+Nothing is committed, packaged or published yet, and Pro doesn't change.
+
+- The default description of Analytics no longer calls the information anonymous, in English and in the 5 translations, since `_ga` keeps a unique ID for 2 years.
+- `FORMER_ANALYTICS_TEXTS` holds the 7 default texts shipped up to 1.3.2, the translated ones included, because activation on a recent WordPress stores the translated texts. A site that still stores one of them shows the new text, and the next save stores it in English.
+- WordPress.org serves a Spanish language pack for 1.3.2, and WordPress loads it in place of the bundled file, so the new text showed in English there. `init()` now loads the bundled file after the pack, for the texts the pack doesn't have.
+- Checks, on a throwaway WordPress 7.2 updated from the published 1.3.2: the 7 former texts and a text of the owner of the site in 6 languages, the open panel at 1440 and 390, and the Analytics screen saved in French and in Spanish.
+- Known and not fixed: a site activated in French keeps the French names and texts of the other categories for a visitor in another language, because `set_default_options()` stores the translated defaults.
+
 ## Released on 2026-12-26: 1.3.2
 
 DigiConsent 1.3.2 is on WordPress.org (SVN r3894133, tag 1.3.2) and on digihold.me. Pro stays at 1.2.1.

@@ -38,6 +38,20 @@ class DigiConsent {
 	const GPC_US_STATES = 'CA,CO,CT,DE,MD,MN,MT,NE,NH,NJ,OR,TX';
 
 	/**
+	 * Default descriptions of the Analytics category up to 1.3.2, in every language they shipped in. They called the
+	 * information anonymous, which a cookie with a unique ID isn't. Activation can store the translated one.
+	 */
+	const FORMER_ANALYTICS_TEXTS = array(
+		'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website.',
+		'Les cookies de statistiques nous aident à comprendre comment les internautes interagissent avec notre site, en recueillant et en transmettant des informations de manière anonyme. Cela nous aide à améliorer notre site.',
+		'Les cookies de statistiques nous aident à comprendre comment les visiteurs utilisent notre site, en recueillant des informations de façon anonyme. Cela nous aide à améliorer le site.',
+		'Las cookies analíticas nos ayudan a entender cómo interactúan los visitantes con nuestro sitio web, recogiendo y comunicando información de forma anónima. Esto nos ayuda a mejorar el sitio web.',
+		'Las cookies de estadísticas nos ayudan a entender cómo usan los visitantes nuestro sitio, recogiendo información de forma anónima. Esto nos ayuda a mejorar el sitio.',
+		'I cookie statistici ci aiutano a capire come i visitatori interagiscono con il nostro sito web, raccogliendo e comunicando informazioni in forma anonima. Questo ci aiuta a migliorare il sito.',
+		'Statistik-Cookies helfen uns zu verstehen, wie Besucher mit unserer Website interagieren, indem sie Informationen anonym erfassen und melden. So können wir unsere Website verbessern.',
+	);
+
+	/**
 	 * Whether a Do Not Sell or Share link is on the page, so the preferences panel it opens is printed.
 	 *
 	 * @var bool
@@ -184,7 +198,7 @@ class DigiConsent {
 					'default_state' => false,
 					'sale_share'    => false,
 					'name'          => __( 'Analytics Cookies', 'digiconsent' ),
-					'description'   => __( 'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website.', 'digiconsent' ),
+					'description'   => __( 'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information about their visits. This helps us improve our website.', 'digiconsent' ),
 				),
 				'marketing'  => array(
 					'enabled'       => true,
@@ -284,6 +298,9 @@ class DigiConsent {
 	/**
 	 * Replace each text equal to one version of its default by the other version.
 	 *
+	 * A category text can list its former defaults in third place: a site that still stores one of them never changed it,
+	 * so it gets the current default.
+	 *
 	 * @param array $settings Plugin settings.
 	 * @param int   $from     Version to look for: 0 for English, 1 for the language of the site.
 	 * @param int   $to       Version to write.
@@ -317,7 +334,11 @@ class DigiConsent {
 			),
 			'analytics'  => array(
 				'name'        => array( 'Analytics Cookies', __( 'Analytics Cookies', 'digiconsent' ) ),
-				'description' => array( 'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website.', __( 'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve our website.', 'digiconsent' ) ),
+				'description' => array(
+					'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information about their visits. This helps us improve our website.',
+					__( 'Analytics cookies help us understand how visitors interact with our website by collecting and reporting information about their visits. This helps us improve our website.', 'digiconsent' ),
+					self::FORMER_ANALYTICS_TEXTS,
+				),
 			),
 			'marketing'  => array(
 				'name'        => array( 'Marketing Cookies', __( 'Marketing Cookies', 'digiconsent' ) ),
@@ -333,7 +354,8 @@ class DigiConsent {
 				continue;
 			}
 			foreach ( $fields as $field => $text ) {
-				if ( isset( $settings['cookie_categories'][ $category ][ $field ] ) && $text[ $from ] === $settings['cookie_categories'][ $category ][ $field ] ) {
+				$known = array_merge( array( $text[ $from ] ), isset( $text[2] ) ? $text[2] : array() );
+				if ( isset( $settings['cookie_categories'][ $category ][ $field ] ) && in_array( $settings['cookie_categories'][ $category ][ $field ], $known, true ) ) {
 					$settings['cookie_categories'][ $category ][ $field ] = $text[ $to ];
 				}
 			}
@@ -348,6 +370,14 @@ class DigiConsent {
 	public function init() {
 		// Bundled translations in /languages: on demand loading only reads WP_LANG_DIR, so they need this call.
 		load_plugin_textdomain( 'digiconsent', false, dirname( DIGICONSENT_PLUGIN_BASENAME ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
+
+		// A language pack of WordPress.org hides the bundled file, and a text newer than the pack would show in English.
+		// Loaded second, the bundled file only gives the texts the pack doesn't have.
+		$file = 'digiconsent-' . determine_locale() . '.mo';
+		if ( is_readable( WP_LANG_DIR . '/plugins/' . $file ) ) {
+			load_textdomain( 'digiconsent', WP_LANG_DIR . '/plugins/' . $file );
+			load_textdomain( 'digiconsent', DIGICONSENT_PLUGIN_DIR . 'languages/' . $file );
+		}
 
 		DigiConsent_Consent::get_instance();
 		DigiConsent_Scripts::get_instance();
